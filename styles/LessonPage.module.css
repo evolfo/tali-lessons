@@ -229,8 +229,9 @@
 /* Testimonials */
 .testimonial {
   margin: 1.5rem 0;
-  padding: 0.25rem 0 0.25rem 1.25rem;
-  border-left: 3px solid var(--brand);
+  padding: 1.25rem 1.4rem;
+  background: var(--surface);
+  border-radius: var(--radius);
   max-width: 46rem;
   font-size: 1.1rem;
   line-height: 1.65;
