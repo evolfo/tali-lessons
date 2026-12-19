@@ -6,6 +6,8 @@ import { serializeJsonLd } from '../../lib/jsonld'
 import styles from '../../styles/LessonPage.module.css'
 import LessonPaths from '../../components/LessonPaths'
 import LessonPricing from '../../components/LessonPricing'
+import AtAGlance from '../../components/AtAGlance'
+import { lessonFacts } from '../../data/atAGlance'
 
 const AdvancedRecorderLessons = () => {
   const faqSchema = {
@@ -85,6 +87,7 @@ const AdvancedRecorderLessons = () => {
 
         <section className={styles.lessonContent}>
           <div className={styles.container}>
+            <AtAGlance lesson facts={lessonFacts.advanced} />
               <h2>Take Your Playing to the Next Level</h2>
 
               <p className={styles.leadText}>

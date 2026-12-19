@@ -5,6 +5,8 @@ import { PersonSchema, ServiceSchema, CourseSchema } from '../../components/Stru
 import styles from '../../styles/LessonPage.module.css'
 import LessonPaths from '../../components/LessonPaths'
 import LessonPricing from '../../components/LessonPricing'
+import AtAGlance from '../../components/AtAGlance'
+import { lessonFacts } from '../../data/atAGlance'
 
 const KidsRecorderLessons = () => {
   return (
@@ -54,6 +56,7 @@ const KidsRecorderLessons = () => {
 
         <section className={styles.lessonContent}>
           <div className={styles.container}>
+            <AtAGlance lesson facts={lessonFacts.kids} />
               <h2>Why Recorder for Kids?</h2>
 
               <p className={styles.leadText}>

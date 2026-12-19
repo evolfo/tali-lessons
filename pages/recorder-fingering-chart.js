@@ -1,5 +1,7 @@
 import React, { useState } from 'react'
 import Link from 'next/link'
+import AtAGlance from '../components/AtAGlance'
+import { toolFacts } from '../data/atAGlance'
 import { NextSeo } from 'next-seo'
 import { Container, Button } from 'semantic-ui-react'
 import { BreadcrumbSchema, PERSON_ID } from '../components/StructuredData'
@@ -118,6 +120,8 @@ const FingeringChart = () => {
         <p style={{ fontSize: '1.2rem', textAlign: 'center', color: '#666', marginBottom: '2rem' }}>
           Baroque (English) fingering for soprano and alto recorder, from low C up to the highest D. Click any note to enlarge it.
         </p>
+
+        <AtAGlance facts={toolFacts.fingeringChart} />
 
         <div className="no-print" style={{ textAlign: 'center', marginBottom: '2rem' }} role="group" aria-label="Choose your recorder">
           <Button.Group>
