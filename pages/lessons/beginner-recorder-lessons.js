@@ -249,7 +249,7 @@ const BeginnerRecorderLessons = () => {
                 <div className={styles.stepContent}>
                   <h3>Book Your First Lesson</h3>
                   <p>
-                    Choose a 30 or 60-minute lesson at a time that works for you. We'll discuss
+                    Choose a 45 or 60-minute lesson at a time that works for you. We'll discuss
                     your goals and I'll assess your starting point.
                   </p>
                 </div>
