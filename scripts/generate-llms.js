@@ -174,7 +174,7 @@ function buildFull(substackPosts) {
   parts.push('# Recorder Lessons FAQ', '', `Source: ${url('/faq')}`, '');
   for (const f of faqs) parts.push(`## ${f.question}`, '', f.answer, '', `Link: ${url('/faq#' + f.id)}`, '');
   parts.push('# Recorder Glossary', '', `Source: ${url('/glossary')}`, '');
-  for (const t of glossaryTerms) parts.push(`- **${t.term}** (${t.category}): ${t.definition}`);
+  for (const t of glossaryTerms) parts.push(`- **${t.term}** (${t.category}): ${t.definition} (${url('/glossary/' + t.slug)})`);
   parts.push('');
   parts.push('# What students say', '', `Source: ${url('/')}`, '');
   for (const t of testimonials) parts.push(`- "${t.quote}" - ${t.author} (${t.country})`);

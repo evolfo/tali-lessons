@@ -5,6 +5,8 @@ import { Container } from 'semantic-ui-react'
 import { PersonSchema, ServiceSchema } from '../components/StructuredData'
 import { serializeJsonLd } from '../lib/jsonld'
 import { faqs } from '../data/faq'
+import styles from '../styles/Faq.module.css'
+import { FaqAccordion, FaqItem } from '../components/FaqAccordion'
 
 const FAQ = () => {
   const faqSchema = {
@@ -50,27 +52,21 @@ const FAQ = () => {
       <PersonSchema />
       <ServiceSchema />
 
-      <Container style={{ marginTop: '6rem', marginBottom: '4rem' }}>
-        <h1 style={{ fontSize: '3rem', marginBottom: '1rem', textAlign: 'center' }}>
+      <Container className={styles.page}>
+        <h1 className={styles.title}>
           Recorder Lessons FAQ
         </h1>
-        <p style={{ fontSize: '1.2rem', textAlign: 'center', color: '#666', marginBottom: '3rem' }}>
+        <p className={styles.subtitle}>
           Common questions about learning recorder, answered by professional teacher Tali Rubinstein
         </p>
 
         {/* Table of Contents */}
-        <div style={{
-          background: '#f8f9fa',
-          padding: '2rem',
-          borderRadius: '8px',
-          marginBottom: '3rem',
-          border: '2px solid #e9ecef'
-        }}>
-          <h2 style={{ marginTop: 0, fontSize: '1.5rem', marginBottom: '1rem' }}>Quick Navigation</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '1rem' }}>
+        <nav aria-label="On this page" className={styles.toc}>
+          <h2 >Quick Navigation</h2>
+          <div className={styles.navGrid}>
             <div>
-              <h3 style={{ fontSize: '1.1rem', marginBottom: '0.5rem' }}>Getting Started</h3>
-              <ul className="faq-nav-list" style={{ listStyle: 'none', padding: 0 }}>
+              <h3 >Getting Started</h3>
+              <ul className="faq-nav-list" >
                 <li><a href="#cost">How much do lessons cost?</a></li>
                 <li><a href="#best-recorder">Best recorder for beginners</a></li>
                 <li><a href="#timeline">How long to learn?</a></li>
@@ -78,8 +74,8 @@ const FAQ = () => {
               </ul>
             </div>
             <div>
-              <h3 style={{ fontSize: '1.1rem', marginBottom: '0.5rem' }}>Learning Approach</h3>
-              <ul className="faq-nav-list" style={{ listStyle: 'none', padding: 0 }}>
+              <h3 >Learning Approach</h3>
+              <ul className="faq-nav-list" >
                 <li><a href="#adults">Can adults learn recorder?</a></li>
                 <li><a href="#read-music">Do I need to read music?</a></li>
                 <li><a href="#age">What age to start?</a></li>
@@ -87,8 +83,8 @@ const FAQ = () => {
               </ul>
             </div>
             <div>
-              <h3 style={{ fontSize: '1.1rem', marginBottom: '0.5rem' }}>Practice & Style</h3>
-              <ul className="faq-nav-list" style={{ listStyle: 'none', padding: 0 }}>
+              <h3 >Practice & Style</h3>
+              <ul className="faq-nav-list" >
                 <li><a href="#practice">How often to practice?</a></li>
                 <li><a href="#styles">What music styles?</a></li>
                 <li><a href="#equipment">What equipment needed?</a></li>
@@ -96,186 +92,171 @@ const FAQ = () => {
               </ul>
             </div>
           </div>
-        </div>
+        </nav>
 
         {/* FAQ Content */}
-        <div style={{ maxWidth: '900px', margin: '0 auto' }}>
+        <FaqAccordion className={styles.content}>
 
           {/* Question 1 */}
-          <div id="cost" style={{ marginBottom: '3rem', paddingBottom: '2rem', borderBottom: '1px solid #e9ecef' }}>
-            <h2 style={{ fontSize: '2rem', color: '#2c3e50', marginBottom: '1rem' }}>
-              How much do recorder lessons cost?
-            </h2>
+          <FaqItem id="cost" question="How much do recorder lessons cost?" headingLevel={2} bodyClassName={styles.section}>
             
-            <div style={{ background: '#e7f3ff', padding: '1.5rem', borderRadius: '8px', marginBottom: '1.5rem', border: '2px solid #4054c9' }}>
-              <h3 style={{ marginTop: 0, fontSize: '1.5rem', color: '#2c3e50', marginBottom: '1rem' }}>
-                🎵 Tali Rubinstein's Lesson Pricing
+            <div className={styles.callout}>
+              <h3 >
+                Tali Rubinstein's Lesson Pricing
               </h3>
-              <div className="table-scroll"><table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '0' }}>
+              <div className="table-scroll"><table >
                 <thead>
-                  <tr style={{ background: '#4054c9', color: 'white' }}>
-                    <th style={{ padding: '1rem', textAlign: 'left', border: '1px solid #4054c9' }}>Lesson Package</th>
-                    <th style={{ padding: '1rem', textAlign: 'left', border: '1px solid #4054c9' }}>Duration</th>
-                    <th style={{ padding: '1rem', textAlign: 'left', border: '1px solid #4054c9' }}>Price</th>
+                  <tr>
+                    <th>Lesson Package</th>
+                    <th>Duration</th>
+                    <th>Price</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Single Lesson</td>
-                    <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>45 minutes</td>
-                    <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}><strong>$95</strong></td>
-                  </tr>
-                  <tr style={{ background: '#f8f9fa' }}>
-                    <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Single Lesson</td>
-                    <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>60 minutes</td>
-                    <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}><strong>$105</strong></td>
+                    <td>Single Lesson</td>
+                    <td>45 minutes</td>
+                    <td><strong>$95</strong></td>
                   </tr>
                   <tr>
-                    <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>5-Lesson Package</td>
-                    <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>60 minutes each</td>
-                    <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}><strong>$498.75</strong> (5% savings)</td>
-                  </tr>
-                  <tr style={{ background: '#f8f9fa' }}>
-                    <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>10-Lesson Package</td>
-                    <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>60 minutes each</td>
-                    <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}><strong>$976.50</strong> (7% savings)</td>
+                    <td>Single Lesson</td>
+                    <td>60 minutes</td>
+                    <td><strong>$105</strong></td>
                   </tr>
                   <tr>
-                    <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>20-Lesson Package</td>
-                    <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>60 minutes each</td>
-                    <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}><strong>$1,890</strong> (10% savings)</td>
+                    <td>5-Lesson Package</td>
+                    <td>60 minutes each</td>
+                    <td><strong>$498.75</strong> (5% savings)</td>
+                  </tr>
+                  <tr>
+                    <td>10-Lesson Package</td>
+                    <td>60 minutes each</td>
+                    <td><strong>$976.50</strong> (7% savings)</td>
+                  </tr>
+                  <tr>
+                    <td>20-Lesson Package</td>
+                    <td>60 minutes each</td>
+                    <td><strong>$1,890</strong> (10% savings)</td>
                   </tr>
                 </tbody>
               </table></div>
             </div>
 
-            <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555', marginBottom: '1rem' }}>
+            <p >
               All lessons are conducted online via video call. Tali offers <strong>45-minute and 60-minute lessons</strong>, 
               with lesson packages providing increasing discounts for larger commitments. <Link href="/book-bundle">View all packages and book your lesson</Link>.
             </p>
 
             {/* General Market Pricing section removed per request */}
-          </div>
+          </FaqItem>
 
           {/* Question 2 */}
-          <div id="best-recorder" style={{ marginBottom: '3rem', paddingBottom: '2rem', borderBottom: '1px solid #e9ecef' }}>
-            <h2 style={{ fontSize: '2rem', color: '#2c3e50', marginBottom: '1rem' }}>
-              What is the best recorder for beginners?
-            </h2>
-            <div className="table-scroll"><table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '1rem' }}>
+          <FaqItem id="best-recorder" question="What is the best recorder for beginners?" headingLevel={2} bodyClassName={styles.section}>
+            <div className="table-scroll"><table >
               <thead>
-                <tr style={{ background: '#f8f9fa' }}>
-                  <th style={{ padding: '1rem', textAlign: 'left', border: '1px solid #dee2e6' }}>Recorder Model</th>
-                  <th style={{ padding: '1rem', textAlign: 'left', border: '1px solid #dee2e6' }}>Price</th>
-                  <th style={{ padding: '1rem', textAlign: 'left', border: '1px solid #dee2e6' }}>Best For</th>
+                <tr>
+                  <th>Recorder Model</th>
+                  <th>Price</th>
+                  <th>Best For</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}><strong>Yamaha YRS-23</strong></td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>$20-25</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Budget-conscious beginners, kids</td>
-                </tr>
-                <tr style={{ background: '#f8f9fa' }}>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}><strong>Aulos 203 Robin</strong></td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>$20-30</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Warm tone, very durable</td>
+                  <td><strong>Yamaha YRS-23</strong></td>
+                  <td>$20-25</td>
+                  <td>Budget-conscious beginners, kids</td>
                 </tr>
                 <tr>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}><strong>Mollenhauer Student</strong></td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>$60-100</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Adults, serious students, wooden option</td>
+                  <td><strong>Aulos 203 Robin</strong></td>
+                  <td>$20-30</td>
+                  <td>Warm tone, very durable</td>
                 </tr>
-                <tr style={{ background: '#f8f9fa' }}>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}><strong>Zen-On 2300</strong></td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>$25-35</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Excellent quality-to-price ratio</td>
+                <tr>
+                  <td><strong>Mollenhauer Student</strong></td>
+                  <td>$60-100</td>
+                  <td>Adults, serious students, wooden option</td>
+                </tr>
+                <tr>
+                  <td><strong>Zen-On 2300</strong></td>
+                  <td>$25-35</td>
+                  <td>Excellent quality-to-price ratio</td>
                 </tr>
               </tbody>
             </table></div>
-            <div style={{ background: '#e7f3ff', padding: '1.5rem', borderRadius: '8px', marginTop: '1rem' }}>
-              <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555', margin: 0 }}>
-                <strong>🎵 Recommendation:</strong> Start with a <strong>soprano (descant) recorder in C</strong>.
+            <div className={styles.callout}>
+              <p >
+                <strong>Recommendation:</strong> Start with a <strong>soprano (descant) recorder in C</strong>.
                 Plastic recorders are ideal for beginners - they're affordable, durable, and sound good.
                 Wooden recorders offer warmer tone but require more care and maintenance.
               </p>
             </div>
-          </div>
+          </FaqItem>
 
           {/* Question 3 */}
-          <div id="timeline" style={{ marginBottom: '3rem', paddingBottom: '2rem', borderBottom: '1px solid #e9ecef' }}>
-            <h2 style={{ fontSize: '2rem', color: '#2c3e50', marginBottom: '1rem' }}>
-              How long does it take to learn recorder?
-            </h2>
-            <div className="table-scroll"><table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '1rem' }}>
+          <FaqItem id="timeline" question="How long does it take to learn recorder?" headingLevel={2} bodyClassName={styles.section}>
+            <div className="table-scroll"><table >
               <thead>
-                <tr style={{ background: '#f8f9fa' }}>
-                  <th style={{ padding: '1rem', textAlign: 'left', border: '1px solid #dee2e6' }}>Time Period</th>
-                  <th style={{ padding: '1rem', textAlign: 'left', border: '1px solid #dee2e6' }}>What You Can Play</th>
+                <tr>
+                  <th>Time Period</th>
+                  <th>What You Can Play</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}><strong>1-2 weeks</strong></td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>First notes, very simple melodies (Hot Cross Buns, Mary Had a Little Lamb)</td>
-                </tr>
-                <tr style={{ background: '#f8f9fa' }}>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}><strong>2-3 months</strong></td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Folk songs, easy classical pieces, basic music reading</td>
+                  <td><strong>1-2 weeks</strong></td>
+                  <td>First notes, very simple melodies (Hot Cross Buns, Mary Had a Little Lamb)</td>
                 </tr>
                 <tr>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}><strong>6-12 months</strong></td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Intermediate baroque pieces, chromatic notes, simple ornamentation</td>
-                </tr>
-                <tr style={{ background: '#f8f9fa' }}>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}><strong>1-2 years</strong></td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Advanced repertoire (Handel sonatas, Bach), complex techniques</td>
+                  <td><strong>2-3 months</strong></td>
+                  <td>Folk songs, easy classical pieces, basic music reading</td>
                 </tr>
                 <tr>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}><strong>2+ years</strong></td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Professional-level performance, virtuosic pieces, advanced ornamentation</td>
+                  <td><strong>6-12 months</strong></td>
+                  <td>Intermediate baroque pieces, chromatic notes, simple ornamentation</td>
+                </tr>
+                <tr>
+                  <td><strong>1-2 years</strong></td>
+                  <td>Advanced repertoire (Handel sonatas, Bach), complex techniques</td>
+                </tr>
+                <tr>
+                  <td><strong>2+ years</strong></td>
+                  <td>Professional-level performance, virtuosic pieces, advanced ornamentation</td>
                 </tr>
               </tbody>
             </table></div>
-            <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555' }}>
+            <p >
               <strong>Key factor:</strong> Consistent daily practice (15-30 minutes) dramatically accelerates progress.
               Students who practice daily advance 3-4 times faster than those practicing sporadically.
             </p>
-          </div>
+          </FaqItem>
 
           {/* Question 4 */}
-          <div id="difficulty" style={{ marginBottom: '3rem', paddingBottom: '2rem', borderBottom: '1px solid #e9ecef' }}>
-            <h2 style={{ fontSize: '2rem', color: '#2c3e50', marginBottom: '1rem' }}>
-              Is recorder hard to learn?
-            </h2>
-            <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555', marginBottom: '1rem' }}>
+          <FaqItem id="difficulty" question="Is recorder hard to learn?" headingLevel={2} bodyClassName={styles.section}>
+            <p >
               <strong>No, the recorder is one of the easiest instruments to start.</strong> Here's why:
             </p>
-            <ol style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555' }}>
+            <ol >
               <li><strong>Immediate sound:</strong> You can produce your first notes in minutes, unlike instruments that take weeks to make a pleasant sound (violin, oboe, brass instruments).</li>
               <li><strong>Simple fingerings:</strong> Basic notes use straightforward finger patterns that are easy to memorize.</li>
               <li><strong>Affordable start:</strong> Quality beginner instruments cost $20-30, removing financial barriers.</li>
               <li><strong>Quick progress:</strong> Most students play recognizable melodies within 2-3 weeks.</li>
               <li><strong>Portable:</strong> Easy to practice anywhere, anytime.</li>
             </ol>
-            <div style={{ background: '#fff3cd', padding: '1.5rem', borderRadius: '8px', marginTop: '1rem', border: '1px solid #ffc107' }}>
-              <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555', margin: 0 }}>
+            <div className={styles.callout}>
+              <p >
                 <strong>However:</strong> While <em>starting</em> is easy, <em>mastering</em> the recorder requires dedication.
                 Advanced baroque ornamentation, virtuosic technique, and professional-level performance take years of practice -
                 just like any serious instrument.
               </p>
             </div>
-          </div>
+          </FaqItem>
 
           {/* Question 5 */}
-          <div id="adults" style={{ marginBottom: '3rem', paddingBottom: '2rem', borderBottom: '1px solid #e9ecef' }}>
-            <h2 style={{ fontSize: '2rem', color: '#2c3e50', marginBottom: '1rem' }}>
-              Can adults learn recorder?
-            </h2>
-            <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555', marginBottom: '1rem' }}>
+          <FaqItem id="adults" question="Can adults learn recorder?" headingLevel={2} bodyClassName={styles.section}>
+            <p >
               <strong>Absolutely! Adults often learn recorder faster than children.</strong> Here's why the recorder is perfect for adult learners:
             </p>
-            <ul style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555' }}>
+            <ul >
               <li><strong>Better focus:</strong> Adults can concentrate for longer periods and practice more efficiently.</li>
               <li><strong>Faster comprehension:</strong> Music theory and concepts click more quickly for adult learners.</li>
               <li><strong>Quick satisfaction:</strong> Many adults play recognizable songs within their first month.</li>
@@ -283,303 +264,282 @@ const FAQ = () => {
               <li><strong>Low pressure:</strong> Learn at your own pace without performance anxiety.</li>
               <li><strong>Brain benefits:</strong> Learning music as an adult improves memory, coordination, and cognitive function.</li>
             </ul>
-            <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555', fontStyle: 'italic' }}>
+            <p >
               Many of my students are adults in their 40s, 50s, 60s, and beyond who are discovering music for the first time
               or returning after decades away. It's never too late to start!
             </p>
-          </div>
+          </FaqItem>
 
           {/* Question 6 */}
-          <div id="read-music" style={{ marginBottom: '3rem', paddingBottom: '2rem', borderBottom: '1px solid #e9ecef' }}>
-            <h2 style={{ fontSize: '2rem', color: '#2c3e50', marginBottom: '1rem' }}>
-              Do I need to read music to learn recorder?
-            </h2>
-            <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555', marginBottom: '1rem' }}>
+          <FaqItem id="read-music" question="Do I need to read music to learn recorder?" headingLevel={2} bodyClassName={styles.section}>
+            <p >
               <strong>No prior music reading required!</strong> Recorder lessons teach music reading alongside playing technique.
             </p>
-            <div className="table-scroll"><table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '1rem' }}>
+            <div className="table-scroll"><table >
               <thead>
-                <tr style={{ background: '#f8f9fa' }}>
-                  <th style={{ padding: '1rem', textAlign: 'left', border: '1px solid #dee2e6' }}>Timeline</th>
-                  <th style={{ padding: '1rem', textAlign: 'left', border: '1px solid #dee2e6' }}>Reading Level</th>
+                <tr>
+                  <th>Timeline</th>
+                  <th>Reading Level</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Week 1-2</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Finger charts, note names (B, A, G)</td>
-                </tr>
-                <tr style={{ background: '#f8f9fa' }}>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Month 1-2</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Simple staff notation, basic rhythms</td>
+                  <td>Week 1-2</td>
+                  <td>Finger charts, note names (B, A, G)</td>
                 </tr>
                 <tr>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Month 3-6</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Standard notation, all notes, rhythm variations</td>
+                  <td>Month 1-2</td>
+                  <td>Simple staff notation, basic rhythms</td>
                 </tr>
-                <tr style={{ background: '#f8f9fa' }}>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>6+ months</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Fluent sight-reading, dynamics, articulation</td>
+                <tr>
+                  <td>Month 3-6</td>
+                  <td>Standard notation, all notes, rhythm variations</td>
+                </tr>
+                <tr>
+                  <td>6+ months</td>
+                  <td>Fluent sight-reading, dynamics, articulation</td>
                 </tr>
               </tbody>
             </table></div>
-            <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555', marginTop: '1rem' }}>
+            <p >
               Learning to read music <em>while</em> learning recorder is actually easier than learning notation separately.
               You immediately apply what you learn, making it stick faster.
             </p>
-          </div>
+          </FaqItem>
 
           {/* Question 7 */}
-          <div id="age" style={{ marginBottom: '3rem', paddingBottom: '2rem', borderBottom: '1px solid #e9ecef' }}>
-            <h2 style={{ fontSize: '2rem', color: '#2c3e50', marginBottom: '1rem' }}>
-              What age should you start recorder lessons?
-            </h2>
-            <div className="table-scroll"><table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '1rem' }}>
+          <FaqItem id="age" question="What age should you start recorder lessons?" headingLevel={2} bodyClassName={styles.section}>
+            <div className="table-scroll"><table >
               <thead>
-                <tr style={{ background: '#f8f9fa' }}>
-                  <th style={{ padding: '1rem', textAlign: 'left', border: '1px solid #dee2e6' }}>Age Range</th>
-                  <th style={{ padding: '1rem', textAlign: 'left', border: '1px solid #dee2e6' }}>Recommended?</th>
-                  <th style={{ padding: '1rem', textAlign: 'left', border: '1px solid #dee2e6' }}>Details</th>
+                <tr>
+                  <th>Age Range</th>
+                  <th>Recommended?</th>
+                  <th>Details</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Under 7</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Usually too young</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Hand coordination and attention span still developing</td>
-                </tr>
-                <tr style={{ background: '#f8f9fa' }}>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>7-8</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Possible</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Depends on individual child's maturity and interest</td>
+                  <td>Under 7</td>
+                  <td>Usually too young</td>
+                  <td>Hand coordination and attention span still developing</td>
                 </tr>
                 <tr>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}><strong>8-17</strong></td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}><strong>Ideal</strong></td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Good coordination, focus, follows instructions well</td>
+                  <td>7-8</td>
+                  <td>Possible</td>
+                  <td>Depends on individual child's maturity and interest</td>
                 </tr>
-                <tr style={{ background: '#f8f9fa' }}>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}><strong>18+</strong></td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}><strong>Excellent</strong></td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Adults learn efficiently, never too late to start!</td>
+                <tr>
+                  <td><strong>8-17</strong></td>
+                  <td><strong>Ideal</strong></td>
+                  <td>Good coordination, focus, follows instructions well</td>
+                </tr>
+                <tr>
+                  <td><strong>18+</strong></td>
+                  <td><strong>Excellent</strong></td>
+                  <td>Adults learn efficiently, never too late to start!</td>
                 </tr>
               </tbody>
             </table></div>
-            <div style={{ background: '#e7f3ff', padding: '1.5rem', borderRadius: '8px', marginTop: '1rem' }}>
-              <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555', margin: 0 }}>
+            <div className={styles.callout}>
+              <p >
                 <strong>Bottom line:</strong> Age 8+ is ideal for children. Adults can start at any age -
                 I have students in their 60s and 70s who are thriving!
               </p>
             </div>
-          </div>
+          </FaqItem>
 
           {/* Question 8 */}
-          <div id="online" style={{ marginBottom: '3rem', paddingBottom: '2rem', borderBottom: '1px solid #e9ecef' }}>
-            <h2 style={{ fontSize: '2rem', color: '#2c3e50', marginBottom: '1rem' }}>
-              Are online recorder lessons effective?
-            </h2>
-            <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555', marginBottom: '1rem' }}>
+          <FaqItem id="online" question="Are online recorder lessons effective?" headingLevel={2} bodyClassName={styles.section}>
+            <p >
               <strong>Yes! Online recorder lessons are highly effective - often more so than in-person.</strong> Here's why:
             </p>
-            <div className="table-scroll"><table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '1rem' }}>
+            <div className="table-scroll"><table >
               <thead>
-                <tr style={{ background: '#f8f9fa' }}>
-                  <th style={{ padding: '1rem', textAlign: 'left', border: '1px solid #dee2e6' }}>Advantage</th>
-                  <th style={{ padding: '1rem', textAlign: 'left', border: '1px solid #dee2e6' }}>Why It Works</th>
+                <tr>
+                  <th>Advantage</th>
+                  <th>Why It Works</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Clear fingering view</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Camera angle shows fingers up close, clearer than in-person</td>
-                </tr>
-                <tr style={{ background: '#f8f9fa' }}>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Session recording</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Review lessons anytime for perfect practice reference</td>
+                  <td>Clear fingering view</td>
+                  <td>Camera angle shows fingers up close, clearer than in-person</td>
                 </tr>
                 <tr>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Scheduling flexibility</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>No commute, easier to fit into busy schedules</td>
-                </tr>
-                <tr style={{ background: '#f8f9fa' }}>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Access to specialists</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Learn from expert teachers anywhere in the world</td>
+                  <td>Session recording</td>
+                  <td>Review lessons anytime for perfect practice reference</td>
                 </tr>
                 <tr>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Comfortable environment</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Learn from home, less performance anxiety</td>
+                  <td>Scheduling flexibility</td>
+                  <td>No commute, easier to fit into busy schedules</td>
                 </tr>
-                <tr style={{ background: '#f8f9fa' }}>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Digital resources</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Easy sharing of sheet music, backing tracks, exercises</td>
+                <tr>
+                  <td>Access to specialists</td>
+                  <td>Learn from expert teachers anywhere in the world</td>
+                </tr>
+                <tr>
+                  <td>Comfortable environment</td>
+                  <td>Learn from home, less performance anxiety</td>
+                </tr>
+                <tr>
+                  <td>Digital resources</td>
+                  <td>Easy sharing of sheet music, backing tracks, exercises</td>
                 </tr>
               </tbody>
             </table></div>
-            <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555' }}>
+            <p >
               Many students actually <em>prefer</em> online lessons. The sound quality is excellent with modern microphones,
               and the visual clarity often surpasses in-person instruction.
             </p>
-          </div>
+          </FaqItem>
 
           {/* Question 9 */}
-          <div id="practice" style={{ marginBottom: '3rem', paddingBottom: '2rem', borderBottom: '1px solid #e9ecef' }}>
-            <h2 style={{ fontSize: '2rem', color: '#2c3e50', marginBottom: '1rem' }}>
-              How often should I practice recorder?
-            </h2>
-            <div className="table-scroll"><table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '1rem' }}>
+          <FaqItem id="practice" question="How often should I practice recorder?" headingLevel={2} bodyClassName={styles.section}>
+            <div className="table-scroll"><table >
               <thead>
-                <tr style={{ background: '#f8f9fa' }}>
-                  <th style={{ padding: '1rem', textAlign: 'left', border: '1px solid #dee2e6' }}>Level</th>
-                  <th style={{ padding: '1rem', textAlign: 'left', border: '1px solid #dee2e6' }}>Daily Practice</th>
-                  <th style={{ padding: '1rem', textAlign: 'left', border: '1px solid #dee2e6' }}>Weekly Total</th>
+                <tr>
+                  <th>Level</th>
+                  <th>Daily Practice</th>
+                  <th>Weekly Total</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Beginner</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>15-20 minutes</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>1.75-2.3 hours</td>
-                </tr>
-                <tr style={{ background: '#f8f9fa' }}>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Intermediate</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>20-30 minutes</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>2.3-3.5 hours</td>
+                  <td>Beginner</td>
+                  <td>15-20 minutes</td>
+                  <td>1.75-2.3 hours</td>
                 </tr>
                 <tr>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Advanced</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>30-60 minutes</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>3.5-7 hours</td>
+                  <td>Intermediate</td>
+                  <td>20-30 minutes</td>
+                  <td>2.3-3.5 hours</td>
                 </tr>
-                <tr style={{ background: '#f8f9fa' }}>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Professional</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>1-2+ hours</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>7-14+ hours</td>
+                <tr>
+                  <td>Advanced</td>
+                  <td>30-60 minutes</td>
+                  <td>3.5-7 hours</td>
+                </tr>
+                <tr>
+                  <td>Professional</td>
+                  <td>1-2+ hours</td>
+                  <td>7-14+ hours</td>
                 </tr>
               </tbody>
             </table></div>
-            <div style={{ background: '#d4edda', padding: '1.5rem', borderRadius: '8px', marginTop: '1rem', border: '1px solid #28a745' }}>
-              <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#155724', margin: 0 }}>
+            <div className={styles.callout}>
+              <p >
                 <strong>Key Principle:</strong> Consistency beats duration. Daily 15-minute sessions are FAR more effective
                 than one weekly 90-minute marathon. Your brain and muscle memory develop through regular, spaced repetition.
               </p>
             </div>
-            <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555', marginTop: '1rem' }}>
+            <p >
               <strong>Practice tips:</strong>
             </p>
-            <ul style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555' }}>
+            <ul >
               <li>Same time each day builds habit</li>
               <li>Quality over quantity - focused practice beats mindless repetition</li>
               <li>Start slow, increase gradually</li>
               <li>Break practice into sections (technique, pieces, sight-reading)</li>
               <li>Take breaks if frustrated - come back fresh</li>
             </ul>
-          </div>
+          </FaqItem>
 
           {/* Question 10 */}
-          <div id="styles" style={{ marginBottom: '3rem', paddingBottom: '2rem', borderBottom: '1px solid #e9ecef' }}>
-            <h2 style={{ fontSize: '2rem', color: '#2c3e50', marginBottom: '1rem' }}>
-              What styles of music can you play on recorder?
-            </h2>
-            <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555', marginBottom: '1rem' }}>
+          <FaqItem id="styles" question="What styles of music can you play on recorder?" headingLevel={2} bodyClassName={styles.section}>
+            <p >
               The recorder is surprisingly versatile! Here's what you can play:
             </p>
-            <div className="table-scroll"><table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '1rem' }}>
+            <div className="table-scroll"><table >
               <thead>
-                <tr style={{ background: '#f8f9fa' }}>
-                  <th style={{ padding: '1rem', textAlign: 'left', border: '1px solid #dee2e6' }}>Music Style</th>
-                  <th style={{ padding: '1rem', textAlign: 'left', border: '1px solid #dee2e6' }}>Examples</th>
+                <tr>
+                  <th>Music Style</th>
+                  <th>Examples</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}><strong>Baroque</strong></td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Handel sonatas, Bach partita, Telemann fantasias, Vivaldi concerti</td>
-                </tr>
-                <tr style={{ background: '#f8f9fa' }}>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}><strong>Renaissance</strong></td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Dance music, consort pieces, van Eyck divisions</td>
+                  <td><strong>Baroque</strong></td>
+                  <td>Handel sonatas, Bach partita, Telemann fantasias, Vivaldi concerti</td>
                 </tr>
                 <tr>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}><strong>Folk & Traditional</strong></td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Irish jigs, Scottish reels, English folk songs, American traditional</td>
-                </tr>
-                <tr style={{ background: '#f8f9fa' }}>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}><strong>Jazz</strong></td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Standards, improvisation, bebop (with specialized instruction)</td>
+                  <td><strong>Renaissance</strong></td>
+                  <td>Dance music, consort pieces, van Eyck divisions</td>
                 </tr>
                 <tr>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}><strong>Latin</strong></td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Bossa nova, samba, tango, son montuno</td>
-                </tr>
-                <tr style={{ background: '#f8f9fa' }}>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}><strong>Contemporary Classical</strong></td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>20th/21st century compositions, extended techniques</td>
+                  <td><strong>Folk & Traditional</strong></td>
+                  <td>Irish jigs, Scottish reels, English folk songs, American traditional</td>
                 </tr>
                 <tr>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}><strong>Pop Arrangements</strong></td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Movie themes, popular songs adapted for recorder</td>
+                  <td><strong>Jazz</strong></td>
+                  <td>Standards, improvisation, bebop (with specialized instruction)</td>
                 </tr>
-                <tr style={{ background: '#f8f9fa' }}>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}><strong>World Music</strong></td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Klezmer, flamenco, Celtic, Asian traditional</td>
+                <tr>
+                  <td><strong>Latin</strong></td>
+                  <td>Bossa nova, samba, tango, son montuno</td>
+                </tr>
+                <tr>
+                  <td><strong>Contemporary Classical</strong></td>
+                  <td>20th/21st century compositions, extended techniques</td>
+                </tr>
+                <tr>
+                  <td><strong>Pop Arrangements</strong></td>
+                  <td>Movie themes, popular songs adapted for recorder</td>
+                </tr>
+                <tr>
+                  <td><strong>World Music</strong></td>
+                  <td>Klezmer, flamenco, Celtic, Asian traditional</td>
                 </tr>
               </tbody>
             </table></div>
-            <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555' }}>
+            <p >
               The recorder's baroque repertoire alone provides a lifetime of beautiful, challenging music.
               But modern players are expanding the instrument's range into jazz, contemporary classical, and popular music.
             </p>
-          </div>
+          </FaqItem>
 
           {/* Additional Questions */}
-          <div id="equipment" style={{ marginBottom: '3rem', paddingBottom: '2rem', borderBottom: '1px solid #e9ecef' }}>
-            <h2 style={{ fontSize: '2rem', color: '#2c3e50', marginBottom: '1rem' }}>
-              What equipment do I need for recorder lessons?
-            </h2>
-            <div className="table-scroll"><table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '1rem' }}>
+          <FaqItem id="equipment" question="What equipment do I need for recorder lessons?" headingLevel={2} bodyClassName={styles.section}>
+            <div className="table-scroll"><table >
               <thead>
-                <tr style={{ background: '#f8f9fa' }}>
-                  <th style={{ padding: '1rem', textAlign: 'left', border: '1px solid #dee2e6' }}>Item</th>
-                  <th style={{ padding: '1rem', textAlign: 'left', border: '1px solid #dee2e6' }}>Cost</th>
-                  <th style={{ padding: '1rem', textAlign: 'left', border: '1px solid #dee2e6' }}>Required?</th>
+                <tr>
+                  <th>Item</th>
+                  <th>Cost</th>
+                  <th>Required?</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Recorder (soprano)</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>$20-100</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>✅ Required</td>
-                </tr>
-                <tr style={{ background: '#f8f9fa' }}>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Music stand</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>$15-40</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Recommended</td>
+                  <td>Recorder (soprano)</td>
+                  <td>$20-100</td>
+                  <td>Required</td>
                 </tr>
                 <tr>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Metronome app</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Free</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>Recommended</td>
+                  <td>Music stand</td>
+                  <td>$15-40</td>
+                  <td>Recommended</td>
                 </tr>
                 <tr>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>For online lessons: Computer/tablet with camera</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>N/A</td>
-                  <td style={{ padding: '1rem', border: '1px solid #dee2e6' }}>✅ Required for online</td>
+                  <td>Metronome app</td>
+                  <td>Free</td>
+                  <td>Recommended</td>
+                </tr>
+                <tr>
+                  <td>For online lessons: Computer/tablet with camera</td>
+                  <td>N/A</td>
+                  <td>Required for online</td>
                 </tr>
               </tbody>
             </table></div>
-            <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555' }}>
+            <p >
               <strong>Total startup cost:</strong> $40-150 for everything you need to begin.
             </p>
-          </div>
+          </FaqItem>
 
-          <div id="transfer" style={{ marginBottom: '3rem' }}>
-            <h2 style={{ fontSize: '2rem', color: '#2c3e50', marginBottom: '1rem' }}>
-              Do recorder skills transfer to other instruments?
-            </h2>
-            <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555', marginBottom: '1rem' }}>
+          <FaqItem id="transfer" question="Do recorder skills transfer to other instruments?" headingLevel={2} bodyClassName={styles.section}>
+            <p >
               <strong>Yes! Recorder builds fundamental musical skills that transfer beautifully to other instruments:</strong>
             </p>
-            <ul style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555' }}>
+            <ul >
               <li><strong>Music reading:</strong> Treble clef reading transfers directly to flute, violin, oboe</li>
               <li><strong>Breath control:</strong> Essential foundation for all wind instruments</li>
               <li><strong>Finger dexterity:</strong> Helps with woodwinds, piano, guitar</li>
@@ -587,42 +547,22 @@ const FAQ = () => {
               <li><strong>Music theory:</strong> Applies universally to any instrument</li>
               <li><strong>Rhythm skills:</strong> Transfers to all music-making</li>
             </ul>
-            <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555', fontStyle: 'italic' }}>
+            <p >
               Many professional flutists, oboists, and clarinetists started on recorder. It's an excellent foundation instrument
               for children who may want to switch to band instruments later.
             </p>
-          </div>
+          </FaqItem>
 
-        </div>
+        </FaqAccordion>
 
         {/* CTA Section */}
-        <div style={{
-          background: 'linear-gradient(135deg, #667eea15 0%, #764ba215 100%)',
-          padding: '3rem 2rem',
-          borderRadius: '12px',
-          textAlign: 'center',
-          marginTop: '4rem'
-        }}>
-          <h2 style={{ fontSize: '2rem', marginTop: 0 }}>Ready to Start Your Recorder Journey?</h2>
-          <p style={{ fontSize: '1.2rem', maxWidth: '700px', margin: '0 auto 2rem' }}>
+        <div className={styles.cta}>
+          <h2>Ready to Start Your Recorder Journey?</h2>
+          <p>
             Get personalized instruction from professional teacher Tali Rubinstein.
             Book your first lesson today and start making music!
           </p>
-          <Link
-            href="/book-bundle"
-            style={{
-              display: 'inline-block',
-              background: '#4054c9',
-              color: 'white',
-              padding: '1.25rem 3rem',
-              borderRadius: '50px',
-              fontWeight: '700',
-              fontSize: '1.2rem',
-              textDecoration: 'none',
-              boxShadow: '0 4px 15px rgba(102, 126, 234, 0.4)',
-              transition: 'all 0.3s'
-            }}
-          >
+          <Link href="/book-bundle" className={styles.button}>
             Book Your First Lesson
           </Link>
         </div>

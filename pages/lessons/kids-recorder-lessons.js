@@ -5,6 +5,9 @@ import { PersonSchema, ServiceSchema, CourseSchema } from '../../components/Stru
 import styles from '../../styles/LessonPage.module.css'
 import LessonPaths from '../../components/LessonPaths'
 import LessonPricing from '../../components/LessonPricing'
+import AtAGlance from '../../components/AtAGlance'
+import { FaqAccordion, FaqItem } from '../../components/FaqAccordion'
+import { lessonFacts } from '../../data/atAGlance'
 
 const KidsRecorderLessons = () => {
   return (
@@ -54,6 +57,7 @@ const KidsRecorderLessons = () => {
 
         <section className={styles.lessonContent}>
           <div className={styles.container}>
+            <AtAGlance lesson facts={lessonFacts.kids} />
               <h2>Why Recorder for Kids?</h2>
 
               <p className={styles.leadText}>
@@ -62,28 +66,28 @@ const KidsRecorderLessons = () => {
 
               <div className={styles.benefitsGrid}>
                 <div className={`${styles.benefitCard} ${styles.kids}`}>
-                  <h3>🎵 Build Musical Foundation</h3>
+                  <h3>Build Musical Foundation</h3>
                   <p>
                     Recorder teaches music reading, rhythm, pitch recognition, and listening skills—the building blocks for any instrument.
                   </p>
                 </div>
 
                 <div className={`${styles.benefitCard} ${styles.kids}`}>
-                  <h3>✨ Quick Progress</h3>
+                  <h3>Quick Progress</h3>
                   <p>
                     Kids love seeing results fast! Most students play recognizable songs within their first few lessons, building confidence and motivation.
                   </p>
                 </div>
 
                 <div className={`${styles.benefitCard} ${styles.kids}`}>
-                  <h3>🎯 Engaging Lessons</h3>
+                  <h3>Engaging Lessons</h3>
                   <p>
                     I keep lessons fun with games, favorite songs, and achievable goals. Kids stay excited about practicing and making music.
                   </p>
                 </div>
 
                 <div className={`${styles.benefitCard} ${styles.kids}`}>
-                  <h3>💻 Online Convenience</h3>
+                  <h3>Online Convenience</h3>
                   <p>
                     No driving to lessons! Kids learn from the comfort of home, and parents can be present if they'd like. Perfect for busy families.
                   </p>
@@ -178,7 +182,7 @@ const KidsRecorderLessons = () => {
                   <h3>Ages 8-10</h3>
                   <p><strong>Focus:</strong> Fun, games, and building confidence</p>
                   <ul>
-                    <li>Short, engaging lessons (30 minutes)</li>
+                    <li>Short, engaging lessons (45 minutes)</li>
                     <li>Simple songs with immediate success</li>
                     <li>Visual learning aids and games</li>
                     <li>Parent involvement encouraged</li>
@@ -190,7 +194,7 @@ const KidsRecorderLessons = () => {
                   <h3>Ages 11-13</h3>
                   <p><strong>Focus:</strong> Building skills and musicality</p>
                   <ul>
-                    <li>30 or 60-minute lessons</li>
+                    <li>45 or 60-minute lessons</li>
                     <li>More challenging repertoire</li>
                     <li>Music theory integration</li>
                     <li>Exploring different musical styles</li>
@@ -236,10 +240,10 @@ const KidsRecorderLessons = () => {
 
               <h2>Getting Started</h2>
 
-              <div className="getting-started">
-                <div className="step">
-                  <div className="step-number">1</div>
-                  <div className="step-content">
+              <div className={styles.gettingStarted}>
+                <div className={styles.step}>
+                  <div className={`${styles.stepNumber} ${styles.kids}`}>1</div>
+                  <div className={styles.stepContent}>
                     <h3>Book a Lesson</h3>
                     <p>
                       Schedule a lesson to see if recorder lessons are a good fit for your child. No long-term commitment required.
@@ -247,9 +251,9 @@ const KidsRecorderLessons = () => {
                   </div>
                 </div>
 
-                <div className="step">
-                  <div className="step-number">2</div>
-                  <div className="step-content">
+                <div className={styles.step}>
+                  <div className={`${styles.stepNumber} ${styles.kids}`}>2</div>
+                  <div className={styles.stepContent}>
                     <h3>Get a Recorder</h3>
                     <p>
                       Don't worry if you don't have one yet! I'll recommend an appropriate instrument based on your child's age and hand size. Quality student recorders start around $20-30.
@@ -257,9 +261,9 @@ const KidsRecorderLessons = () => {
                   </div>
                 </div>
 
-                <div className="step">
-                  <div className="step-number">3</div>
-                  <div className="step-content">
+                <div className={styles.step}>
+                  <div className={`${styles.stepNumber} ${styles.kids}`}>3</div>
+                  <div className={styles.stepContent}>
                     <h3>Start Learning!</h3>
                     <p>
                       We'll meet online via Zoom. Your child will start making music right away. I provide all materials, practice guides, and ongoing support.
@@ -270,49 +274,43 @@ const KidsRecorderLessons = () => {
 
               <h2>Parents' FAQs</h2>
 
-              <div className={styles.faq}>
-                <div className={`${styles.faqItem} ${styles.kids}`}>
-                  <h3>What age is best to start recorder?</h3>
+              <FaqAccordion>
+                <FaqItem question="What age is best to start recorder?">
                   <p>
-                    I recommend starting at age 7 or older. At this age, kids have the hand coordination, attention span, and ability to follow instructions needed for successful lessons. That said, every child is different—if your 7-year-old is ready, we can try a lesson!
+                    I recommend starting at age 8 or older. At this age, kids have the hand coordination, attention span, and ability to follow instructions needed for successful lessons. That said, every child is different—if your 7-year-old is ready, we can try a lesson!
                   </p>
-                </div>
+                </FaqItem>
 
-                <div className={`${styles.faqItem} ${styles.kids}`}>
-                  <h3>How long are lessons for kids?</h3>
+                <FaqItem question="How long are lessons for kids?">
                   <p>
-                    For younger children (8-10), I recommend 30-minute lessons. Older kids and teens (11+) often benefit from 60-minute lessons. We can adjust as needed based on your child's attention span and goals.
+                    For younger children (8-10), I recommend 45-minute lessons. Older kids and teens (11+) often benefit from 60-minute lessons. We can adjust as needed based on your child's attention span and goals.
                   </p>
-                </div>
+                </FaqItem>
 
-                <div className={`${styles.faqItem} ${styles.kids}`}>
-                  <h3>Do I need to sit with my child during lessons?</h3>
+                <FaqItem question="Do I need to sit with my child during lessons?">
                   <p>
                     For younger students (8-10), it's helpful if a parent is nearby, especially at first. Older students usually prefer independent lessons. I'll let you know what works best for your child's age and personality.
                   </p>
-                </div>
+                </FaqItem>
 
-                <div className={`${styles.faqItem} ${styles.kids}`}>
-                  <h3>What equipment do we need?</h3>
+                <FaqItem question="What equipment do we need?">
                   <p>
                     You'll need: (1) A recorder (I'll recommend one), (2) A computer/tablet with camera and microphone, (3) A quiet space for lessons, (4) A music stand (optional but helpful). That's it!
                   </p>
-                </div>
+                </FaqItem>
 
-                <div className={`${styles.faqItem} ${styles.kids}`}>
-                  <h3>How much practice is required?</h3>
+                <FaqItem question="How much practice is required?">
                   <p>
                     I recommend 15-20 minutes daily for younger students, 20-30 minutes for older students and teens. Consistent short practice is better than one long session. I teach kids how to practice effectively.
                   </p>
-                </div>
+                </FaqItem>
 
-                <div className={`${styles.faqItem} ${styles.kids}`}>
-                  <h3>Can recorder skills transfer to other instruments?</h3>
+                <FaqItem question="Can recorder skills transfer to other instruments?">
                   <p>
                     Absolutely! Recorder teaches music reading, rhythm, breath control, and musical expression—all of which transfer to other instruments. Many professional flutists, oboists, and clarinetists started on recorder.
                   </p>
-                </div>
-              </div>
+                </FaqItem>
+              </FaqAccordion>
 
               <div className={`${styles.ctaSection} ${styles.kids}`}>
                 <h2>Give Your Child the Gift of Music</h2>

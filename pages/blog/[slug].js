@@ -9,6 +9,7 @@ import Parser from 'rss-parser'
 const glob = require('glob')
 
 import BlogLayout from '../../components/BlogLayout'
+import { demoteH1 } from '../../lib/demoteHeadings'
 import SocialShare from '../../components/SocialShare'
 import LessonPaths from '../../components/LessonPaths'
 import { BreadcrumbSchema, PERSON_ID, ORGANIZATION_ID } from '../../components/StructuredData'
@@ -396,7 +397,7 @@ export async function getStaticProps({ ...ctx }) {
             keywords: keywords,
             category: category,
           },
-          markdownBody: fullContent,
+          markdownBody: demoteH1(fullContent),
           isSubstack: true,
           slug,
         },

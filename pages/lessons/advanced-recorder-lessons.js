@@ -6,6 +6,9 @@ import { serializeJsonLd } from '../../lib/jsonld'
 import styles from '../../styles/LessonPage.module.css'
 import LessonPaths from '../../components/LessonPaths'
 import LessonPricing from '../../components/LessonPricing'
+import AtAGlance from '../../components/AtAGlance'
+import { lessonFacts } from '../../data/atAGlance'
+import { FaqAccordion, FaqItem } from '../../components/FaqAccordion'
 
 const AdvancedRecorderLessons = () => {
   const faqSchema = {
@@ -85,6 +88,7 @@ const AdvancedRecorderLessons = () => {
 
         <section className={styles.lessonContent}>
           <div className={styles.container}>
+            <AtAGlance lesson facts={lessonFacts.advanced} />
               <h2>Take Your Playing to the Next Level</h2>
 
               <p className={styles.leadText}>
@@ -95,7 +99,7 @@ const AdvancedRecorderLessons = () => {
 
               <div className={styles.benefitsGrid}>
                 <div className={`${styles.benefitCard} ${styles.advanced}`}>
-                  <h3>🎼 Professional Repertoire</h3>
+                  <h3>Professional Repertoire</h3>
                   <p>
                     Master demanding works from Bach to contemporary composers. We'll work on
                     virtuosic passages, complex ornamentation, and performance-ready interpretation.
@@ -103,7 +107,7 @@ const AdvancedRecorderLessons = () => {
                 </div>
 
                 <div className={`${styles.benefitCard} ${styles.advanced}`}>
-                  <h3>🎺 Jazz & Improvisation</h3>
+                  <h3>Jazz & Improvisation</h3>
                   <p>
                     Unique specialty: Learn jazz improvisation on recorder. As a Berklee graduate,
                     I'll teach you jazz theory, Latin styles, and how to improvise with confidence.
@@ -111,7 +115,7 @@ const AdvancedRecorderLessons = () => {
                 </div>
 
                 <div className={`${styles.benefitCard} ${styles.advanced}`}>
-                  <h3>🔧 Extended Techniques</h3>
+                  <h3>Extended Techniques</h3>
                   <p>
                     Explore contemporary techniques: multiphonics, flutter tonguing, glissandi,
                     circular breathing. Electric recorder, effects pedals, and modern approaches.
@@ -119,7 +123,7 @@ const AdvancedRecorderLessons = () => {
                 </div>
 
                 <div className={`${styles.benefitCard} ${styles.advanced}`}>
-                  <h3>🎯 Performance Coaching</h3>
+                  <h3>Performance Coaching</h3>
                   <p>
                     Prepare for auditions, recitals, or recordings. Get feedback from a professional
                     performer who understands what it takes to succeed on stage.
@@ -300,6 +304,17 @@ const AdvancedRecorderLessons = () => {
                 </p>
                 <cite>— Emma S., Conservatory Student</cite>
               </blockquote>
+
+              <h2>Frequently Asked Questions</h2>
+
+              {/* Same questions and answers as the FAQPage JSON-LD above, so the markup matches visible content. */}
+              <FaqAccordion>
+                {faqSchema.mainEntity.map((q) => (
+                  <FaqItem key={q.name} question={q.name}>
+                    <p>{q.acceptedAnswer.text}</p>
+                  </FaqItem>
+                ))}
+              </FaqAccordion>
 
               <div className={`${styles.ctaSection} ${styles.advanced}`}>
                 <h2>Ready to Advance Your Playing?</h2>
