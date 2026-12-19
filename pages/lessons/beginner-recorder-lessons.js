@@ -7,6 +7,7 @@ import styles from '../../styles/LessonPage.module.css'
 import LessonPaths from '../../components/LessonPaths'
 import LessonPricing from '../../components/LessonPricing'
 import AtAGlance from '../../components/AtAGlance'
+import { FaqAccordion, FaqItem } from '../../components/FaqAccordion'
 import { lessonFacts } from '../../data/atAGlance'
 
 const BeginnerRecorderLessons = () => {
@@ -281,67 +282,61 @@ const BeginnerRecorderLessons = () => {
 
             <h2>Frequently Asked Questions</h2>
 
-            <div className={styles.faq}>
-              <div className={`${styles.faqItem} ${styles.beginner}`}>
-                <h3>Is the recorder a good instrument for beginners?</h3>
-                <p>
+            <FaqAccordion>
+              <FaqItem question="Is the recorder a good instrument for beginners?">
+                  <p>
                   Absolutely! The recorder is one of the best instruments for beginners. It's
                   affordable, portable, and allows you to start making music quickly. Unlike
                   many instruments that take months before you can play recognizable tunes,
                   recorder students often play simple melodies in their first few lessons.
                 </p>
-              </div>
+                </FaqItem>
 
-              <div className={`${styles.faqItem} ${styles.beginner}`}>
-                <h3>What recorder should I buy as a beginner?</h3>
-                <p>
+              <FaqItem question="What recorder should I buy as a beginner?">
+                  <p>
                   I recommend starting with a quality soprano (descant) recorder. For beginners,
                   a plastic Yamaha YRS-23 or Aulos 203 are excellent choices ($20-30). If you
                   want to invest in a wooden recorder, the Mollenhauer Student line ($60-100)
                   offers beautiful tone. I'll provide specific recommendations based on your
                   budget during our first lesson.
                 </p>
-              </div>
+                </FaqItem>
 
-              <div className={`${styles.faqItem} ${styles.beginner}`}>
-                <h3>How long does it take to learn recorder?</h3>
-                <p>
+              <FaqItem question="How long does it take to learn recorder?">
+                  <p>
                   You can play simple melodies within 2-3 weeks of starting lessons. Most students
                   can play full folk songs and easy classical pieces within 2-3 months. However,
                   mastering advanced techniques and baroque repertoire takes 1-2 years of consistent
                   practice. The recorder has depth that can last a lifetime!
                 </p>
-              </div>
+                </FaqItem>
 
-              <div className={`${styles.faqItem} ${styles.beginner}`}>
-                <h3>Do I need to read music?</h3>
-                <p>
+              <FaqItem question="Do I need to read music?">
+                  <p>
                   No! I teach music reading as part of the lessons. We'll start with finger charts
                   and very simple notation, gradually building your music reading skills alongside
                   your playing technique. By the end of the beginner phase, you'll be comfortable
                   reading standard music notation.
                 </p>
-              </div>
+                </FaqItem>
 
-              <div className={`${styles.faqItem} ${styles.beginner}`}>
-                <h3>How often should I practice?</h3>
-                <p>
+              <FaqItem question="How often should I practice?">
+                  <p>
                   I recommend 15-20 minutes daily for beginners. Consistency matters more than
                   duration—daily short sessions are better than one long weekly session. I'll
                   teach you effective practice techniques so your practice time is productive.
                 </p>
-              </div>
+                </FaqItem>
 
-              <div className={`${styles.faqItem} ${styles.beginner}`}>
-                <h3>Can I learn recorder online?</h3>
-                <p>
+              <FaqItem question="Can I learn recorder online?">
+                  <p>
                   Yes! Online lessons are highly effective for recorder. The camera angle lets
                   you see fingerings clearly, and I can demonstrate techniques up close. Many
                   students actually prefer online lessons for the convenience and ability to
                   record sessions for later review.
                 </p>
-              </div>
-            </div>
+                </FaqItem>
+              </FaqAccordion>
 
             <div className={`${styles.ctaSection} ${styles.beginner}`}>
               <h2>Ready to Start Your Recorder Journey?</h2>

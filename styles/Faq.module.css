@@ -69,27 +69,16 @@
 
 .content {
   max-width: 48rem;
-  margin: 0 auto;
+  margin: 0 auto 3rem;
 }
 
 .section {
-  margin: 0 0 3rem;
-  padding: 0 0 2.5rem;
-  border-bottom: 1px solid var(--line);
-  scroll-margin-top: 1rem;
-}
-
-.section h2 {
-  font-size: clamp(1.5rem, 3.5vw, 1.85rem);
-  line-height: 1.2;
-  font-weight: 700;
-  margin: 0 0 1rem;
-  color: var(--ink);
+  padding-top: 0.25rem;
 }
 
 .section h3 {
   font-size: 1.2rem;
-  margin: 1.5rem 0 0.5rem;
+  margin: 1.25rem 0 0.5rem;
 }
 
 .section p,

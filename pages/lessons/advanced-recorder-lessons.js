@@ -8,6 +8,7 @@ import LessonPaths from '../../components/LessonPaths'
 import LessonPricing from '../../components/LessonPricing'
 import AtAGlance from '../../components/AtAGlance'
 import { lessonFacts } from '../../data/atAGlance'
+import { FaqAccordion, FaqItem } from '../../components/FaqAccordion'
 
 const AdvancedRecorderLessons = () => {
   const faqSchema = {
@@ -303,6 +304,17 @@ const AdvancedRecorderLessons = () => {
                 </p>
                 <cite>— Emma S., Conservatory Student</cite>
               </blockquote>
+
+              <h2>Frequently Asked Questions</h2>
+
+              {/* Same questions and answers as the FAQPage JSON-LD above, so the markup matches visible content. */}
+              <FaqAccordion>
+                {faqSchema.mainEntity.map((q) => (
+                  <FaqItem key={q.name} question={q.name}>
+                    <p>{q.acceptedAnswer.text}</p>
+                  </FaqItem>
+                ))}
+              </FaqAccordion>
 
               <div className={`${styles.ctaSection} ${styles.advanced}`}>
                 <h2>Ready to Advance Your Playing?</h2>
