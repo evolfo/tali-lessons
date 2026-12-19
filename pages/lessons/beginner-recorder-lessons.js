@@ -6,6 +6,8 @@ import { serializeJsonLd } from '../../lib/jsonld'
 import styles from '../../styles/LessonPage.module.css'
 import LessonPaths from '../../components/LessonPaths'
 import LessonPricing from '../../components/LessonPricing'
+import AtAGlance from '../../components/AtAGlance'
+import { lessonFacts } from '../../data/atAGlance'
 
 const BeginnerRecorderLessons = () => {
   const faqSchema = {
@@ -102,6 +104,7 @@ const BeginnerRecorderLessons = () => {
 
         <section className={styles.lessonContent}>
           <div className={styles.container}>
+            <AtAGlance lesson facts={lessonFacts.beginner} />
             <h2>Why Choose Beginner Recorder Lessons with Tali?</h2>
 
             <div className={styles.benefitsGrid}>
