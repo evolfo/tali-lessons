@@ -98,6 +98,24 @@ for (const file of walk(PAGES_DIR).sort()) {
 }
 
 console.log(`[seo-check] checked ${checked} indexable pages`);
+if (checked === 0) {
+  // A guard that checks nothing is worse than no guard: it reports OK. Fail loudly and
+  // say what the build output looks like so the page location can be fixed.
+  const root = path.join(__dirname, '..', '.next');
+  const found = [];
+  (function scan(dir, depth) {
+    if (depth > 6 || found.length >= 15) return;
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) scan(p, depth + 1);
+      else if (e.name.endsWith('.html') && found.length < 15) found.push(path.relative(root, p));
+    }
+  })(root, 0);
+  console.error(`[seo-check] ERROR no prerendered pages found in ${PAGES_DIR}`);
+  console.error(`[seo-check] .next/server contains: ${fs.readdirSync(path.join(root, 'server')).join(', ')}`);
+  console.error(`[seo-check] sample .html files under .next: ${found.join(', ') || '(none)'}`);
+  process.exit(1);
+}
 for (const w of warnings) console.warn(`[seo-check] warning ${w}`);
 if (errors.length) {
   for (const e of errors) console.error(`[seo-check] ERROR ${e}`);
