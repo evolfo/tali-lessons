@@ -19,16 +19,20 @@
 const fs = require('fs');
 const path = require('path');
 
-const PAGES_DIR = path.join(__dirname, '..', '.next', 'server', 'pages');
+const NEXT_DIR = process.env.SEO_CHECK_NEXT_DIR || path.join(__dirname, '..', '.next');
+const PAGES_DIR = path.join(NEXT_DIR, 'server', 'pages');
+// On Vercel, Next's adapter moves the prerendered HTML out of server/pages into
+// output/functions/<route>.prerender-fallback.html, so read both layouts.
+const VERCEL_DIR = path.join(NEXT_DIR, 'output', 'functions');
 const TITLE_MAX = 60;
 const DESC_MIN = 70;
 const DESC_MAX = 160;
-const SKIP = new Set(['404.html', '500.html']);
+const SKIP = new Set(['404.html', '500.html', '_error.html']);
 // Disallowed in robots.txt and left out of the sitemap, so never shown in search results.
 const NOT_INDEXED = new Set(['/checkout', '/success', '/book-bundle-lesson']);
 
-if (!fs.existsSync(PAGES_DIR)) {
-  console.error(`[seo-check] ${PAGES_DIR} not found. Run \`npm run build\` first.`);
+if (!fs.existsSync(PAGES_DIR) && !fs.existsSync(VERCEL_DIR)) {
+  console.error(`[seo-check] no build output under ${NEXT_DIR}. Run \`npm run build\` first.`);
   process.exit(2);
 }
 
@@ -42,13 +46,17 @@ const decode = (s) =>
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
 
-function walk(dir) {
+// Returns [{ file, rel }] where rel is the page path like "blog/cmuse.html".
+function walk(dir, suffix, base = dir) {
+  if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const p = path.join(dir, e.name);
-    if (e.isDirectory()) return e.name === 'api' ? [] : walk(p);
-    return e.name.endsWith('.html') ? [p] : [];
+    if (e.isDirectory()) return e.name === 'api' ? [] : walk(p, suffix, base);
+    if (!e.name.endsWith(suffix)) return [];
+    return [{ file: p, rel: path.relative(base, p).slice(0, -suffix.length) + '.html' }];
   });
 }
+const pageFiles = () => [...walk(PAGES_DIR, '.html'), ...walk(VERCEL_DIR, '.prerender-fallback.html')];
 
 const attr = (tag, name) => {
   const m = tag.match(new RegExp(`${name}="([^"]*)"`, 'i'));
@@ -75,8 +83,7 @@ const errors = [];
 const warnings = [];
 let checked = 0;
 
-for (const file of walk(PAGES_DIR).sort()) {
-  const rel = path.relative(PAGES_DIR, file);
+for (const { file, rel } of pageFiles().sort((a, b) => a.rel.localeCompare(b.rel))) {
   if (SKIP.has(rel)) continue;
   const route = '/' + rel.replace(/\.html$/, '').replace(/(^|\/)index$/, '');
   const info = inspect(fs.readFileSync(file, 'utf8'));
@@ -101,7 +108,7 @@ console.log(`[seo-check] checked ${checked} indexable pages`);
 if (checked === 0) {
   // A guard that checks nothing is worse than no guard: it reports OK. Fail loudly and
   // say what the build output looks like so the page location can be fixed.
-  const root = path.join(__dirname, '..', '.next');
+  const root = NEXT_DIR;
   const found = [];
   (function scan(dir, depth) {
     if (depth > 6 || found.length >= 15) return;
@@ -112,7 +119,7 @@ if (checked === 0) {
     }
   })(root, 0);
   console.error(`[seo-check] ERROR no prerendered pages found in ${PAGES_DIR}`);
-  console.error(`[seo-check] .next/server contains: ${fs.readdirSync(path.join(root, 'server')).join(', ')}`);
+  console.error(`[seo-check] build dir contains: ${fs.readdirSync(root).join(', ')}`);
   console.error(`[seo-check] sample .html files under .next: ${found.join(', ') || '(none)'}`);
   process.exit(1);
 }
