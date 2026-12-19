@@ -3,6 +3,7 @@ import { Container, Header, Message } from 'semantic-ui-react';
 import SvgIcon from '../components/SvgIcon';
 import { useShoppingCart } from '../contexts/CartContext';
 import Link from 'next/link';
+import 'semantic-ui-css/components/message.min.css';
 
 const Success = () => {
   const { clearCart } = useShoppingCart();

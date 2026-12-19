@@ -109,7 +109,7 @@ const BeginnerRecorderLessons = () => {
 
             <div className={styles.benefitsGrid}>
               <div className={`${styles.benefitCard} ${styles.beginner}`}>
-                <h3>🎵 Professional Foundation</h3>
+                <h3>Professional Foundation</h3>
                 <p>
                   Learn proper technique from the start. As a Berklee College of Music graduate
                   and professional performer, I teach you the right way to hold, breathe, and
@@ -118,7 +118,7 @@ const BeginnerRecorderLessons = () => {
               </div>
 
               <div className={`${styles.benefitCard} ${styles.beginner}`}>
-                <h3>📚 Structured Curriculum</h3>
+                <h3>Structured Curriculum</h3>
                 <p>
                   My beginner program follows a proven progression: from your first notes to
                   complete melodies. Each lesson builds on the previous one, ensuring steady
@@ -127,7 +127,7 @@ const BeginnerRecorderLessons = () => {
               </div>
 
               <div className={`${styles.benefitCard} ${styles.beginner}`}>
-                <h3>🎯 Personalized Approach</h3>
+                <h3>Personalized Approach</h3>
                 <p>
                   Every student learns differently. I adapt my teaching style to your learning
                   pace, musical interests, and goals. Want to play folk songs? Baroque music?
@@ -136,7 +136,7 @@ const BeginnerRecorderLessons = () => {
               </div>
 
               <div className={`${styles.benefitCard} ${styles.beginner}`}>
-                <h3>💻 Online Convenience</h3>
+                <h3>Online Convenience</h3>
                 <p>
                   Learn from home with high-quality video lessons. See fingerings up close,
                   get instant feedback, and record sessions for practice. No commute required.

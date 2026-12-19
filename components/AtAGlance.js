@@ -6,8 +6,8 @@ import { REVIEWED_ON } from '../data/atAGlance'
 // the date they were last checked. With `lesson`, price and lesson length are added
 // from lib/pricing.js (the same data checkout charges from).
 const box = {
-  maxWidth: '1000px', margin: '0 auto 2rem', padding: '1.25rem 1.5rem', background: '#f4f7fb',
-  border: '1px solid #d6e2f0', borderRadius: '10px',
+  maxWidth: '1000px', margin: '0 auto 2rem', padding: '1.25rem 1.5rem', background: 'var(--surface)',
+  border: '1px solid var(--line)', borderRadius: '8px',
 }
 const row = { display: 'flex', flexWrap: 'wrap', gap: '.1rem 1.25rem', marginBottom: '.5rem' }
 
@@ -28,12 +28,12 @@ const AtAGlance = ({ title = 'At a glance', facts, lesson = false }) => {
       <dl style={{ margin: 0 }}>
         {rows.map(([label, value]) => (
           <div key={label} style={row}>
-            <dt style={{ fontWeight: 700, color: '#2c3e50', flex: '0 0 11rem' }}>{label}</dt>
+            <dt style={{ fontWeight: 700, color: 'var(--ink)', flex: '0 0 11rem' }}>{label}</dt>
             <dd style={{ margin: 0, flex: '1 1 16rem' }}>{value}</dd>
           </div>
         ))}
       </dl>
-      <p style={{ margin: '.9rem 0 0', fontSize: '.9rem', color: '#555' }}>
+      <p style={{ margin: '.9rem 0 0', fontSize: '.9rem', color: 'var(--muted)' }}>
         Last reviewed: <time dateTime={REVIEWED_ON}>{formatDate(REVIEWED_ON)}</time>
       </p>
     </aside>

@@ -63,6 +63,7 @@ const AccessibleEmbed = ({
         height={315}
         sizes={sizes}
         priority={priority}
+        fetchPriority={priority ? 'high' : undefined}
         style={{
           width: '100%',
           height: 'auto',
