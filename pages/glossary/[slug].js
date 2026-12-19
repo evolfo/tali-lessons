@@ -1,12 +1,12 @@
 import React from 'react'
 import Link from 'next/link'
 import { NextSeo } from 'next-seo'
-import { Container } from 'semantic-ui-react'
 import { BreadcrumbSchema, PERSON_ID } from '../../components/StructuredData'
 import { serializeJsonLd } from '../../lib/jsonld'
 import { seoTitle } from '../../lib/seoTitle'
 import { glossaryTerms } from '../../data/glossary'
 import { getGlossaryTerm, glossaryDescription } from '../../lib/glossary'
+import styles from '../../styles/Reading.module.css'
 
 const SITE = 'https://www.talirecorderlessons.com'
 const SET_URL = `${SITE}/glossary`
@@ -59,23 +59,23 @@ const GlossaryTerm = ({ slug }) => {
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }} />
 
-      <Container style={{ marginTop: '6rem', marginBottom: '4rem', maxWidth: '760px' }}>
-        <p style={{ marginBottom: '0.5rem' }}>
+      <div className={`${styles.page} ${styles.narrow}`}>
+        <p className={styles.back}>
           <Link href="/glossary">&larr; Recorder glossary</Link>
         </p>
-        <p style={{ color: '#666', margin: 0 }}>{t.category}</p>
-        <h1 style={{ fontSize: '2.6rem', margin: '0.25rem 0 1.5rem' }}>{t.term}</h1>
-        <p style={{ fontSize: '1.3rem', lineHeight: 1.8, color: '#333' }}>{t.definition}</p>
+        <p className={styles.eyebrow}>{t.category}</p>
+        <h1 className={styles.title}>{t.term}</h1>
+        <p className={styles.definition}>{t.definition}</p>
         {t.learnMore && (
-          <p style={{ fontSize: '1.1rem' }}>
+          <p>
             Learn more: <Link href={t.learnMore.href}>{t.learnMore.label}</Link>
           </p>
         )}
 
         {related.length > 0 && (
-          <section aria-labelledby="related-terms" style={{ marginTop: '3rem' }}>
-            <h2 id="related-terms" style={{ fontSize: '1.5rem' }}>More {t.category.toLowerCase()} terms</h2>
-            <ul style={{ lineHeight: 2 }}>
+          <section aria-labelledby="related-terms" className={styles.related}>
+            <h2 id="related-terms">More {t.category.toLowerCase()} terms</h2>
+            <ul>
               {related.map((o) => (
                 <li key={o.slug}>
                   <Link href={`/glossary/${o.slug}`}>{o.term}</Link>
@@ -88,22 +88,14 @@ const GlossaryTerm = ({ slug }) => {
           </section>
         )}
 
-        <div
-          style={{
-            background: 'linear-gradient(135deg, #667eea15 0%, #764ba215 100%)',
-            padding: '2rem',
-            borderRadius: '12px',
-            marginTop: '3rem',
-            textAlign: 'center',
-          }}
-        >
-          <h2 style={{ fontSize: '1.5rem', marginTop: 0 }}>Learn it hands-on</h2>
-          <p style={{ fontSize: '1.1rem' }}>
-            Tali Rubinstein teaches online recorder lessons for beginners through advanced players.{' '}
-            <Link href="/book-lesson">Book a lesson</Link>
+        <div className={styles.cta}>
+          <h2>Learn it hands-on</h2>
+          <p>
+            Tali Rubinstein teaches online recorder lessons for beginners through advanced players.
           </p>
+          <Link href="/book-lesson" className={styles.button}>Book a lesson</Link>
         </div>
-      </Container>
+      </div>
     </>
   )
 }

@@ -98,7 +98,7 @@ const AdvancedRecorderLessons = () => {
 
               <div className={styles.benefitsGrid}>
                 <div className={`${styles.benefitCard} ${styles.advanced}`}>
-                  <h3>🎼 Professional Repertoire</h3>
+                  <h3>Professional Repertoire</h3>
                   <p>
                     Master demanding works from Bach to contemporary composers. We'll work on
                     virtuosic passages, complex ornamentation, and performance-ready interpretation.
@@ -106,7 +106,7 @@ const AdvancedRecorderLessons = () => {
                 </div>
 
                 <div className={`${styles.benefitCard} ${styles.advanced}`}>
-                  <h3>🎺 Jazz & Improvisation</h3>
+                  <h3>Jazz & Improvisation</h3>
                   <p>
                     Unique specialty: Learn jazz improvisation on recorder. As a Berklee graduate,
                     I'll teach you jazz theory, Latin styles, and how to improvise with confidence.
@@ -114,7 +114,7 @@ const AdvancedRecorderLessons = () => {
                 </div>
 
                 <div className={`${styles.benefitCard} ${styles.advanced}`}>
-                  <h3>🔧 Extended Techniques</h3>
+                  <h3>Extended Techniques</h3>
                   <p>
                     Explore contemporary techniques: multiphonics, flutter tonguing, glissandi,
                     circular breathing. Electric recorder, effects pedals, and modern approaches.
@@ -122,7 +122,7 @@ const AdvancedRecorderLessons = () => {
                 </div>
 
                 <div className={`${styles.benefitCard} ${styles.advanced}`}>
-                  <h3>🎯 Performance Coaching</h3>
+                  <h3>Performance Coaching</h3>
                   <p>
                     Prepare for auditions, recitals, or recordings. Get feedback from a professional
                     performer who understands what it takes to succeed on stage.

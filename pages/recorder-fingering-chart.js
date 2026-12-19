@@ -93,19 +93,19 @@ const FingeringChart = () => {
         dangerouslySetInnerHTML={{
           __html: `
             .fc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 14px; }
-            .fc-card { background: #fff; border: 2px solid #e9ecef; border-radius: 10px; padding: 12px 6px 10px; text-align: center; cursor: pointer; font: inherit; color: inherit; transition: border-color .2s, box-shadow .2s; }
-            .fc-card:hover { border-color: #2b77c4; }
-            .fc-card[aria-pressed="true"] { border-color: #2b77c4; box-shadow: 0 0 0 3px rgba(43, 119, 196, .2); }
-            .fc-note { font-size: 1.25rem; font-weight: 700; color: #2c3e50; margin-bottom: 6px; }
-            .fc-text { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9rem; color: #555; margin-top: 6px; }
+            .fc-card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px 6px 10px; text-align: center; cursor: pointer; font: inherit; color: inherit; transition: border-color .2s, box-shadow .2s; }
+            .fc-card:hover { border-color: var(--brand); }
+            .fc-card[aria-pressed="true"] { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand); }
+            .fc-note { font-size: 1.25rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+            .fc-text { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9rem; color: var(--muted); margin-top: 6px; }
             .fc-detail { display: flex; gap: 2.5rem; align-items: center; justify-content: center; flex-wrap: wrap; }
             /* Site buttons: same blue as the header and footer */
-            .fc-btn.ui.button { font-family: inherit; font-weight: 700; }
-            .fc-btn.ui.primary.button { background: linear-gradient(180deg, #2b77c4 0%, #2a5a8a 100%); color: #fff; }
-            .fc-btn.ui.primary.button:hover, .fc-btn.ui.primary.button:focus { background: linear-gradient(270deg, #8fc4f9 0%, #72aee6 100%); }
-            .fc-btn.ui.basic.button { background: #fff; box-shadow: 0 0 0 1px #2b77c4 inset !important; color: #2b77c4 !important; }
-            .fc-btn.ui.basic.button:hover, .fc-btn.ui.basic.button:focus { background: #e7f3ff; box-shadow: 0 0 0 1px #2a5a8a inset !important; color: #2a5a8a !important; }
-            .fc-octave-title { font-size: 1.4rem; color: #2c3e50; margin: 0 0 .9rem; }
+            .fc-btn.ui.button { font-family: inherit; font-weight: 700; min-height: 44px; }
+            .fc-btn.ui.primary.button { background: var(--brand); color: #fff; }
+            .fc-btn.ui.primary.button:hover, .fc-btn.ui.primary.button:focus { background: var(--brand-dark); }
+            .fc-btn.ui.basic.button { background: #fff; box-shadow: 0 0 0 1px var(--brand) inset !important; color: var(--brand) !important; }
+            .fc-btn.ui.basic.button:hover, .fc-btn.ui.basic.button:focus { background: var(--brand-tint); box-shadow: 0 0 0 1px var(--brand-dark) inset !important; color: var(--brand-dark) !important; }
+            .fc-octave-title { font-size: 1.4rem; color: var(--ink); margin: 0 0 .9rem; }
             @media print {
               /* print both octaves, whichever tab is open on screen */
               .fc-octave[hidden] { display: block !important; margin-top: 1.5rem; }
@@ -118,7 +118,7 @@ const FingeringChart = () => {
 
       <Container style={{ marginTop: '6rem', marginBottom: '4rem', maxWidth: '1000px' }}>
         <h1 style={{ fontSize: '3rem', marginBottom: '1rem', textAlign: 'center' }}>Recorder Fingering Chart</h1>
-        <p style={{ fontSize: '1.2rem', textAlign: 'center', color: '#666', marginBottom: '2rem' }}>
+        <p style={{ fontSize: '1.2rem', textAlign: 'center', color: 'var(--muted)', marginBottom: '2rem' }}>
           Baroque (English) fingering for soprano and alto recorder, from low C up to the highest D. Click any note to enlarge it.
         </p>
 
@@ -140,7 +140,7 @@ const FingeringChart = () => {
               </Button>
             ))}
           </Button.Group>
-          <p style={{ color: '#666', marginTop: '.75rem', marginBottom: 0 }}>{INSTRUMENTS[instrument].label}</p>
+          <p style={{ color: 'var(--muted)', marginTop: '.75rem', marginBottom: 0 }}>{INSTRUMENTS[instrument].label}</p>
         </div>
 
         <div className="no-print" style={{ textAlign: 'center', marginBottom: '2rem' }} role="group" aria-label="Choose an octave">
@@ -159,7 +159,7 @@ const FingeringChart = () => {
               </Button>
             ))}
           </Button.Group>
-          <p style={{ color: '#666', marginTop: '.75rem', marginBottom: 0 }}>
+          <p style={{ color: 'var(--muted)', marginTop: '.75rem', marginBottom: 0 }}>
             {OCTAVES.find((o) => o.id === octave).range}
             {octave === 'high' ? ' (thumb open or pinched)' : ''}
           </p>
@@ -168,7 +168,7 @@ const FingeringChart = () => {
         {/* Selected note, enlarged */}
         <section
           aria-live="polite"
-          style={{ background: '#f8f9fa', border: '2px solid #e9ecef', borderRadius: '12px', padding: '1.5rem', marginBottom: '2.5rem' }}
+          style={{ background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: '8px', padding: '1.5rem', marginBottom: '2.5rem' }}
         >
           <div className="fc-detail">
             <RecorderDiagram
@@ -179,7 +179,7 @@ const FingeringChart = () => {
             <div>
               <h2 style={{ fontSize: '2.4rem', margin: 0 }}>{noteLabel(selected)}</h2>
               <p className="fc-text" style={{ fontSize: '1.3rem' }}>{fingeringText(selected.holes)}</p>
-              <p style={{ color: '#555', maxWidth: '380px', marginBottom: 0 }}>
+              <p style={{ color: 'var(--muted)', maxWidth: '380px', marginBottom: 0 }}>
                 {OCTAVES.find((o) => o.id === selected.octave).label}: {describe(selected.holes)}.
               </p>
             </div>
@@ -218,8 +218,8 @@ const FingeringChart = () => {
         ))}
 
         <section style={{ marginTop: '3rem' }}>
-          <h2 style={{ fontSize: '2rem', color: '#2c3e50' }}>How to read this chart</h2>
-          <ul style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555' }}>
+          <h2 style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--ink)' }}>How to read this chart</h2>
+          <ul style={{ fontSize: '1.05rem', lineHeight: '1.7', color: 'var(--muted)' }}>
             <li><strong>Filled circle</strong> = cover the hole completely with the pad of your finger. <strong>Empty circle</strong> = leave it open.</li>
             <li><strong>T</strong> is the thumb hole on the back, covered by your left thumb. Your left hand covers holes 1-3 (index, middle, ring), your right hand covers holes 4-7 (index, middle, ring, little finger).</li>
             <li>Holes 6 and 7 are <Link href="/glossary#double-holes">double holes</Link>. A pair with one hole filled means cover only one hole of the pair.</li>
@@ -228,25 +228,25 @@ const FingeringChart = () => {
             <li>Notes with two names, such as {'C\u266f / D\u266d'}, are the same note and use the same fingering.</li>
           </ul>
 
-          <h2 style={{ fontSize: '2rem', color: '#2c3e50', marginTop: '2rem' }}>Low octave and high octave</h2>
-          <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555' }}>
+          <h2 style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--ink)', marginTop: '2rem' }}>Low octave and high octave</h2>
+          <p style={{ fontSize: '1.05rem', lineHeight: '1.7', color: 'var(--muted)' }}>
             The low octave runs from the all-holes-covered C up to B. The high octave starts at the next C and climbs to the highest D, with different fingerings:
             the thumb hole is covered for the first high C, open for the next few notes, and pinched half open from E upward. Use the octave buttons above to switch between them.
           </p>
 
-          <h2 style={{ fontSize: '2rem', color: '#2c3e50', marginTop: '2rem' }}>Soprano and alto: same fingerings, different note names</h2>
-          <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555' }}>
+          <h2 style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--ink)', marginTop: '2rem' }}>Soprano and alto: same fingerings, different note names</h2>
+          <p style={{ fontSize: '1.05rem', lineHeight: '1.7', color: 'var(--muted)' }}>
             Soprano and tenor recorders are C instruments, and alto, bass, and sopranino recorders are F instruments. They share the same finger patterns, but the
             all-holes-covered fingering sounds a C on a soprano and an F on an alto. Use the buttons above to switch the note names to match your instrument.
           </p>
 
-          <h2 style={{ fontSize: '2rem', color: '#2c3e50', marginTop: '2rem' }}>Baroque or German fingering?</h2>
-          <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555' }}>
+          <h2 style={{ fontSize: '1.75rem', fontWeight: 700, color: 'var(--ink)', marginTop: '2rem' }}>Baroque or German fingering?</h2>
+          <p style={{ fontSize: '1.05rem', lineHeight: '1.7', color: 'var(--muted)' }}>
             This chart is for <Link href="/glossary#baroque-fingering">Baroque (English) fingering</Link>, the standard for serious playing and the one taught in private lessons.
             Some school recorders use <Link href="/glossary#german-fingering">German fingering</Link>, which changes the fingering for F and a few other notes. If your recorder came with a
             different chart, or a note will not come out in tune, check the product description or ask your teacher which system you have.
           </p>
-          <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555' }}>
+          <p style={{ fontSize: '1.05rem', lineHeight: '1.7', color: 'var(--muted)' }}>
             A chart tells you where your fingers go, not how the note should sound. Cover the holes fully, blow gently, and listen: too much air pushes notes sharp. See the{' '}
             <Link href="/faq">recorder lessons FAQ</Link> for practice routines and learning timelines.
           </p>
@@ -254,10 +254,10 @@ const FingeringChart = () => {
 
         <div
           className="no-print"
-          style={{ background: '#e7f3ff', padding: '2.5rem 2rem', borderRadius: '12px', textAlign: 'center', marginTop: '3rem' }}
+          style={{ background: 'var(--brand-tint)', border: '1px solid var(--line)', padding: '2.5rem 2rem', borderRadius: '8px', textAlign: 'center', marginTop: '3rem' }}
         >
-          <h2 style={{ fontSize: '1.8rem', marginTop: 0, color: '#2c3e50' }}>Ready to go beyond the chart?</h2>
-          <p style={{ fontSize: '1.1rem', maxWidth: '650px', margin: '0 auto 1.5rem', color: '#555' }}>
+          <h2 style={{ fontSize: '1.6rem', marginTop: 0, color: 'var(--ink)' }}>Ready to go beyond the chart?</h2>
+          <p style={{ fontSize: '1.1rem', maxWidth: '650px', margin: '0 auto 1.5rem', color: 'var(--muted)' }}>
             Learn clean tone, breathing, and the upper register in live online lessons with Tali Rubinstein.
           </p>
           <Button as={Link} href="/lessons/beginner-recorder-lessons" primary size="large" className="fc-btn">

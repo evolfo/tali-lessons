@@ -65,28 +65,28 @@ const KidsRecorderLessons = () => {
 
               <div className={styles.benefitsGrid}>
                 <div className={`${styles.benefitCard} ${styles.kids}`}>
-                  <h3>🎵 Build Musical Foundation</h3>
+                  <h3>Build Musical Foundation</h3>
                   <p>
                     Recorder teaches music reading, rhythm, pitch recognition, and listening skills—the building blocks for any instrument.
                   </p>
                 </div>
 
                 <div className={`${styles.benefitCard} ${styles.kids}`}>
-                  <h3>✨ Quick Progress</h3>
+                  <h3>Quick Progress</h3>
                   <p>
                     Kids love seeing results fast! Most students play recognizable songs within their first few lessons, building confidence and motivation.
                   </p>
                 </div>
 
                 <div className={`${styles.benefitCard} ${styles.kids}`}>
-                  <h3>🎯 Engaging Lessons</h3>
+                  <h3>Engaging Lessons</h3>
                   <p>
                     I keep lessons fun with games, favorite songs, and achievable goals. Kids stay excited about practicing and making music.
                   </p>
                 </div>
 
                 <div className={`${styles.benefitCard} ${styles.kids}`}>
-                  <h3>💻 Online Convenience</h3>
+                  <h3>Online Convenience</h3>
                   <p>
                     No driving to lessons! Kids learn from the comfort of home, and parents can be present if they'd like. Perfect for busy families.
                   </p>

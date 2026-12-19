@@ -6,16 +6,16 @@ import { formatUSD, lessonPackages, singleLessons } from '../lib/pricing'
 // so this always matches checkout and the Offer structured data.
 const wrap = { maxWidth: '1000px', margin: '3rem auto', padding: '0 1rem' }
 const table = { width: '100%', borderCollapse: 'collapse', margin: '1rem 0', fontSize: '1.05rem' }
-const cell = { padding: '.7rem .9rem', borderBottom: '1px solid #e9ecef', textAlign: 'left' }
-const head = { ...cell, background: '#f4f7fb', fontWeight: 700 }
+const cell = { padding: '.7rem .9rem', borderBottom: '1px solid var(--line)', textAlign: 'left' }
+const head = { ...cell, background: 'var(--brand-tint)', fontWeight: 700 }
 const button = {
-  display: 'inline-block', padding: '.8rem 1.6rem', borderRadius: '8px', background: '#2b77c4',
+  display: 'inline-flex', alignItems: 'center', padding: '.75rem 1.6rem', minHeight: '48px', borderRadius: '8px', background: 'var(--brand)',
   color: '#fff', fontWeight: 700, textDecoration: 'none', marginRight: '.75rem', marginTop: '.5rem',
 }
 
 const LessonPricing = ({ heading = 'Online Recorder Lesson Prices' }) => (
   <section aria-labelledby="lesson-pricing-heading" style={wrap}>
-    <h2 id="lesson-pricing-heading" style={{ fontSize: '1.6rem' }}>{heading}</h2>
+    <h2 id="lesson-pricing-heading" style={{ fontSize: '1.6rem', fontWeight: 700 }}>{heading}</h2>
     <p style={{ fontSize: '1.1rem', lineHeight: 1.7 }}>
       Private one-to-one lessons with Tali Rubinstein over live video. A single lesson costs{' '}
       <strong>{formatUSD(singleLessons[0].price)} for {singleLessons[0].minutes} minutes</strong> or{' '}
@@ -24,7 +24,7 @@ const LessonPricing = ({ heading = 'Online Recorder Lesson Prices' }) => (
     </p>
     <div style={{ overflowX: 'auto' }}>
       <table style={table}>
-        <caption style={{ captionSide: 'bottom', textAlign: 'left', padding: '.5rem 0', color: '#555', fontSize: '.95rem' }}>
+        <caption style={{ captionSide: 'bottom', textAlign: 'left', padding: '.5rem 0', color: 'var(--muted)', fontSize: '.95rem' }}>
           Prices in US dollars. Packages are 60-minute lessons.
         </caption>
         <thead>
@@ -55,7 +55,7 @@ const LessonPricing = ({ heading = 'Online Recorder Lesson Prices' }) => (
       </table>
     </div>
     <Link href="/book-lesson" style={button}>Book a single lesson</Link>
-    <Link href="/book-bundle" style={{ ...button, background: '#fff', color: '#2b77c4', border: '2px solid #2b77c4' }}>
+    <Link href="/book-bundle" style={{ ...button, background: '#fff', color: 'var(--brand)', border: '2px solid var(--brand)' }}>
       See lesson packages
     </Link>
   </section>

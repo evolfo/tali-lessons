@@ -1,13 +1,4 @@
-import React from "react";
-import {
-  Menu,
-  Segment,
-  Dropdown,
-  DropdownMenu,
-  DropdownItem,
-  Button,
-  Label,
-} from "semantic-ui-react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import SvgIcon from "../components/SvgIcon";
 import Image from "next/image";
@@ -24,14 +15,30 @@ const MainHeader = () => {
   const { cartOpen, openCart, closeCart } = useCartModal();
   const { cartCount } = useShoppingCart();
   const { asPath } = useRouter();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+
+  // Close the small-screen menu on navigation, Escape, or a click/tap outside it.
+  useEffect(() => { setMenuOpen(false); }, [asPath]);
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKey = (e) => { if (e.key === "Escape") setMenuOpen(false); };
+    const onPointer = (e) => { if (menuRef.current && !menuRef.current.contains(e.target)) setMenuOpen(false); };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [menuOpen]);
 
   // "/about?x=1#y" -> "about"; "/" -> "home"
   const activeItem = asPath.split(/[?#]/)[0].split("/")[1] || "home";
   const cartLabel = cartCount > 0 ? `Open shopping bag, ${cartCount} items` : "Open shopping bag";
 
   return (
-    <Segment as="header" className="navbar" inverted>
-      <Menu inverted pointing secondary>
+    <header className="ui inverted segment navbar">
+      <div className="ui inverted pointing secondary menu">
         <div className="hide-header">
           <Link
             href="/"
@@ -79,10 +86,10 @@ const MainHeader = () => {
           </Link>
           <div className="header-buttons">
             <LessonButton />
-            <Button className="cart-button" onClick={openCart} aria-label={cartLabel}>
+            <button type="button" className="ui button cart-button" onClick={openCart} aria-label={cartLabel}>
               <SvgIcon name="shopping-bag" />
-              {cartCount > 0 && <Label color="red" floating circular>{cartCount}</Label>}
-            </Button>
+              {cartCount > 0 && <div className="ui red floating circular label">{cartCount}</div>}
+            </button>
           </div>
         </div>
         <Link aria-label="Tali Rubinstein - Home" href="/">
@@ -96,43 +103,50 @@ const MainHeader = () => {
             priority
           />
         </Link>
-        <Dropdown
-          aria-label="Header burger"
-          alt="Header burger"
-          className="header-burger"
-          icon={<SvgIcon name="bars" />}
-        >
-          <DropdownMenu>
-            <Link href="/">
-              <DropdownItem text="Home" />
-            </Link>
-            <Link href="/tutorials">
-              <DropdownItem text="Tutorials" />
-            </Link>
-            <Link href="/about">
-              <DropdownItem text="About" />
-            </Link>
-            <Link href="/blog">
-              <DropdownItem text="Blog" />
-            </Link>
-            <a href="/book-bundle">
-              <DropdownItem text="Store" />
-            </a>
-            <Link href="/contact">
-              <DropdownItem text="Contact" />
-            </Link>
-            <a href="/book-bundle">
-              <DropdownItem className="timify-button" text="Book a Lesson" />
-            </a>
-          </DropdownMenu>
-        </Dropdown>
-        <Button className="cart-button-mobile" onClick={openCart} aria-label={cartLabel}>
+        <div className="burger-menu" ref={menuRef}>
+          <button
+            type="button"
+            className="burger-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <SvgIcon name="bars" />
+          </button>
+          {menuOpen && (
+            <nav id="mobile-nav" className="mobile-nav" aria-label="Main">
+              <ul>
+                {[
+                  ["/", "Home", "home"],
+                  ["/tutorials", "Tutorials", "tutorials"],
+                  ["/about", "About", "about"],
+                  ["/blog", "Blog", "blog"],
+                  ["/book-bundle", "Store", "book-bundle"],
+                  ["/contact", "Contact", "contact"],
+                  ["/book-bundle", "Book a Lesson", null],
+                ].map(([href, label, key]) => (
+                  <li key={label}>
+                    <Link
+                      href={href}
+                      className={key && activeItem === key ? "active" : ""}
+                      aria-current={key && activeItem === key ? "page" : undefined}
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+        </div>
+        <button type="button" className="ui button cart-button-mobile" onClick={openCart} aria-label={cartLabel}>
           <SvgIcon name="shopping-bag" />
-          {cartCount > 0 && <Label color="red" floating circular>{cartCount}</Label>}
-        </Button>
-      </Menu>
+          {cartCount > 0 && <div className="ui red floating circular label">{cartCount}</div>}
+        </button>
+      </div>
       {cartOpen && <ShoppingCart open={cartOpen} onClose={closeCart} />}
-    </Segment>
+    </header>
   );
 };
 
