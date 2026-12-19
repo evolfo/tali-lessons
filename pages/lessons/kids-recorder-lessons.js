@@ -181,7 +181,7 @@ const KidsRecorderLessons = () => {
                   <h3>Ages 8-10</h3>
                   <p><strong>Focus:</strong> Fun, games, and building confidence</p>
                   <ul>
-                    <li>Short, engaging lessons (30 minutes)</li>
+                    <li>Short, engaging lessons (45 minutes)</li>
                     <li>Simple songs with immediate success</li>
                     <li>Visual learning aids and games</li>
                     <li>Parent involvement encouraged</li>
@@ -193,7 +193,7 @@ const KidsRecorderLessons = () => {
                   <h3>Ages 11-13</h3>
                   <p><strong>Focus:</strong> Building skills and musicality</p>
                   <ul>
-                    <li>30 or 60-minute lessons</li>
+                    <li>45 or 60-minute lessons</li>
                     <li>More challenging repertoire</li>
                     <li>Music theory integration</li>
                     <li>Exploring different musical styles</li>
@@ -277,14 +277,14 @@ const KidsRecorderLessons = () => {
                 <div className={`${styles.faqItem} ${styles.kids}`}>
                   <h3>What age is best to start recorder?</h3>
                   <p>
-                    I recommend starting at age 7 or older. At this age, kids have the hand coordination, attention span, and ability to follow instructions needed for successful lessons. That said, every child is different—if your 7-year-old is ready, we can try a lesson!
+                    I recommend starting at age 8 or older. At this age, kids have the hand coordination, attention span, and ability to follow instructions needed for successful lessons. That said, every child is different—if your 7-year-old is ready, we can try a lesson!
                   </p>
                 </div>
 
                 <div className={`${styles.faqItem} ${styles.kids}`}>
                   <h3>How long are lessons for kids?</h3>
                   <p>
-                    For younger children (8-10), I recommend 30-minute lessons. Older kids and teens (11+) often benefit from 60-minute lessons. We can adjust as needed based on your child's attention span and goals.
+                    For younger children (8-10), I recommend 45-minute lessons. Older kids and teens (11+) often benefit from 60-minute lessons. We can adjust as needed based on your child's attention span and goals.
                   </p>
                 </div>
 
