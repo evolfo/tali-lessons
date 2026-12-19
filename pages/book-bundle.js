@@ -1,5 +1,6 @@
 import React from "react"
 import { NextSeo } from 'next-seo';
+import { seoTitle } from '../lib/seoTitle'
 import StoreContent from '../components/StoreContent'
 import { ServiceSchema, BreadcrumbSchema } from '../components/StructuredData';
 
@@ -9,7 +10,7 @@ class BookBundle extends React.Component {
     return (
       <>
         <NextSeo
-          title="Recorder Lesson Bundles & Sheet Music"
+          {...seoTitle("Recorder Lesson Bundles & Sheet Music")}
           description="Book online recorder lessons with Tali Rubinstein. Individual lessons and discounted packages available. Also browse original sheet music compositions."
           canonical="https://www.talirecorderlessons.com/book-bundle"
           openGraph={{

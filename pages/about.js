@@ -1,6 +1,7 @@
 import React from 'react'
 import { Grid, GridColumn, Image, Header, Container } from "semantic-ui-react";
 import { NextSeo } from 'next-seo';
+import { seoTitle } from '../lib/seoTitle'
 import Head from 'next/head';
 import { PersonSchema, BreadcrumbSchema } from '../components/StructuredData';
 
@@ -13,7 +14,7 @@ const About = () => {
           <link rel="preload" as="image" href="/img/about1.png" media="(min-width: 1240px)" />
         </Head>
         <NextSeo
-          title="About Tali Rubinstein: Recorder Player"
+          {...seoTitle("About Tali Rubinstein: Recorder Player")}
           description="Tali Rubinstein is a Berklee graduate and the first recorder player to attend the school. She teaches online recorder lessons to students worldwide."
           canonical="https://www.talirecorderlessons.com/about"
           openGraph={{

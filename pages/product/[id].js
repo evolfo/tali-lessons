@@ -4,6 +4,7 @@ import { Container, Grid, Header, Button, Image } from 'semantic-ui-react';
 import NextImage from 'next/image';
 import { useShoppingCart } from '../../contexts/CartContext';
 import { NextSeo } from 'next-seo';
+import { seoTitle } from '../../lib/seoTitle'
 import { useCartModal } from '../../contexts/CartModalContext';
 import { products } from '../../data/products';
 import { ProductSchema, BreadcrumbSchema } from '../../components/StructuredData';
@@ -58,7 +59,7 @@ const ProductPage = ({ product, id }) => {
   return (
     <>
       <NextSeo
-        title={pageTitle}
+        {...seoTitle(pageTitle)}
         description={truncate(productDescription)}
         canonical={`https://www.talirecorderlessons.com/product/${id}`}
         openGraph={{
