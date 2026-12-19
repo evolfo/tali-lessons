@@ -2,9 +2,9 @@ import React from 'react'
 import Link from 'next/link'
 import { NextSeo } from 'next-seo'
 import { Container } from 'semantic-ui-react'
-import { BreadcrumbSchema, PERSON_ID } from '../components/StructuredData'
-import { serializeJsonLd } from '../lib/jsonld'
-import { GLOSSARY_CATEGORIES, glossaryTerms } from '../data/glossary'
+import { BreadcrumbSchema, PERSON_ID } from '../../components/StructuredData'
+import { serializeJsonLd } from '../../lib/jsonld'
+import { GLOSSARY_CATEGORIES, glossaryTerms } from '../../data/glossary'
 
 const SITE = 'https://www.talirecorderlessons.com'
 const PAGE_URL = `${SITE}/glossary`
@@ -24,10 +24,10 @@ const Glossary = () => {
     publisher: { '@id': PERSON_ID, '@type': 'Person', name: 'Tali Rubinstein' },
     hasDefinedTerm: glossaryTerms.map((t) => ({
       '@type': 'DefinedTerm',
-      '@id': `${PAGE_URL}#${t.slug}`,
+      '@id': `${PAGE_URL}/${t.slug}`,
       name: t.term,
       description: t.definition,
-      url: `${PAGE_URL}#${t.slug}`,
+      url: `${PAGE_URL}/${t.slug}`,
       inDefinedTermSet: PAGE_URL,
     })),
   }
@@ -105,7 +105,9 @@ const Glossary = () => {
                   id={t.slug}
                   style={{ marginBottom: '2rem', paddingBottom: '1.5rem', borderBottom: '1px solid #e9ecef' }}
                 >
-                  <h3 style={{ fontSize: '1.4rem', color: '#2c3e50', marginBottom: '0.5rem' }}>{t.term}</h3>
+                  <h3 style={{ fontSize: '1.4rem', color: '#2c3e50', marginBottom: '0.5rem' }}>
+                    <Link href={`/glossary/${t.slug}`}>{t.term}</Link>
+                  </h3>
                   <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#555', marginBottom: '0.5rem' }}>
                     {t.definition}
                   </p>
