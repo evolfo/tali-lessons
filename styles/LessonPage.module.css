@@ -284,31 +284,6 @@
   color: var(--muted);
 }
 
-/* FAQ: a plain list with rules, not a stack of shadowed cards */
-.faq {
-  max-width: 46rem;
-  margin: 0.5rem 0 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.faqItem {
-  padding: 1.25rem 0;
-  border-top: 1px solid var(--line);
-}
-
-.faqItem h3 {
-  font-size: 1.1rem;
-  line-height: 1.35;
-  font-weight: 700;
-  margin: 0 0 0.5rem;
-}
-
-.faqItem p {
-  margin: 0;
-  line-height: 1.65;
-  color: var(--muted);
-}
-
 /* Closing call to action */
 .ctaSection {
   margin: 4rem 0 0;

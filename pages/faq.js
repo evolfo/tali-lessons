@@ -6,6 +6,7 @@ import { PersonSchema, ServiceSchema } from '../components/StructuredData'
 import { serializeJsonLd } from '../lib/jsonld'
 import { faqs } from '../data/faq'
 import styles from '../styles/Faq.module.css'
+import { FaqAccordion, FaqItem } from '../components/FaqAccordion'
 
 const FAQ = () => {
   const faqSchema = {
@@ -94,13 +95,10 @@ const FAQ = () => {
         </nav>
 
         {/* FAQ Content */}
-        <div className={styles.content}>
+        <FaqAccordion className={styles.content}>
 
           {/* Question 1 */}
-          <div id="cost" className={styles.section}>
-            <h2 >
-              How much do recorder lessons cost?
-            </h2>
+          <FaqItem id="cost" question="How much do recorder lessons cost?" headingLevel={2} bodyClassName={styles.section}>
             
             <div className={styles.callout}>
               <h3 >
@@ -150,13 +148,10 @@ const FAQ = () => {
             </p>
 
             {/* General Market Pricing section removed per request */}
-          </div>
+          </FaqItem>
 
           {/* Question 2 */}
-          <div id="best-recorder" className={styles.section}>
-            <h2 >
-              What is the best recorder for beginners?
-            </h2>
+          <FaqItem id="best-recorder" question="What is the best recorder for beginners?" headingLevel={2} bodyClassName={styles.section}>
             <div className="table-scroll"><table >
               <thead>
                 <tr>
@@ -195,13 +190,10 @@ const FAQ = () => {
                 Wooden recorders offer warmer tone but require more care and maintenance.
               </p>
             </div>
-          </div>
+          </FaqItem>
 
           {/* Question 3 */}
-          <div id="timeline" className={styles.section}>
-            <h2 >
-              How long does it take to learn recorder?
-            </h2>
+          <FaqItem id="timeline" question="How long does it take to learn recorder?" headingLevel={2} bodyClassName={styles.section}>
             <div className="table-scroll"><table >
               <thead>
                 <tr>
@@ -236,13 +228,10 @@ const FAQ = () => {
               <strong>Key factor:</strong> Consistent daily practice (15-30 minutes) dramatically accelerates progress.
               Students who practice daily advance 3-4 times faster than those practicing sporadically.
             </p>
-          </div>
+          </FaqItem>
 
           {/* Question 4 */}
-          <div id="difficulty" className={styles.section}>
-            <h2 >
-              Is recorder hard to learn?
-            </h2>
+          <FaqItem id="difficulty" question="Is recorder hard to learn?" headingLevel={2} bodyClassName={styles.section}>
             <p >
               <strong>No, the recorder is one of the easiest instruments to start.</strong> Here's why:
             </p>
@@ -260,13 +249,10 @@ const FAQ = () => {
                 just like any serious instrument.
               </p>
             </div>
-          </div>
+          </FaqItem>
 
           {/* Question 5 */}
-          <div id="adults" className={styles.section}>
-            <h2 >
-              Can adults learn recorder?
-            </h2>
+          <FaqItem id="adults" question="Can adults learn recorder?" headingLevel={2} bodyClassName={styles.section}>
             <p >
               <strong>Absolutely! Adults often learn recorder faster than children.</strong> Here's why the recorder is perfect for adult learners:
             </p>
@@ -282,13 +268,10 @@ const FAQ = () => {
               Many of my students are adults in their 40s, 50s, 60s, and beyond who are discovering music for the first time
               or returning after decades away. It's never too late to start!
             </p>
-          </div>
+          </FaqItem>
 
           {/* Question 6 */}
-          <div id="read-music" className={styles.section}>
-            <h2 >
-              Do I need to read music to learn recorder?
-            </h2>
+          <FaqItem id="read-music" question="Do I need to read music to learn recorder?" headingLevel={2} bodyClassName={styles.section}>
             <p >
               <strong>No prior music reading required!</strong> Recorder lessons teach music reading alongside playing technique.
             </p>
@@ -322,13 +305,10 @@ const FAQ = () => {
               Learning to read music <em>while</em> learning recorder is actually easier than learning notation separately.
               You immediately apply what you learn, making it stick faster.
             </p>
-          </div>
+          </FaqItem>
 
           {/* Question 7 */}
-          <div id="age" className={styles.section}>
-            <h2 >
-              What age should you start recorder lessons?
-            </h2>
+          <FaqItem id="age" question="What age should you start recorder lessons?" headingLevel={2} bodyClassName={styles.section}>
             <div className="table-scroll"><table >
               <thead>
                 <tr>
@@ -366,13 +346,10 @@ const FAQ = () => {
                 I have students in their 60s and 70s who are thriving!
               </p>
             </div>
-          </div>
+          </FaqItem>
 
           {/* Question 8 */}
-          <div id="online" className={styles.section}>
-            <h2 >
-              Are online recorder lessons effective?
-            </h2>
+          <FaqItem id="online" question="Are online recorder lessons effective?" headingLevel={2} bodyClassName={styles.section}>
             <p >
               <strong>Yes! Online recorder lessons are highly effective - often more so than in-person.</strong> Here's why:
             </p>
@@ -414,13 +391,10 @@ const FAQ = () => {
               Many students actually <em>prefer</em> online lessons. The sound quality is excellent with modern microphones,
               and the visual clarity often surpasses in-person instruction.
             </p>
-          </div>
+          </FaqItem>
 
           {/* Question 9 */}
-          <div id="practice" className={styles.section}>
-            <h2 >
-              How often should I practice recorder?
-            </h2>
+          <FaqItem id="practice" question="How often should I practice recorder?" headingLevel={2} bodyClassName={styles.section}>
             <div className="table-scroll"><table >
               <thead>
                 <tr>
@@ -468,13 +442,10 @@ const FAQ = () => {
               <li>Break practice into sections (technique, pieces, sight-reading)</li>
               <li>Take breaks if frustrated - come back fresh</li>
             </ul>
-          </div>
+          </FaqItem>
 
           {/* Question 10 */}
-          <div id="styles" className={styles.section}>
-            <h2 >
-              What styles of music can you play on recorder?
-            </h2>
+          <FaqItem id="styles" question="What styles of music can you play on recorder?" headingLevel={2} bodyClassName={styles.section}>
             <p >
               The recorder is surprisingly versatile! Here's what you can play:
             </p>
@@ -524,13 +495,10 @@ const FAQ = () => {
               The recorder's baroque repertoire alone provides a lifetime of beautiful, challenging music.
               But modern players are expanding the instrument's range into jazz, contemporary classical, and popular music.
             </p>
-          </div>
+          </FaqItem>
 
           {/* Additional Questions */}
-          <div id="equipment" className={styles.section}>
-            <h2 >
-              What equipment do I need for recorder lessons?
-            </h2>
+          <FaqItem id="equipment" question="What equipment do I need for recorder lessons?" headingLevel={2} bodyClassName={styles.section}>
             <div className="table-scroll"><table >
               <thead>
                 <tr>
@@ -565,12 +533,9 @@ const FAQ = () => {
             <p >
               <strong>Total startup cost:</strong> $40-150 for everything you need to begin.
             </p>
-          </div>
+          </FaqItem>
 
-          <div id="transfer" >
-            <h2 >
-              Do recorder skills transfer to other instruments?
-            </h2>
+          <FaqItem id="transfer" question="Do recorder skills transfer to other instruments?" headingLevel={2} bodyClassName={styles.section}>
             <p >
               <strong>Yes! Recorder builds fundamental musical skills that transfer beautifully to other instruments:</strong>
             </p>
@@ -586,9 +551,9 @@ const FAQ = () => {
               Many professional flutists, oboists, and clarinetists started on recorder. It's an excellent foundation instrument
               for children who may want to switch to band instruments later.
             </p>
-          </div>
+          </FaqItem>
 
-        </div>
+        </FaqAccordion>
 
         {/* CTA Section */}
         <div className={styles.cta}>
