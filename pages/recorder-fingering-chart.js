@@ -3,6 +3,7 @@ import Link from 'next/link'
 import AtAGlance from '../components/AtAGlance'
 import { toolFacts } from '../data/atAGlance'
 import { NextSeo } from 'next-seo'
+import { seoTitle } from '../lib/seoTitle'
 import { Container, Button } from 'semantic-ui-react'
 import { BreadcrumbSchema, PERSON_ID } from '../components/StructuredData'
 import RecorderDiagram from '../components/RecorderDiagram'
@@ -70,7 +71,7 @@ const FingeringChart = () => {
   return (
     <>
       <NextSeo
-        title={TITLE}
+        {...seoTitle(TITLE)}
         description={DESCRIPTION}
         canonical={PAGE_URL}
         openGraph={{
