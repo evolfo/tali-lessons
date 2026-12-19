@@ -135,9 +135,8 @@
 
 /* One callout style for tips, warnings and recommendations */
 .callout {
-  background: var(--brand-tint);
-  border-left: 4px solid var(--brand);
-  border-radius: 0 var(--radius) var(--radius) 0;
+  background: #fff;
+  border-radius: var(--radius);
   padding: 1.1rem 1.25rem;
   margin: 1.25rem 0;
 }
