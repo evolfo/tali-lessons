@@ -1,98 +1,82 @@
-/* Shared styles for all lesson pages */
+/* Shared styles for the four lesson pages.
+   One brand palette (tokens in App.scss), flat surfaces, hairline borders, no per-page colour themes. */
 
 .lessonPage {
   margin-top: -2rem;
+  color: var(--ink);
 }
 
-/* Hero Section - Base */
+/* Hero */
 .lessonHero {
-  color: white;
-  padding: 4rem 2rem;
-  text-align: center;
+  background: var(--brand-tint);
+  border-bottom: 1px solid var(--line);
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(2rem, 5vw, 3.5rem);
 }
 
 .lessonHeroContent {
-  max-width: 800px;
+  max-width: 1200px;
   margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.lessonHeroContent > * {
+  max-width: 44rem;
 }
 
 .lessonHero h1 {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-  font-weight: 900;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 0 0 1rem;
+  color: var(--ink);
 }
 
 .lessonHeroSubtitle {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
+  font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+  line-height: 1.35;
   font-weight: 600;
+  color: var(--brand-dark);
+  margin: 0 0 1rem;
 }
 
 .lessonHeroDescription {
   font-size: 1.1rem;
-  margin-bottom: 2rem;
-  opacity: 0.95;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0 0 1.75rem;
 }
 
-/* Hero Variants */
-.lessonHero.beginner {
-  background: linear-gradient(135deg, #4054c9 0%, #764ba2 100%);
-}
-
-.lessonHero.advanced {
-  background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
-}
-
-.lessonHero.baroque {
-  background: linear-gradient(135deg, #8B4513 0%, #654321 100%);
-}
-
-.lessonHero.kids {
-  background: linear-gradient(135deg, #c2185b 0%, #c2410c 100%);
-}
-
-/* CTA Buttons */
+/* Buttons (one style on every lesson page) */
 .ctaButton {
-  display: inline-block;
-  background: white;
-  padding: 1rem 2.5rem;
-  border-radius: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.75rem 1.75rem;
+  background: var(--brand);
+  color: #fff;
+  border-radius: var(--radius);
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   text-decoration: none;
-  transition: all 0.3s;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: background-color 0.15s;
 }
 
-.ctaButton.beginner {
-  color: #4054c9;
-}
-
-.ctaButton.advanced {
-  color: #302b63;
-}
-
-.ctaButton.baroque {
-  color: #8B4513;
-}
-
-.ctaButton.kids {
-  color: #c2185b;
-}
-
-.ctaButton:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+.ctaButton:hover,
+.ctaButton:focus-visible {
+  background: var(--brand-dark);
+  color: #fff;
 }
 
 .ctaButtonLarge {
-  padding: 1.25rem 3rem;
-  font-size: 1.2rem;
+  padding: 0.9rem 2.25rem;
+  font-size: 1.15rem;
 }
 
-/* Content Section */
+/* Page body */
 .lessonContent {
-  padding: 4rem 0;
+  padding: 2.5rem 0 4rem;
 }
 
 .container {
@@ -101,400 +85,212 @@
   padding: 0 2rem;
 }
 
+.container > p,
 .leadText {
-  font-size: 1.3rem;
-  line-height: 1.8;
-  color: #555;
-  margin: 2rem 0;
+  max-width: 46rem;
 }
 
-/* Global h2 styles for lesson pages */
+.leadText {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 1.5rem 0;
+}
+
 .lessonPage :global(h2) {
-  font-size: 2.5rem;
-  margin: 3rem 0 2rem;
-  color: #333;
-  font-weight: 800;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+  font-weight: 700;
+  margin: 3.5rem 0 1.25rem;
+  color: var(--ink);
 }
 
-/* Benefits Grid - 4 columns */
-.benefitsGrid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 2rem;
-  margin: 2rem 0 4rem;
+.lessonPage :global(h3) {
+  color: var(--ink);
 }
 
-@media (max-width: 1200px) {
-  .benefitsGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 768px) {
-  .benefitsGrid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.benefitCard {
-  padding: 2rem;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
-
-.benefitCard.beginner {
-  background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
-  border: 2px solid #667eea30;
-}
-
-.benefitCard.advanced {
-  background: linear-gradient(135deg, #302b6315 0%, #24243e15 100%);
-  border: 2px solid #302b6330;
-}
-
-.benefitCard.baroque {
-  background: linear-gradient(135deg, #8B451315 0%, #65432115 100%);
-  border: 2px solid #8B451330;
-}
-
-.benefitCard.kids {
-  background: linear-gradient(135deg, #FF6B9D15 0%, #FFA06B15 100%);
-  border: 2px solid #FF6B9D30;
-}
-
-.benefitCard h3 {
-  font-size: 1.3rem;
-  margin-bottom: 1rem;
-}
-
-.benefitCard.beginner h3 {
-  color: #4054c9;
-}
-
-.benefitCard.advanced h3 {
-  color: #302b63;
-}
-
-.benefitCard.baroque h3 {
-  color: #8B4513;
-}
-
-.benefitCard.kids h3 {
-  color: #c2185b;
-}
-
-/* Curriculum */
-.curriculum {
-  margin: 2rem 0;
-  display: grid;
-  gap: 2rem;
-}
-
+/* Shared card look: hairline border, no shadow, no gradient */
+.benefitCard,
+.audienceCard,
+.ageCard,
+.levelCard,
+.repertoireCategory,
+.songCategory,
 .curriculumSection,
-.curriculumPhase {
-  background: white;
-  padding: 2rem;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+.curriculumPhase,
+.approachItem {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
 }
 
-.curriculumSection.beginner,
-.curriculumPhase.beginner {
-  border-left: 4px solid #4054c9;
-}
-
-.curriculumSection.advanced {
-  border-left: 4px solid #302b63;
-}
-
-.curriculumSection.baroque {
-  border-left: 4px solid #8B4513;
-}
-
-.curriculumSection.kids,
-.curriculumPhase.kids {
-  border-left: 4px solid #FF6B9D;
-}
-
+.benefitCard h3,
+.audienceCard h3,
+.ageCard h3,
+.levelCard h3,
+.repertoireCategory h3,
+.songCategory h3,
 .curriculumSection h3,
-.curriculumPhase h3 {
-  margin-bottom: 1rem;
-  font-size: 1.5rem;
+.curriculumPhase h3,
+.approachItem h3 {
+  font-size: 1.15rem;
+  line-height: 1.3;
+  font-weight: 700;
+  margin: 0 0 0.75rem;
 }
 
-.curriculumSection.beginner h3,
-.curriculumPhase.beginner h3 {
-  color: #4054c9;
+.benefitCard p,
+.audienceCard p,
+.ageCard p,
+.approachItem p {
+  margin: 0;
+  line-height: 1.65;
+  color: var(--muted);
 }
 
-.curriculumSection.advanced h3 {
-  color: #302b63;
+/* Grids */
+.benefitsGrid,
+.targetAudiences,
+.ageGroups,
+.repertoireSection,
+.repertoireLevels,
+.songCategories,
+.curriculum {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 0;
 }
 
-.curriculumSection.baroque h3 {
-  color: #8B4513;
+.curriculum {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
 }
 
-.curriculumSection.kids h3,
-.curriculumPhase.kids h3 {
-  color: #c2185b;
+.uniqueApproach {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 0;
 }
 
+.whyBaroque {
+  max-width: 46rem;
+  margin: 1.25rem 0 0;
+}
+
+.whyBaroque p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0 0 1rem;
+}
+
+/* Lists inside cards: one small check marker, hidden from screen readers */
 .curriculumSection ul,
-.curriculumPhase ul {
+.curriculumPhase ul,
+.levelCard ul,
+.repertoireCategory ul,
+.songCategory ul,
+.ageCard ul {
   list-style: none;
   padding: 0;
+  margin: 0;
 }
 
 .curriculumSection li,
-.curriculumPhase li {
-  padding: 0.5rem 0;
-  padding-left: 1.5rem;
+.curriculumPhase li,
+.levelCard li,
+.repertoireCategory li,
+.songCategory li,
+.ageCard li {
   position: relative;
+  padding: 0.35rem 0 0.35rem 1.5rem;
+  line-height: 1.5;
 }
 
-.curriculumSection.beginner li:before,
-.curriculumPhase.beginner li:before {
-  content: "✓";
+.curriculumSection li::before,
+.curriculumPhase li::before,
+.levelCard li::before,
+.repertoireCategory li::before,
+.songCategory li::before,
+.ageCard li::before {
+  content: "✓" / "";
   position: absolute;
   left: 0;
-  color: #4054c9;
-  font-weight: bold;
+  color: var(--brand);
+  font-weight: 700;
 }
 
-.curriculumSection.advanced li:before {
-  content: "→";
-  position: absolute;
-  left: 0;
-  color: #302b63;
-  font-weight: bold;
-}
-
-.curriculumSection.baroque li:before {
-  content: "♫";
-  position: absolute;
-  left: 0;
-  color: #8B4513;
-  font-weight: bold;
-}
-
-.curriculumSection.kids li:before,
-.curriculumPhase.kids li:before {
-  content: "★";
-  position: absolute;
-  left: 0;
-  color: #c2185b;
-}
-
-/* Target Audiences */
-.targetAudiences,
-.ageGroups {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 2rem;
-  margin: 2rem 0;
-}
-
-.audienceCard,
-.ageCard {
-  padding: 2rem;
-  border-radius: 12px;
-}
-
-.audienceCard.beginner,
-.ageCard.beginner {
-  background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
-  border: 2px solid #667eea30;
-}
-
-.audienceCard.advanced {
-  background: linear-gradient(135deg, #302b6315 0%, #24243e15 100%);
-  border: 2px solid #302b6330;
-}
-
-.audienceCard.baroque {
-  background: #f8f9fa;
-  border: 2px solid #8B451330;
-}
-
-.audienceCard.kids,
-.ageCard.kids {
-  background: linear-gradient(135deg, #FF6B9D15 0%, #FFA06B15 100%);
-  border: 2px solid #FF6B9D30;
-}
-
-.audienceCard h3,
-.ageCard h3 {
-  margin-bottom: 1rem;
-}
-
-.audienceCard.beginner h3,
-.ageCard.beginner h3 {
-  color: #4054c9;
-}
-
-.audienceCard.advanced h3 {
-  color: #302b63;
-}
-
-.audienceCard.baroque h3,
-.ageCard.baroque h3 {
-  color: #8B4513;
-}
-
-.audienceCard.kids h3,
-.ageCard.kids h3 {
-  color: #c2185b;
+.ageCard p {
+  margin-bottom: 0.5rem;
 }
 
 /* Testimonials */
 .testimonial {
-  background: #f8f9fa;
-  padding: 2rem;
-  margin: 2rem 0;
-  font-style: italic;
-}
-
-.testimonial.beginner {
-  border-left: 4px solid #4054c9;
-}
-
-.testimonial.advanced {
-  border-left: 4px solid #302b63;
-}
-
-.testimonial.baroque {
-  border-left: 4px solid #8B4513;
-}
-
-.testimonial.kids {
-  border-left: 4px solid #FF6B9D;
+  margin: 1.5rem 0;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 3px solid var(--brand);
+  max-width: 46rem;
+  font-size: 1.1rem;
+  line-height: 1.65;
 }
 
 .testimonial cite {
   display: block;
-  margin-top: 1rem;
+  margin-top: 0.75rem;
   font-style: normal;
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--muted);
 }
 
-.testimonial.beginner cite {
-  color: #4054c9;
-}
-
-.testimonial.advanced cite {
-  color: #302b63;
-}
-
-.testimonial.baroque cite {
-  color: #8B4513;
-}
-
-.testimonial.kids cite {
-  color: #c2185b;
-}
-
-/* Getting Started Steps */
+/* Getting started steps */
 .gettingStarted {
-  margin: 3rem 0;
+  margin: 1.25rem 0 0;
+  display: grid;
+  gap: 1.5rem;
 }
 
 .step {
   display: flex;
-  gap: 2rem;
-  margin-bottom: 2rem;
+  gap: 1.25rem;
   align-items: flex-start;
+  max-width: 46rem;
 }
 
 .stepNumber {
-  color: white;
-  width: 60px;
-  height: 60px;
+  flex: 0 0 2.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
-  font-weight: 800;
-  flex-shrink: 0;
-}
-
-.stepNumber.beginner {
-  background: linear-gradient(135deg, #4054c9 0%, #764ba2 100%);
-}
-
-.stepNumber.advanced {
-  background: linear-gradient(135deg, #302b63 0%, #24243e 100%);
-}
-
-.stepNumber.baroque {
-  background: linear-gradient(135deg, #8B4513 0%, #654321 100%);
-}
-
-.stepNumber.kids {
-  background: linear-gradient(135deg, #c2185b 0%, #c2410c 100%);
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
 }
 
 .stepContent h3 {
-  margin-top: 0;
-  color: #333;
+  margin: 0.15rem 0 0.35rem;
+  font-size: 1.15rem;
 }
 
-/* FAQ */
-.faq {
-  margin: 2rem 0;
+.stepContent p {
+  margin: 0;
+  line-height: 1.65;
+  color: var(--muted);
 }
 
-.faqItem {
-  background: white;
-  padding: 2rem;
-  margin-bottom: 1.5rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
-
-.faqItem h3 {
-  font-size: 1.2rem;
-  margin-bottom: 1rem;
-}
-
-.faqItem.beginner h3 {
-  color: #4054c9;
-}
-
-.faqItem.advanced h3 {
-  color: #302b63;
-}
-
-.faqItem.baroque h3 {
-  color: #8B4513;
-}
-
-.faqItem.kids h3 {
-  color: #c2185b;
-}
-
-/* CTA Section */
+/* Closing call to action */
 .ctaSection {
-  text-align: center;
-  padding: 4rem 2rem;
-  border-radius: 12px;
-  margin: 4rem 0;
-}
-
-.ctaSection.beginner {
-  background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
-}
-
-.ctaSection.advanced {
-  background: linear-gradient(135deg, #302b6315 0%, #24243e15 100%);
-}
-
-.ctaSection.baroque {
-  background: linear-gradient(135deg, #8B451315 0%, #65432115 100%);
-}
-
-.ctaSection.kids {
-  background: linear-gradient(135deg, #FF6B9D15 0%, #FFA06B15 100%);
+  margin: 4rem 0 0;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 3rem);
+  background: var(--brand-tint);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 
 .ctaSection h2 {
@@ -502,187 +298,34 @@
 }
 
 .ctaSection p {
-  font-size: 1.2rem;
-  margin-bottom: 2rem;
-  max-width: 700px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* Additional Components */
-.repertoireSection,
-.repertoireLevels,
-.songCategories {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
-  margin: 2rem 0;
-}
-
-.repertoireCategory,
-.levelCard,
-.songCategory {
-  background: #f8f9fa;
-  padding: 2rem;
-  border-radius: 12px;
-}
-
-.repertoireCategory h3,
-.levelCard h3,
-.songCategory h3 {
-  margin-bottom: 1rem;
-}
-
-.levelCard.beginner,
-.songCategory.beginner {
-  border: 2px solid #667eea30;
-}
-
-.levelCard.baroque {
-  border: 2px solid #8B451330;
-}
-
-.songCategory.kids {
-  color: inherit;
-}
-
-.repertoireCategory.advanced h3,
-.levelCard h3,
-.songCategory.kids h3 {
-  color: #c2185b;
-}
-
-.repertoireCategory.baroque h3 {
-  color: #8B4513;
-}
-
-.levelCard.baroque h3 {
-  color: #8B4513;
-}
-
-.levelCard ul,
-.repertoireCategory ul,
-.songCategory ul {
-  list-style: none;
-  padding: 0;
-  margin-top: 1rem;
-}
-
-.levelCard li,
-.repertoireCategory li,
-.songCategory li {
-  padding: 0.3rem 0;
-  padding-left: 1.5rem;
-  position: relative;
-}
-
-.levelCard.beginner li:before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  color: #4054c9;
-}
-
-.levelCard.baroque li:before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  color: #8B4513;
-}
-
-.repertoireCategory.advanced li:before {
-  content: "♪";
-  position: absolute;
-  left: 0;
-  color: #302b63;
-}
-
-.repertoireCategory.baroque li:before,
-.songCategory.kids li:before {
-  content: "♪";
-  position: absolute;
-  left: 0;
-  color: #c2185b;
-}
-
-/* Additional Sections */
-.uniqueApproach,
-.whyBaroque {
-  margin: 2rem 0;
-}
-
-.approachItem,
-.whyBaroque {
-  background: white;
-  padding: 2rem;
-  margin-bottom: 1.5rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
-
-.approachItem.advanced {
-  border-left: 4px solid #302b63;
-}
-
-.whyBaroque {
-  background: #f8f9fa;
-}
-
-.approachItem h3 {
-  color: #302b63;
-  margin-bottom: 1rem;
-}
-
-.whyBaroque p {
+  max-width: 40rem;
+  margin: 0 0 1.5rem;
   font-size: 1.1rem;
-  line-height: 1.8;
-  margin-bottom: 1rem;
+  line-height: 1.6;
+  color: var(--muted);
 }
 
-/* Responsive Design */
 @media (max-width: 768px) {
-  .lessonHero h1 {
-    font-size: 2rem;
+  .lessonHeroContent,
+  .container {
+    padding: 0 1.25rem;
   }
 
-  .lessonHeroSubtitle {
-    font-size: 1.2rem;
+  .lessonContent {
+    padding-top: 1.5rem;
   }
 
   .lessonPage :global(h2) {
-    font-size: 2rem;
+    margin-top: 2.5rem;
   }
 
-  .leadText {
-    font-size: 1.1rem;
-  }
-
-  .step {
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .benefitsGrid {
-    gap: 1.5rem;
+  .ctaButton {
+    width: 100%;
   }
 }
 
-/* Age Card Specific */
-.ageCard ul {
-  margin-top: 1rem;
-  list-style: none;
-  padding: 0;
-}
-
-.ageCard li {
-  padding: 0.3rem 0;
-  padding-left: 1.5rem;
-  position: relative;
-}
-
-.ageCard.kids li:before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  color: #c2185b;
+@media (prefers-reduced-motion: reduce) {
+  .ctaButton {
+    transition: none;
+  }
 }

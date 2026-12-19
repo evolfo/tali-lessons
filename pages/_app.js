@@ -2,7 +2,8 @@ import React from 'react'
 
 import '../styles/lato.css'
 import '../styles/App.scss'
-// Only the Semantic UI components the site uses, instead of the 98 KB
+// Only the Semantic UI components every page needs (the cart modal, loader and message
+// styles load with the components that use them), instead of the 98 KB
 // semantic.min.css bundle (97% unused per page). site.css is vendored in
 // styles/semantic-site.css without its render-blocking Google Fonts @import.
 import 'semantic-ui-css/components/reset.min.css'
@@ -10,21 +11,13 @@ import '../styles/semantic-site.css'
 import 'semantic-ui-css/components/button.min.css'
 import 'semantic-ui-css/components/card.min.css'
 import 'semantic-ui-css/components/container.min.css'
-import 'semantic-ui-css/components/dimmer.min.css'
-import 'semantic-ui-css/components/dropdown.min.css'
-import 'semantic-ui-css/components/embed.min.css'
 import 'semantic-ui-css/components/grid.min.css'
 import 'semantic-ui-css/components/header.min.css'
 import 'semantic-ui-css/components/image.min.css'
-import 'semantic-ui-css/components/input.min.css'
 import 'semantic-ui-css/components/label.min.css'
 import 'semantic-ui-css/components/list.min.css'
-import 'semantic-ui-css/components/loader.min.css'
 import 'semantic-ui-css/components/menu.min.css'
-import 'semantic-ui-css/components/message.min.css'
-import 'semantic-ui-css/components/modal.min.css'
 import 'semantic-ui-css/components/segment.min.css'
-import 'semantic-ui-css/components/transition.min.css'
 
 import Script from 'next/script'
 import { DefaultSeo } from "next-seo"

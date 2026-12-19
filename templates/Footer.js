@@ -1,11 +1,10 @@
 import React from 'react'
-import { Segment, List } from "semantic-ui-react";
 import SvgIcon from "../components/SvgIcon";
 import Link from 'next/link';
 
 const Footer = () => {
   return (
-    <Segment as="footer" textAlign="center" id="footer" inverted>
+    <footer id="footer" className="ui center aligned inverted segment">
       <div className="footer-columns">
         <div className="footer-column">
           <p className="footer-heading">Lessons</p>
@@ -19,6 +18,7 @@ const Footer = () => {
           <Link href="/tutorials">Tutorials</Link>
           <Link href="/blog">Blog</Link>
           <Link href="/faq">FAQ</Link>
+          <Link href="/recorder-fingering-chart">Fingering Chart</Link>
           <Link href="/glossary">Glossary</Link>
           <Link href="/about">About</Link>
         </div>
@@ -29,37 +29,37 @@ const Footer = () => {
         </div>
         <div className="footer-column">
           <p className="footer-heading">Connect</p>
-          <List horizontal className="social-icons">
-            <List.Item>
+          <div role="list" className="ui horizontal list social-icons">
+            <div role="listitem" className="item">
               <a aria-label="Facebook" href="https://www.facebook.com/talirubinsteinrecorder/" target="_blank" rel="noopener noreferrer">
                 <SvgIcon circular name="facebook" />
               </a>
-            </List.Item>
-            <List.Item>
+            </div>
+            <div role="listitem" className="item">
               <a aria-label="Instagram" href="https://www.instagram.com/talirubinstein/" target="_blank" rel="noopener noreferrer">
                 <SvgIcon circular name="instagram" />
               </a>
-            </List.Item>
-            <List.Item>
+            </div>
+            <div role="listitem" className="item">
               <a aria-label="YouTube" href="https://www.youtube.com/@talirecorder" target="_blank" rel="noopener noreferrer">
                 <SvgIcon circular name="youtube" />
               </a>
-            </List.Item>
-            <List.Item>
+            </div>
+            <div role="listitem" className="item">
               <a aria-label="Twitter" href="https://twitter.com/TaliRubinstein" target="_blank" rel="noopener noreferrer">
                 <SvgIcon circular name="twitter" />
               </a>
-            </List.Item>
-            <List.Item>
+            </div>
+            <div role="listitem" className="item">
               <a aria-label="Website" href="https://talirecorderlessons.com" target="_blank" rel="noopener noreferrer">
                 <SvgIcon circular name="globe" />
               </a>
-            </List.Item>
-          </List>
+            </div>
+          </div>
         </div>
       </div>
       <p className="footer-copyright">© {new Date().getFullYear()} Tali Rubinstein</p>
-    </Segment>
+    </footer>
   );
 }
 

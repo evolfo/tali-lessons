@@ -39,6 +39,7 @@ export const SITE = {
     { path: '/faq', name: 'Recorder lessons FAQ' },
     { path: '/glossary', name: 'Recorder glossary' },
     { path: '/which-recorder-to-buy', name: 'Soprano vs alto: which recorder to buy' },
+    { path: '/recorder-fingering-chart', name: 'Recorder fingering chart (free)' },
     { path: '/book-lesson', name: 'Book a single lesson' },
     { path: '/book-bundle', name: 'Lesson bundles and sheet music' },
     { path: '/tutorials', name: 'Free recorder tutorials' },

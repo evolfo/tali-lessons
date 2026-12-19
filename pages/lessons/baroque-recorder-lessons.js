@@ -5,6 +5,8 @@ import { PersonSchema, ServiceSchema, CourseSchema } from '../../components/Stru
 import styles from '../../styles/LessonPage.module.css'
 import LessonPaths from '../../components/LessonPaths'
 import LessonPricing from '../../components/LessonPricing'
+import AtAGlance from '../../components/AtAGlance'
+import { lessonFacts } from '../../data/atAGlance'
 
 const BaroqueRecorderLessons = () => {
   return (
@@ -54,6 +56,7 @@ const BaroqueRecorderLessons = () => {
 
         <section className={styles.lessonContent}>
           <div className={styles.container}>
+            <AtAGlance lesson facts={lessonFacts.baroque} />
               <h2>The Recorder's Golden Era</h2>
 
               <p className={styles.leadText}>
@@ -62,28 +65,28 @@ const BaroqueRecorderLessons = () => {
 
               <div className={styles.benefitsGrid}>
                 <div className={`${styles.benefitCard} ${styles.baroque}`}>
-                  <h3>🎼 Authentic Ornamentation</h3>
+                  <h3>Authentic Ornamentation</h3>
                   <p>
                     Master French, Italian, and German ornamentation styles. Learn trills, mordents, appoggiaturas, and diminutions in their proper historical context.
                   </p>
                 </div>
 
                 <div className={`${styles.benefitCard} ${styles.baroque}`}>
-                  <h3>📖 Period Articulation</h3>
+                  <h3>Period Articulation</h3>
                   <p>
                     Discover baroque tonguing syllables, inequality, and rhetorical phrasing that brings this music to life with authentic expressiveness.
                   </p>
                 </div>
 
                 <div className={`${styles.benefitCard} ${styles.baroque}`}>
-                  <h3>🎵 Great Repertoire</h3>
+                  <h3>Great Repertoire</h3>
                   <p>
                     Work through the masterpieces: Handel sonatas, Telemann fantasias, Bach partita, Vivaldi concerti, and chamber music.
                   </p>
                 </div>
 
                 <div className={`${styles.benefitCard} ${styles.baroque}`}>
-                  <h3>🏛️ Historical Context</h3>
+                  <h3>Historical Context</h3>
                   <p>
                     Understand the theory of affects, rhetoric in music, and the cultural context that shaped baroque performance practice.
                   </p>

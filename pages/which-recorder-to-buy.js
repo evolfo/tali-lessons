@@ -1,5 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
+import { FaqAccordion, FaqItem } from '../components/FaqAccordion'
 import { NextSeo } from 'next-seo'
 import { Container } from 'semantic-ui-react'
 import { BreadcrumbSchema, PERSON_ID, ORGANIZATION_ID } from '../components/StructuredData'
@@ -9,7 +10,7 @@ const SITE = 'https://www.talirecorderlessons.com'
 const PAGE_URL = `${SITE}/which-recorder-to-buy`
 const TITLE = 'Soprano vs Alto: Which Recorder?'
 const DESCRIPTION =
-  'Which recorder should you buy? Soprano vs alto, plastic vs wood, Baroque vs German fingering, and what a beginner really needs, explained for beginners and returning players.'
+  'Which recorder should you buy? Soprano vs alto, plastic vs wood, Baroque vs German fingering, and what a beginner really needs, explained plainly.'
 const PUBLISHED = '2026-11-04'
 
 const QA = [
@@ -164,12 +165,13 @@ const WhichRecorder = () => {
 
         <section style={section}>
           <h2 style={h2}>Questions people ask</h2>
-          {QA.map(({ q, a }) => (
-            <div key={q} style={{ marginBottom: '1.5rem' }}>
-              <h3 style={{ fontSize: '1.3rem', color: '#2c3e50' }}>{q}</h3>
-              <p style={p}>{a}</p>
-            </div>
-          ))}
+          <FaqAccordion>
+            {QA.map(({ q, a }) => (
+              <FaqItem key={q} question={q}>
+                <p>{a}</p>
+              </FaqItem>
+            ))}
+          </FaqAccordion>
         </section>
 
         <div style={{ background: '#f4f7fb', padding: '2rem', borderRadius: '12px', textAlign: 'center' }}>

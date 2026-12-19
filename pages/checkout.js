@@ -3,6 +3,8 @@ import { useRouter } from 'next/router';
 import { loadStripe } from '@stripe/stripe-js';
 import { EmbeddedCheckoutProvider, EmbeddedCheckout } from '@stripe/react-stripe-js';
 import { Container, Loader } from 'semantic-ui-react';
+import 'semantic-ui-css/components/loader.min.css';
+import 'semantic-ui-css/components/dimmer.min.css';
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY);
 

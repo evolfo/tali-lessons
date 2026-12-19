@@ -2,6 +2,11 @@ import React from "react";
 import { Modal, Button, List, Header, Input } from 'semantic-ui-react';
 import SvgIcon from './SvgIcon';
 import { useShoppingCart } from '../contexts/CartContext';
+// Styles only the cart modal needs (loaded when the bag first opens, not on every page)
+import 'semantic-ui-css/components/dimmer.min.css';
+import 'semantic-ui-css/components/modal.min.css';
+import 'semantic-ui-css/components/transition.min.css';
+import 'semantic-ui-css/components/input.min.css';
 
 const ShoppingCart = ({ open, onClose }) => {
   const { cartCount, cartDetails, removeItem, totalPrice, setItemQuantity } = useShoppingCart();

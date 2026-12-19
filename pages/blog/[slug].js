@@ -9,11 +9,14 @@ import Parser from 'rss-parser'
 const glob = require('glob')
 
 import BlogLayout from '../../components/BlogLayout'
+import { demoteH1 } from '../../lib/demoteHeadings'
 import SocialShare from '../../components/SocialShare'
 import LessonPaths from '../../components/LessonPaths'
 import { BreadcrumbSchema, PERSON_ID, ORGANIZATION_ID } from '../../components/StructuredData'
 import styles from '../../styles/BlogPost.module.css'
 import { serializeJsonLd } from '../../lib/jsonld'
+import { seoTitle, seoDescription } from '../../lib/seoTitle'
+import { titleToSlug, findOlderPost, fetchArchiveIndex } from '../../lib/substack'
 
 export default function BlogTemplate({ frontmatter, markdownBody, siteTitle, isSubstack, slug }) {
   const contentRef = React.useRef(null)
@@ -166,15 +169,14 @@ export default function BlogTemplate({ frontmatter, markdownBody, siteTitle, isS
       ]} />
 
       <NextSeo
-        title={frontmatter.title}
-        titleTemplate={frontmatter.title.length <= 37 ? '%s | Tali Recorder Lessons' : '%s'}
-        description={frontmatter.description || frontmatter.excerpt}
+        {...seoTitle(frontmatter.title)}
+        description={seoDescription(frontmatter)}
         canonical={fullUrl}
         openGraph={{
           type: 'article',
           url: fullUrl,
           title: frontmatter.title,
-          description: frontmatter.description || frontmatter.excerpt,
+          description: seoDescription(frontmatter),
           images: [
             {
               url: imageUrl,
@@ -214,7 +216,7 @@ export default function BlogTemplate({ frontmatter, markdownBody, siteTitle, isS
             '@context': 'https://schema.org',
             '@type': 'BlogPosting',
             headline: frontmatter.title,
-            description: frontmatter.description || frontmatter.excerpt,
+            description: seoDescription(frontmatter),
             image: imageUrl,
             datePublished: frontmatter.date,
             dateModified: frontmatter.date,
@@ -293,7 +295,7 @@ export default function BlogTemplate({ frontmatter, markdownBody, siteTitle, isS
           <SocialShare
             url={fullUrl}
             title={frontmatter.title}
-            description={frontmatter.description || frontmatter.excerpt}
+            description={seoDescription(frontmatter)}
           />
 
           <LessonPaths />
@@ -328,15 +330,20 @@ export async function getStaticProps({ ...ctx }) {
       const feed = await fetchSubstackFeed();
 
       // Find the matching post by slug
-      const post = feed.items.find(item => {
-        const itemSlug = 'substack-' + item.title
-          .toLowerCase()
-          .replace(/[^\w\s-]/g, '')
-          .replace(/\s+/g, '-')
-          .replace(/-+/g, '-')
-          .trim();
-        return itemSlug === slug;
-      });
+      let post = feed.items.find(item => titleToSlug(item.title) === slug);
+
+      // Not in the ~20-post RSS window: look it up in Substack's archive.
+      if (!post) {
+        const older = await findOlderPost(slug);
+        if (older) {
+          post = {
+            title: older.title,
+            pubDate: older.pubDate,
+            'content:encoded': older.content,
+            enclosure: older.enclosureUrl ? { url: older.enclosureUrl } : undefined,
+          };
+        }
+      }
 
       if (!post) {
         // Unknown slug (typo, bot probe, or a post that has aged out of the RSS window).
@@ -347,7 +354,7 @@ export async function getStaticProps({ ...ctx }) {
       // Extract and generate metadata for Substack post
       const fullContent = post['content:encoded'] || post.content || post.contentSnippet || '';
       const plainText = fullContent.replace(/<[^>]*>/g, '').replace(/&[^;]+;/g, ' ').trim();
-      const description = plainText.slice(0, 160) + (plainText.length > 160 ? '...' : '');
+      const description = plainText.length > 160 ? plainText.slice(0, 157).replace(/\s+\S*$/, '') + '...' : plainText;
       const excerpt = plainText.slice(0, 200) + (plainText.length > 200 ? '...' : '');
 
       // Auto-generate keywords
@@ -390,7 +397,7 @@ export async function getStaticProps({ ...ctx }) {
             keywords: keywords,
             category: category,
           },
-          markdownBody: fullContent,
+          markdownBody: demoteH1(fullContent),
           isSubstack: true,
           slug,
         },
@@ -444,14 +451,10 @@ export async function getStaticPaths() {
   try {
     const feed = await fetchSubstackFeed();
 
-    substackSlugs = feed.items.map(item => {
-      return 'substack-' + item.title
-        .toLowerCase()
-        .replace(/[^\w\s-]/g, '')
-        .replace(/\s+/g, '-')
-        .replace(/-+/g, '-')
-        .trim();
-    });
+    substackSlugs = feed.items.map(item => titleToSlug(item.title));
+    // Older posts that have dropped out of the RSS window.
+    const archive = await fetchArchiveIndex();
+    substackSlugs = [...new Set([...substackSlugs, ...archive.map(e => e.slug)])];
   } catch (error) {
     console.warn('Could not fetch Substack posts for paths:', error.message);
   }

@@ -1,0 +1,100 @@
+/* FAQ accordion: same behaviour and motion as TourPro's, restyled with this site's tokens. */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 46rem;
+}
+
+.item {
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 0 1.1rem;
+  scroll-margin-top: 1rem;
+  transition: background-color 0.2s ease;
+}
+
+.item:hover {
+  background: #edf2f7;
+}
+
+.item[open]:not([data-closing]) {
+  background: var(--brand-tint);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0.5rem 0;
+  cursor: pointer;
+  list-style: none;
+  text-align: left;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.question {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  transition: color 0.2s ease;
+}
+
+.summary:hover .question {
+  color: var(--brand);
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--muted);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* `open` stays set until a close animation finishes, so flip the chevron back as soon as it starts. */
+.item[open]:not([data-closing]) .chevron {
+  transform: rotate(180deg);
+  color: var(--brand);
+}
+
+/* The panel clips its content while the height animates. */
+.panel {
+  overflow: hidden;
+}
+
+.body {
+  padding: 0 0 1.15rem;
+}
+
+.body p {
+  margin: 0 0 0.75rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.body p:last-child {
+  margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .question,
+  .chevron {
+    transition: none;
+  }
+}
