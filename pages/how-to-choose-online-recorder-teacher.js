@@ -4,6 +4,7 @@ import { NextSeo } from 'next-seo'
 import { Container } from 'semantic-ui-react'
 import { BreadcrumbSchema, PERSON_ID } from '../components/StructuredData'
 import LessonPricing from '../components/LessonPricing'
+import { FaqAccordion, FaqItem } from '../components/FaqAccordion'
 import { serializeJsonLd } from '../lib/jsonld'
 import { seoTitle } from '../lib/seoTitle'
 
@@ -134,7 +135,7 @@ const HowToChoose = () => {
           There are four common ways to learn the recorder online. This compares what each kind of instruction can
           and cannot do, not any particular company or product.
         </p>
-        <div style={{ overflowX: 'auto' }}>
+        <div style={{ overflowX: 'auto' }} role="region" aria-label="Comparison of lesson options" tabIndex={0}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '1rem' }}>
             <caption style={{ captionSide: 'bottom', textAlign: 'left', padding: '.5rem 0', color: '#555', fontSize: '.95rem' }}>
               General characteristics of each format. Individual teachers, apps and courses vary.
@@ -165,12 +166,13 @@ const HowToChoose = () => {
         </p>
 
         <h2 style={{ fontSize: '1.9rem', marginTop: '2.5rem' }}>Questions to ask any teacher</h2>
-        {QUESTIONS.map((x) => (
-          <div key={x.q} style={{ marginBottom: '1.25rem' }}>
-            <h3 style={{ fontSize: '1.25rem', marginBottom: '.25rem' }}>{x.q}</h3>
-            <p style={{ fontSize: '1.1rem', lineHeight: 1.7, margin: 0 }}>{x.a}</p>
-          </div>
-        ))}
+        <FaqAccordion>
+          {QUESTIONS.map((x) => (
+            <FaqItem key={x.q} question={x.q}>
+              <p style={{ fontSize: '1.05rem' }}>{x.a}</p>
+            </FaqItem>
+          ))}
+        </FaqAccordion>
 
         <h2 style={{ fontSize: '1.9rem', marginTop: '2.5rem' }}>How lessons with Tali Rubinstein work</h2>
         <p style={{ fontSize: '1.1rem', lineHeight: 1.7 }}>
