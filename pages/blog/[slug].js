@@ -14,6 +14,7 @@ import LessonPaths from '../../components/LessonPaths'
 import { BreadcrumbSchema, PERSON_ID, ORGANIZATION_ID } from '../../components/StructuredData'
 import styles from '../../styles/BlogPost.module.css'
 import { serializeJsonLd } from '../../lib/jsonld'
+import { seoTitle, seoDescription } from '../../lib/seoTitle'
 import { titleToSlug, findOlderPost, fetchArchiveIndex } from '../../lib/substack'
 
 export default function BlogTemplate({ frontmatter, markdownBody, siteTitle, isSubstack, slug }) {
@@ -167,15 +168,14 @@ export default function BlogTemplate({ frontmatter, markdownBody, siteTitle, isS
       ]} />
 
       <NextSeo
-        title={frontmatter.title}
-        titleTemplate={frontmatter.title.length <= 37 ? '%s | Tali Recorder Lessons' : '%s'}
-        description={frontmatter.description || frontmatter.excerpt}
+        {...seoTitle(frontmatter.title)}
+        description={seoDescription(frontmatter)}
         canonical={fullUrl}
         openGraph={{
           type: 'article',
           url: fullUrl,
           title: frontmatter.title,
-          description: frontmatter.description || frontmatter.excerpt,
+          description: seoDescription(frontmatter),
           images: [
             {
               url: imageUrl,
@@ -215,7 +215,7 @@ export default function BlogTemplate({ frontmatter, markdownBody, siteTitle, isS
             '@context': 'https://schema.org',
             '@type': 'BlogPosting',
             headline: frontmatter.title,
-            description: frontmatter.description || frontmatter.excerpt,
+            description: seoDescription(frontmatter),
             image: imageUrl,
             datePublished: frontmatter.date,
             dateModified: frontmatter.date,
@@ -294,7 +294,7 @@ export default function BlogTemplate({ frontmatter, markdownBody, siteTitle, isS
           <SocialShare
             url={fullUrl}
             title={frontmatter.title}
-            description={frontmatter.description || frontmatter.excerpt}
+            description={seoDescription(frontmatter)}
           />
 
           <LessonPaths />
@@ -353,7 +353,7 @@ export async function getStaticProps({ ...ctx }) {
       // Extract and generate metadata for Substack post
       const fullContent = post['content:encoded'] || post.content || post.contentSnippet || '';
       const plainText = fullContent.replace(/<[^>]*>/g, '').replace(/&[^;]+;/g, ' ').trim();
-      const description = plainText.slice(0, 160) + (plainText.length > 160 ? '...' : '');
+      const description = plainText.length > 160 ? plainText.slice(0, 157).replace(/\s+\S*$/, '') + '...' : plainText;
       const excerpt = plainText.slice(0, 200) + (plainText.length > 200 ? '...' : '');
 
       // Auto-generate keywords
