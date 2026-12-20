@@ -2,6 +2,7 @@ import React, {useState} from 'react'
 import {Grid, GridColumn, GridRow, Container} from 'semantic-ui-react'
 import { NextSeo } from 'next-seo';
 import { BreadcrumbSchema } from '../components/StructuredData';
+import { ogImages } from '../lib/pageMeta'
  
 class Contact extends React.Component {
 
@@ -13,6 +14,7 @@ class Contact extends React.Component {
               description="Get in touch with Tali Rubinstein to book online recorder lessons, ask questions about lessons, or inquire about sheet music and collaborations."
               canonical="https://www.talirecorderlessons.com/contact"
               openGraph={{
+          images: ogImages('contact', 'Contact Tali Recorder Lessons'),
                 url: 'https://www.talirecorderlessons.com/contact',
                 title: 'Contact Tali Rubinstein | Book Online Recorder Lessons',
                 description: 'Contact Tali to book lessons or ask questions about online recorder instruction.',

@@ -8,6 +8,7 @@ import LessonPricing from '../../components/LessonPricing'
 import AtAGlance from '../../components/AtAGlance'
 import { FaqAccordion, FaqItem } from '../../components/FaqAccordion'
 import { lessonFacts } from '../../data/atAGlance'
+import { ogImages } from '../../lib/pageMeta'
 
 const KidsRecorderLessons = () => {
   return (
@@ -20,12 +21,7 @@ const KidsRecorderLessons = () => {
           url: 'https://www.talirecorderlessons.com/lessons/kids-recorder-lessons',
           title: 'Recorder Lessons for Kids | Online Music Education',
           description: 'Fun, effective recorder lessons for children. Professional instruction that keeps kids engaged and excited about making music.',
-          images: [{
-              url: 'https://www.talirecorderlessons.com/img/about1.jpg',
-              width: 1200,
-              height: 630,
-              alt: 'Tali Rubinstein teaching recorder',
-            }],
+          images: ogImages('kids-recorder-lessons', 'Tali Rubinstein teaching recorder'),
           type: 'website',
         }}
       />

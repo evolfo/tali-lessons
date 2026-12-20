@@ -7,6 +7,7 @@ import LessonPaths from '../../components/LessonPaths'
 import LessonPricing from '../../components/LessonPricing'
 import AtAGlance from '../../components/AtAGlance'
 import { lessonFacts } from '../../data/atAGlance'
+import { ogImages } from '../../lib/pageMeta'
 
 const BaroqueRecorderLessons = () => {
   return (
@@ -19,12 +20,7 @@ const BaroqueRecorderLessons = () => {
           url: 'https://www.talirecorderlessons.com/lessons/baroque-recorder-lessons',
           title: 'Baroque Recorder Lessons | Period Performance Expertise',
           description: 'Learn authentic baroque performance practice. Master ornamentation, articulation, and the great baroque repertoire for recorder.',
-          images: [{
-              url: 'https://www.talirecorderlessons.com/img/about1.jpg',
-              width: 1200,
-              height: 630,
-              alt: 'Tali Rubinstein baroque recorder',
-            }],
+          images: ogImages('baroque-recorder-lessons', 'Tali Rubinstein baroque recorder'),
           type: 'website',
         }}
       />

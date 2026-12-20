@@ -7,6 +7,7 @@ import { BreadcrumbSchema } from '../components/StructuredData';
 import matter from "gray-matter";
 import { serializeJsonLd } from '../lib/jsonld';
 import { titleToSlug, fetchOlderPosts } from '../lib/substack';
+import { ogImages } from '../lib/pageMeta'
 
 const Blog = (props) => {
   // Create blog list schema for SEO
@@ -46,6 +47,7 @@ const Blog = (props) => {
         description="Read the latest articles from Tali Rubinstein about recorder playing, music performances, new releases, and tips for recorder students of all levels."
         canonical="https://www.talirecorderlessons.com/blog"
         openGraph={{
+          images: ogImages('blog', 'Recorder blog by Tali Rubinstein'),
           url: 'https://www.talirecorderlessons.com/blog',
           title: 'Blog | Recorder News & Tips from Tali Rubinstein',
           description: 'Articles about recorder playing, performances, and music education from professional recorder player Tali Rubinstein.',

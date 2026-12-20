@@ -3,6 +3,7 @@ import { NextSeo } from 'next-seo';
 import { seoTitle } from '../lib/seoTitle'
 import StoreContent from '../components/StoreContent'
 import { ServiceSchema, BreadcrumbSchema } from '../components/StructuredData';
+import { ogImages } from '../lib/pageMeta'
 
 // This class is for the Ecwid bundles
 class BookBundle extends React.Component {
@@ -17,14 +18,7 @@ class BookBundle extends React.Component {
             url: 'https://www.talirecorderlessons.com/book-bundle',
             title: 'Book Online Recorder Lessons & Sheet Music',
             description: 'Individual lessons starting at $95. Package discounts up to 10% off. Original sheet music by Tali Rubinstein.',
-            images: [
-              {
-                url: 'https://www.talirecorderlessons.com/img/background1.jpg',
-                width: 1200,
-                height: 630,
-                alt: 'Book Recorder Lessons with Tali Rubinstein',
-              },
-            ],
+            images: ogImages('book-bundle', 'Book Recorder Lessons with Tali Rubinstein'),
           }}
         />
         <ServiceSchema />

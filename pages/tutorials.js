@@ -3,6 +3,7 @@ import { NextSeo } from 'next-seo';
 import { BreadcrumbSchema, VideoSchema } from '../components/StructuredData';
 import {Container, Grid, GridColumn, GridRow, Header} from 'semantic-ui-react'
 import AccessibleEmbed from '../components/AccessibleEmbed'
+import { ogImages } from '../lib/pageMeta'
 
 const tutorialVideos = [
   {
@@ -60,14 +61,7 @@ const Tutorials = () => {
             url: 'https://www.talirecorderlessons.com/tutorials',
             title: 'Free Recorder Tutorials | Carnegie Hall Education Series',
             description: 'Learn recorder basics for free with Carnegie Hall education series. Professional instruction from Tali Rubinstein.',
-            images: [
-              {
-                url: 'https://www.talirecorderlessons.com/img/tutorials/RB1edit.jpg',
-                width: 1200,
-                height: 630,
-                alt: 'Tali Rubinstein Recorder Tutorial',
-              },
-            ],
+            images: ogImages('tutorials', 'Tali Rubinstein Recorder Tutorial'),
             videos: tutorialVideos.map(v => ({
               url: `https://www.youtube.com/watch?v=${v.youtubeId}`,
               type: 'text/html',

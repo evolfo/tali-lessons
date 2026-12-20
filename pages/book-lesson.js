@@ -4,6 +4,7 @@ import NextImage from 'next/image'
 import Link from 'next/link'
 import { NextSeo } from 'next-seo'
 import { ServiceSchema, BreadcrumbSchema } from '../components/StructuredData'
+import { ogImages } from '../lib/pageMeta'
 
 // This is a class to use ComponentDidMount for a loading of a script for the booking embed
 class BookLesson extends React.Component {
@@ -25,14 +26,7 @@ class BookLesson extends React.Component {
           url: 'https://www.talirecorderlessons.com/book-lesson',
           title: 'Book an Online Recorder Lesson | Tali Rubinstein',
           description: 'Book a single online recorder lesson or save with a discounted lesson bundle. Personalized instruction for all skill levels.',
-          images: [
-            {
-              url: 'https://www.talirecorderlessons.com/img/recorders.jpg',
-              width: 1200,
-              height: 630,
-              alt: 'Book an online recorder lesson with Tali Rubinstein',
-            },
-          ],
+          images: ogImages('book-lesson', 'Book an online recorder lesson with Tali Rubinstein'),
         }}
       />
       <ServiceSchema />

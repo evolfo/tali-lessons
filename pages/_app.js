@@ -20,11 +20,12 @@ import 'semantic-ui-css/components/menu.min.css'
 import 'semantic-ui-css/components/segment.min.css'
 
 import Script from 'next/script'
+import { useRouter } from 'next/router'
 import { DefaultSeo } from "next-seo"
 import nextSeoConfig from '../next-seo.config'
 import { CartProvider } from '../contexts/CartContext'
 import { CartModalProvider } from '../contexts/CartModalContext'
-import { WebSiteSchema } from '../components/StructuredData'
+import { WebSiteSchema, PageModifiedSchema } from '../components/StructuredData'
 
 import MainHeader from '../templates/MainHeader'
 import Footer from '../templates/Footer'
@@ -37,6 +38,7 @@ const GA_ID = /^G-[A-Z0-9]{6,}$/.test(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID 
   : null
 
 export default function App({ Component, pageProps }) {
+   const router = useRouter()
    return (
      <>
      {GA_ID && (
@@ -56,6 +58,7 @@ gtag('config', '${GA_ID}');`}
              <MainHeader />
              <DefaultSeo {...nextSeoConfig} />
              <WebSiteSchema />
+             <PageModifiedSchema path={router.asPath} />
              <main id="main" className="big-container">
                 <Component {...pageProps} />
              </main>

@@ -1,16 +1,32 @@
 const fs = require('fs');
 const path = require('path');
 const matter = require('gray-matter');
+const { modifiedFor } = require('./lib/pageMeta');
+const { fetchArchiveIndex } = require('./lib/substack');
 
-// Real publish dates for local blog posts, keyed by URL path. Everything else
-// gets no <lastmod>: stamping every URL with the build time on each deploy
-// claims "everything changed today" and teaches crawlers to ignore the field.
+// Real dates only: local blog posts use their front-matter date, Substack posts their
+// publish date from the archive, site pages the content date in lib/pageMeta.js.
+// Anything without a known date gets no <lastmod>: stamping every URL with the build
+// time on each deploy claims "everything changed today" and teaches crawlers to ignore
+// the field.
 const postDates = {};
 const postsDir = path.join(__dirname, 'posts');
 for (const file of fs.readdirSync(postsDir)) {
   if (!file.endsWith('.md')) continue;
   const { data } = matter(fs.readFileSync(path.join(postsDir, file), 'utf8'));
   if (data.date) postDates['/blog/' + file.replace(/\.md$/, '')] = new Date(data.date).toISOString();
+}
+
+// Substack publish dates by URL path, fetched once per build. If Substack cannot be
+// reached the posts simply get no lastmod.
+let substackDates
+const getSubstackDates = () => {
+  if (!substackDates) {
+    substackDates = fetchArchiveIndex()
+      .then((entries) => Object.fromEntries(entries.filter((e) => e.date).map((e) => ['/blog/' + e.slug, new Date(e.date).toISOString()])))
+      .catch(() => ({}))
+  }
+  return substackDates
 }
 
 /** @type {import('next-sitemap').IConfig} */
@@ -22,7 +38,7 @@ module.exports = {
   priority: undefined,
   transform: async (config, loc) => ({
     loc,
-    lastmod: postDates[loc],
+    lastmod: postDates[loc] || modifiedFor(loc) || (await getSubstackDates())[loc],
   }),
   exclude: ['/api/*', '/success', '/checkout', '/book-bundle-lesson'],
   robotsTxtOptions: {

@@ -7,6 +7,7 @@ import { seoTitle } from '../../lib/seoTitle'
 import { glossaryTerms } from '../../data/glossary'
 import { getGlossaryTerm, glossaryDescription } from '../../lib/glossary'
 import styles from '../../styles/Reading.module.css'
+import { ogImages } from '../../lib/pageMeta'
 
 const SITE = 'https://www.talirecorderlessons.com'
 const SET_URL = `${SITE}/glossary`
@@ -47,7 +48,7 @@ const GlossaryTerm = ({ slug }) => {
           title: t.term,
           description,
           type: 'article',
-          images: [{ url: `${SITE}/img/recorders.jpg`, width: 1200, height: 630, alt: 'Recorders of different sizes' }],
+          images: ogImages(`glossary-${t.slug}`, `${t.term}: recorder glossary`),
         }}
       />
       <BreadcrumbSchema

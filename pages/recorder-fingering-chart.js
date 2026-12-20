@@ -9,6 +9,7 @@ import { BreadcrumbSchema, PERSON_ID } from '../components/StructuredData'
 import RecorderDiagram from '../components/RecorderDiagram'
 import { serializeJsonLd } from '../lib/jsonld'
 import { FINGERINGS, OCTAVES, INSTRUMENTS, HOLE_LABELS, fingeringText } from '../data/fingerings'
+import { ogImages } from '../lib/pageMeta'
 
 const SITE = 'https://www.talirecorderlessons.com'
 const PAGE_URL = `${SITE}/recorder-fingering-chart`
@@ -79,7 +80,7 @@ const FingeringChart = () => {
           title: TITLE,
           description: DESCRIPTION,
           type: 'website',
-          images: [{ url: `${SITE}/img/recorders.jpg`, width: 1200, height: 630, alt: 'Recorders of different sizes' }],
+          images: ogImages('recorder-fingering-chart', 'Recorders of different sizes'),
         }}
       />
       <BreadcrumbSchema
