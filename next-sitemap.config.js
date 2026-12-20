@@ -40,6 +40,18 @@ module.exports = {
     loc,
     lastmod: postDates[loc] || modifiedFor(loc) || (await getSubstackDates())[loc],
   }),
+  // Every free Substack post, even if the build-time page generation could not reach Substack
+  // (rate limit, timeout) and prerendered only some of them. Their pages still render on first
+  // request (fallback: 'blocking'), but they should be in the sitemap either way. Duplicates of
+  // prerendered pages are removed by next-sitemap.
+  additionalPaths: async (config) => {
+    try {
+      const entries = await fetchArchiveIndex()
+      return Promise.all(entries.map((e) => config.transform(config, '/blog/' + e.slug)))
+    } catch {
+      return []
+    }
+  },
   exclude: ['/api/*', '/success', '/checkout', '/book-bundle-lesson'],
   robotsTxtOptions: {
     policies: [
