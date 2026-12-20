@@ -7,7 +7,7 @@
   "description": "The lesson website for world famous recorder player Tali Rubinstein",
   "scripts": {
     "dev": "next dev -p 3005 --webpack",
-    "prebuild": "node scripts/generate-llms.js",
+    "prebuild": "node scripts/generate-llms.js && node scripts/generate-og-images.js",
     "build": "next build --webpack",
     "postbuild": "node scripts/check-seo-metadata.js && next-sitemap && node scripts/submit-indexnow.js",
     "start": "next start",

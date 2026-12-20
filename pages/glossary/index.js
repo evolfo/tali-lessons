@@ -5,6 +5,7 @@ import { BreadcrumbSchema, PERSON_ID } from '../../components/StructuredData'
 import { serializeJsonLd } from '../../lib/jsonld'
 import { GLOSSARY_CATEGORIES, glossaryTerms } from '../../data/glossary'
 import styles from '../../styles/Reading.module.css'
+import { ogImages } from '../../lib/pageMeta'
 
 const SITE = 'https://www.talirecorderlessons.com'
 const PAGE_URL = `${SITE}/glossary`
@@ -43,14 +44,7 @@ const Glossary = () => {
           title: TITLE,
           description: DESCRIPTION,
           type: 'website',
-          images: [
-            {
-              url: `${SITE}/img/recorders.jpg`,
-              width: 1200,
-              height: 630,
-              alt: 'Recorders of different sizes',
-            },
-          ],
+          images: ogImages('glossary', 'Recorders of different sizes'),
         }}
       />
       <BreadcrumbSchema

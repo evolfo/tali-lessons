@@ -9,6 +9,7 @@ import LessonPricing from '../../components/LessonPricing'
 import AtAGlance from '../../components/AtAGlance'
 import { FaqAccordion, FaqItem } from '../../components/FaqAccordion'
 import { lessonFacts } from '../../data/atAGlance'
+import { ogImages } from '../../lib/pageMeta'
 
 const BeginnerRecorderLessons = () => {
   const faqSchema = {
@@ -60,14 +61,7 @@ const BeginnerRecorderLessons = () => {
           url: 'https://www.talirecorderlessons.com/lessons/beginner-recorder-lessons',
           title: 'Beginner Recorder Lessons Online | Professional Instruction',
           description: 'Learn recorder from a Berklee graduate. Online lessons for complete beginners. Start playing melodies in weeks, not months.',
-          images: [
-            {
-              url: 'https://www.talirecorderlessons.com/img/about1.jpg',
-              width: 1200,
-              height: 630,
-              alt: 'Tali Rubinstein teaching recorder',
-            }
-          ],
+          images: ogImages('beginner-recorder-lessons', 'Tali Rubinstein teaching recorder'),
           type: 'website',
         }}
       />

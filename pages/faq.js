@@ -7,6 +7,7 @@ import { serializeJsonLd } from '../lib/jsonld'
 import { faqs } from '../data/faq'
 import styles from '../styles/Faq.module.css'
 import { FaqAccordion, FaqItem } from '../components/FaqAccordion'
+import { ogImages } from '../lib/pageMeta'
 
 const FAQ = () => {
   const faqSchema = {
@@ -32,14 +33,7 @@ const FAQ = () => {
           url: 'https://www.talirecorderlessons.com/faq',
           title: 'Recorder Lessons FAQ | Common Questions Answered',
           description: 'Everything you need to know about learning recorder: lesson costs, best instruments for beginners, learning timeline, and expert teaching approaches.',
-          images: [
-            {
-              url: 'https://www.talirecorderlessons.com/img/about1.jpg',
-              width: 1200,
-              height: 630,
-              alt: 'Tali Rubinstein Recorder Teacher',
-            }
-          ],
+          images: ogImages('faq', 'Tali Rubinstein Recorder Teacher'),
           type: 'website',
         }}
       />

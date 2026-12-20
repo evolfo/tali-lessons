@@ -6,6 +6,7 @@
  *   - no meta description, or one under 70 / over 160 characters
  *   - no canonical link, or a canonical that is not an absolute talirecorderlessons.com URL
  *   - not exactly one <h1>
+ *   - an og:image under /og/ that does not exist in public/
  * These are the limits SEO audit tools (OpenSEO, Ahrefs, Screaming Frog) flag, so a
  * regression is caught on the PR instead of in a crawl weeks later.
  *
@@ -76,7 +77,8 @@ function inspect(html) {
     .map((l) => (attr(l, 'rel') === 'canonical' ? attr(l, 'href') : null))
     .find((v) => v !== null);
   const h1s = (html.match(/<h1[\s>]/gi) || []).length;
-  return { title: title ? decode(title).trim() : null, desc, robots, canonical, h1s };
+  const ogImage = metas.map((m) => (attr(m, 'property') === 'og:image' ? attr(m, 'content') : null)).find((v) => v !== null);
+  return { title: title ? decode(title).trim() : null, desc, robots, canonical, h1s, ogImage };
 }
 
 const errors = [];
@@ -99,6 +101,9 @@ for (const { file, rel } of pageFiles().sort((a, b) => a.rel.localeCompare(b.rel
   else if (info.desc.length > DESC_MAX) problems.push(`description is ${info.desc.length} chars (max ${DESC_MAX}): "${info.desc}"`);
   if (!info.canonical) problems.push('missing canonical link');
   else if (!/^https:\/\/www\.talirecorderlessons\.com(\/|$)/.test(info.canonical)) problems.push(`canonical is not an absolute site URL: ${info.canonical}`);
+  // A generated social image (public/og/*.png) must exist, or shares show a broken image.
+  const og = (info.ogImage || '').match(/^https:\/\/www\.talirecorderlessons\.com(\/og\/[\w-]+\.png)$/);
+  if (og && !fs.existsSync(path.join(__dirname, '..', 'public', og[1]))) problems.push(`og:image points to a missing file: ${info.ogImage}`);
   if (info.h1s !== 1) problems.push(`has ${info.h1s} <h1> elements (want exactly 1)`);
 
   for (const p of problems) (external ? warnings : errors).push(`${route}: ${p}`);

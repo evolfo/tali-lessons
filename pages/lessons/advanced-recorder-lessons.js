@@ -9,6 +9,7 @@ import LessonPricing from '../../components/LessonPricing'
 import AtAGlance from '../../components/AtAGlance'
 import { lessonFacts } from '../../data/atAGlance'
 import { FaqAccordion, FaqItem } from '../../components/FaqAccordion'
+import { ogImages } from '../../lib/pageMeta'
 
 const AdvancedRecorderLessons = () => {
   const faqSchema = {
@@ -44,14 +45,7 @@ const AdvancedRecorderLessons = () => {
           url: 'https://www.talirecorderlessons.com/lessons/advanced-recorder-lessons',
           title: 'Advanced Recorder Lessons | Professional Instruction',
           description: 'Master-level recorder instruction in baroque, jazz, and contemporary styles. Learn from a professional performer and Berklee College graduate.',
-          images: [
-            {
-              url: 'https://www.talirecorderlessons.com/img/about1.jpg',
-              width: 1200,
-              height: 630,
-              alt: 'Tali Rubinstein performing',
-            }
-          ],
+          images: ogImages('advanced-recorder-lessons', 'Tali Rubinstein performing'),
           type: 'website',
         }}
       />

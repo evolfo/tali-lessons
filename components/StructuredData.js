@@ -1,6 +1,7 @@
 import React from 'react';
 import Head from 'next/head';
 import { serializeJsonLd } from '../lib/jsonld';
+import { SITE_URL, modifiedFor } from '../lib/pageMeta';
 import { singleLessons, lessonPackages } from '../lib/pricing';
 
 // Canonical entity IDs, reused across every schema block on the site so
@@ -35,6 +36,33 @@ export const WebSiteSchema = () => (
     />
   </Head>
 );
+
+// Per-page WebPage node carrying dateModified (the real last content change, from
+// lib/pageMeta.js). Rendered once from _app; pages without a recorded date emit nothing.
+export const PageModifiedSchema = ({ path }) => {
+  const clean = (path || '/').split(/[?#]/)[0].replace(/(.)\/$/, '$1');
+  const modified = modifiedFor(clean);
+  if (!modified) return null;
+  const url = `${SITE_URL}${clean === '/' ? '' : clean}`;
+  return (
+    <Head>
+      <script
+        key="page-modified-jsonld"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd({
+            '@context': 'https://schema.org',
+            '@type': 'WebPage',
+            '@id': `${SITE_URL}${clean}#webpage`,
+            url,
+            isPartOf: { '@id': WEBSITE_ID },
+            dateModified: modified,
+          }),
+        }}
+      />
+    </Head>
+  );
+};
 
 export const PersonSchema = () => (
   <Head>
