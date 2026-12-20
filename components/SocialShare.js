@@ -79,7 +79,6 @@ const SocialShare = ({ url, title, description }) => {
           padding: 2rem;
           background: #f8f9ff;
           border-radius: 12px;
-          border: 1px solid #e0e7ff;
         }
 
         .social-share__label {

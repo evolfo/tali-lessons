@@ -55,7 +55,7 @@ const LessonPricing = ({ heading = 'Online Recorder Lesson Prices' }) => (
       </table>
     </div>
     <Link href="/book-lesson" style={button}>Book a single lesson</Link>
-    <Link href="/book-bundle" style={{ ...button, background: '#fff', color: 'var(--brand)', border: '2px solid var(--brand)' }}>
+    <Link href="/book-bundle" style={{ ...button, background: 'var(--brand-tint)', color: 'var(--brand-dark)' }}>
       See lesson packages
     </Link>
   </section>

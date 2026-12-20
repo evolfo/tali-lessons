@@ -19,14 +19,14 @@ const RESOURCES = [
 ]
 
 const grid = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', margin: '1rem 0 0', padding: 0, listStyle: 'none' }
-const card = { display: 'block', height: '100%', padding: '1rem 1.25rem', border: '2px solid #e9ecef', borderRadius: '10px', background: '#fff', color: 'inherit', textDecoration: 'none' }
+const card = { display: 'block', height: '100%', padding: '1rem 1.25rem', borderRadius: 'var(--radius)', background: 'var(--surface)', color: 'inherit', textDecoration: 'none' }
 
 const Cards = ({ items }) => (
   <ul style={grid}>
     {items.map((item) => (
       <li key={item.href}>
         <Link href={item.href} style={card}>
-          <strong style={{ display: 'block', color: '#2b77c4', fontSize: '1.1rem', marginBottom: '.25rem' }}>{item.title}</strong>
+          <strong style={{ display: 'block', color: 'var(--brand-dark)', fontSize: '1.1rem', marginBottom: '.25rem' }}>{item.title}</strong>
           <span style={{ color: '#555', fontSize: '.95rem', lineHeight: 1.5 }}>{item.text}</span>
         </Link>
       </li>

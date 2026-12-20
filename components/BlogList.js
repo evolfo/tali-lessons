@@ -165,13 +165,11 @@ const BlogList = ({ allBlogs }) => {
           height: 100%;
           display: flex;
           flex-direction: column;
-          border: 1px solid #f0f0f0;
         }
 
         .blog-card:hover {
           transform: translateY(-4px);
           box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
-          border-color: #e0e0e0;
         }
 
 
