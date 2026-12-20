@@ -20,7 +20,7 @@ An online teacher qualifies as a **service-area business** (no public street add
 5. Phone: optional; the site's public contact is the form and `info@talirecorder.com`.
 6. Hours: "By appointment" (lessons are booked online).
 
-## Description (750 characters max; this is 560)
+## Description (750 characters max; this is 493)
 > Online recorder lessons for adults and children with Tali Rubinstein, a professional recorder
 > player, composer and educator and Berklee College of Music graduate. Live one-to-one video
 > lessons over Zoom, 45 or 60 minutes, for complete beginners through conservatory level:
