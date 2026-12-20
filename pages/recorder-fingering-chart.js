@@ -93,9 +93,9 @@ const FingeringChart = () => {
         dangerouslySetInnerHTML={{
           __html: `
             .fc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 14px; }
-            .fc-card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px 6px 10px; text-align: center; cursor: pointer; font: inherit; color: inherit; transition: border-color .2s, box-shadow .2s; }
-            .fc-card:hover { border-color: var(--brand); }
-            .fc-card[aria-pressed="true"] { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand); }
+            .fc-card { background: var(--surface); border: 0; border-radius: 8px; padding: 12px 6px 10px; text-align: center; cursor: pointer; font: inherit; color: inherit; transition: background-color .2s; }
+            .fc-card:hover { background: var(--brand-tint); }
+            .fc-card[aria-pressed="true"] { background: #d6e8f7; }
             .fc-note { font-size: 1.25rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
             .fc-text { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9rem; color: var(--muted); margin-top: 6px; }
             .fc-detail { display: flex; gap: 2.5rem; align-items: center; justify-content: center; flex-wrap: wrap; }
@@ -103,14 +103,14 @@ const FingeringChart = () => {
             .fc-btn.ui.button { font-family: inherit; font-weight: 700; min-height: 44px; }
             .fc-btn.ui.primary.button { background: var(--brand); color: #fff; }
             .fc-btn.ui.primary.button:hover, .fc-btn.ui.primary.button:focus { background: var(--brand-dark); }
-            .fc-btn.ui.basic.button { background: #fff; box-shadow: 0 0 0 1px var(--brand) inset !important; color: var(--brand) !important; }
-            .fc-btn.ui.basic.button:hover, .fc-btn.ui.basic.button:focus { background: var(--brand-tint); box-shadow: 0 0 0 1px var(--brand-dark) inset !important; color: var(--brand-dark) !important; }
+            .fc-btn.ui.basic.button { background: var(--brand-tint); box-shadow: none !important; color: var(--brand-dark) !important; }
+            .fc-btn.ui.basic.button:hover, .fc-btn.ui.basic.button:focus { background: #d6e8f7; box-shadow: none !important; color: var(--brand-dark) !important; }
             .fc-octave-title { font-size: 1.4rem; color: var(--ink); margin: 0 0 .9rem; }
             @media print {
               /* print both octaves, whichever tab is open on screen */
               .fc-octave[hidden] { display: block !important; margin-top: 1.5rem; }
               #footer, .no-print, header, nav { display: none !important; }
-              .fc-card { break-inside: avoid; border-color: #999; }
+              .fc-card { break-inside: avoid; outline: 1px solid #999; }
             }
           `,
         }}
@@ -168,7 +168,7 @@ const FingeringChart = () => {
         {/* Selected note, enlarged */}
         <section
           aria-live="polite"
-          style={{ background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: '8px', padding: '1.5rem', marginBottom: '2.5rem' }}
+          style={{ background: 'var(--surface)', borderRadius: '8px', padding: '1.5rem', marginBottom: '2.5rem' }}
         >
           <div className="fc-detail">
             <RecorderDiagram
@@ -254,7 +254,7 @@ const FingeringChart = () => {
 
         <div
           className="no-print"
-          style={{ background: 'var(--brand-tint)', border: '1px solid var(--line)', padding: '2.5rem 2rem', borderRadius: '8px', textAlign: 'center', marginTop: '3rem' }}
+          style={{ background: 'var(--brand-tint)', padding: '2.5rem 2rem', borderRadius: '8px', textAlign: 'center', marginTop: '3rem' }}
         >
           <h2 style={{ fontSize: '1.6rem', marginTop: 0, color: 'var(--ink)' }}>Ready to go beyond the chart?</h2>
           <p style={{ fontSize: '1.1rem', maxWidth: '650px', margin: '0 auto 1.5rem', color: 'var(--muted)' }}>

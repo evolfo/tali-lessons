@@ -1,5 +1,5 @@
 /* Shared styles for the four lesson pages.
-   One brand palette (tokens in App.scss), flat surfaces, hairline borders, no per-page colour themes. */
+   One brand palette (tokens in App.scss), flat borderless surfaces, no per-page colour themes. */
 
 .lessonPage {
   margin-top: -2rem;
@@ -109,7 +109,7 @@
   color: var(--ink);
 }
 
-/* Shared card look: hairline border, no shadow, no gradient */
+/* Shared card look: soft tinted fill, no border, no shadow, no gradient */
 .benefitCard,
 .audienceCard,
 .ageCard,
@@ -119,8 +119,8 @@
 .curriculumSection,
 .curriculumPhase,
 .approachItem {
-  background: #fff;
-  border: 1px solid var(--line);
+  background: var(--surface);
+  border: 0;
   border-radius: var(--radius);
   padding: 1.5rem;
 }
@@ -290,7 +290,7 @@
   margin: 4rem 0 0;
   padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 3rem);
   background: var(--brand-tint);
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: var(--radius);
 }
 

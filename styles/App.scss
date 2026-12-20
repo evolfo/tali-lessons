@@ -1115,7 +1115,9 @@ html, body {
 
         button {
             padding: .5rem;
-            border: 1px solid aliceblue;
+            border: 0;
+            background: var(--brand-tint);
+            border-radius: var(--radius);
         }
 
         h2 {margin: 0;}
@@ -1207,6 +1209,36 @@ html, body {
     }
 }
 
+// Semantic cards, outlined ("basic") buttons and messages draw a 1px ring with
+// box-shadow; use soft tinted fills instead so nothing reads as a bordered box.
+body .ui.card,
+body .ui.cards > .card,
+body .ui.raised.card,
+body .ui.raised.cards > .card {
+    background: var(--surface);
+    box-shadow: none;
+}
+
+body .ui.basic.button,
+body .ui.basic.buttons .button {
+    background: var(--brand-tint) !important;
+    box-shadow: none !important;
+    color: var(--brand-dark) !important;
+
+    &:hover,
+    &:focus {
+        background: #d6e8f7 !important;
+        box-shadow: none !important;
+        color: var(--brand-dark) !important;
+    }
+}
+
+body .ui.message,
+body .ui.positive.message,
+body .ui.negative.message {
+    box-shadow: none;
+}
+
 // PRODUCT CARD HOVER ANIMATION
 .product-card {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -1237,6 +1269,7 @@ html, body {
     body .ui.button:not(.mini):not(.tiny):not(.icon):not(.cart-button-mobile) {
         padding-top: 1.1em;
         padding-bottom: 1.1em;
+        min-height: 44px;
     }
 }
 

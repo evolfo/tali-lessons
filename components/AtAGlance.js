@@ -7,7 +7,7 @@ import { REVIEWED_ON } from '../data/atAGlance'
 // from lib/pricing.js (the same data checkout charges from).
 const box = {
   maxWidth: '1000px', margin: '0 auto 2rem', padding: '1.25rem 1.5rem', background: 'var(--surface)',
-  border: '1px solid var(--line)', borderRadius: '8px',
+  borderRadius: '8px',
 }
 const row = { display: 'flex', flexWrap: 'wrap', gap: '.1rem 1.25rem', marginBottom: '.5rem' }
 
