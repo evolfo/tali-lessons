@@ -2,22 +2,11 @@ import React from 'react'
 
 import '../styles/lato.css'
 import '../styles/App.scss'
-// Only the Semantic UI components every page needs (the cart modal, loader and message
-// styles load with the components that use them), instead of the 98 KB
-// semantic.min.css bundle (97% unused per page). site.css is vendored in
-// styles/semantic-site.css without its render-blocking Google Fonts @import.
-import 'semantic-ui-css/components/reset.min.css'
-import '../styles/semantic-site.css'
-import 'semantic-ui-css/components/button.min.css'
-import 'semantic-ui-css/components/card.min.css'
-import 'semantic-ui-css/components/container.min.css'
-import 'semantic-ui-css/components/grid.min.css'
-import 'semantic-ui-css/components/header.min.css'
-import 'semantic-ui-css/components/image.min.css'
-import 'semantic-ui-css/components/label.min.css'
-import 'semantic-ui-css/components/list.min.css'
-import 'semantic-ui-css/components/menu.min.css'
-import 'semantic-ui-css/components/segment.min.css'
+// Semantic UI styles for the header, footer and Semantic components: reset + site + button,
+// card, container, grid, header, image, label, list, menu, segment, with every rule the
+// code cannot use removed (258 KB -> ~86 KB). Generated: `npm run build:semantic`.
+// The cart modal, loader and message styles load with the components that use them.
+import '../styles/semantic-lite.css'
 
 import Script from 'next/script'
 import { useRouter } from 'next/router'
