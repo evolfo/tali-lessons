@@ -14,12 +14,6 @@ const BlogList = ({ allBlogs }) => {
   )
   const [page, setPage] = useState(1)
 
-  function truncateSummary(content) {
-    // Strip HTML tags and get plain text
-    const plainText = content.replace(/<[^>]*>/g, '').replace(/&[^;]+;/g, ' ')
-    return plainText.slice(0, 140).trimEnd() + "..."
-  }
-
   function reformatDate(fullDate) {
     const date = new Date(fullDate)
     const options = { year: 'numeric', month: 'short', day: 'numeric' }
@@ -87,7 +81,7 @@ const BlogList = ({ allBlogs }) => {
                         p: ({ children }) => <span>{children}</span>,
                       }}
                     >
-                      {truncateSummary(post.markdownBody)}
+                      {post.summary}
                     </ReactMarkdown>
                   </div>
                   <div className="blog-card__footer">

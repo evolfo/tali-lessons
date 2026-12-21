@@ -34,7 +34,7 @@ const Success = () => {
         <Message.Header>Thank you for your purchase!</Message.Header>
         <p>You will receive a confirmation email shortly.</p>
       </Message>
-      <Link href="/" style={{ display: 'inline-block', padding: '0.75rem 1rem' }}>Return to Home</Link>
+      <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, padding: '0 1rem' }}>Return to Home</Link>
     </Container>
   );
 };
