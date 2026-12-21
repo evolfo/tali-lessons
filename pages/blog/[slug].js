@@ -15,6 +15,7 @@ import LessonPaths from '../../components/LessonPaths'
 import { BreadcrumbSchema, PERSON_ID, ORGANIZATION_ID } from '../../components/StructuredData'
 import styles from '../../styles/BlogPost.module.css'
 import { serializeJsonLd } from '../../lib/jsonld'
+import { decodeHTML } from 'entities'
 import { seoTitle, seoDescription } from '../../lib/seoTitle'
 import { titleToSlug, findOlderPost, fetchArchiveIndex } from '../../lib/substack'
 
@@ -353,7 +354,7 @@ export async function getStaticProps({ ...ctx }) {
 
       // Extract and generate metadata for Substack post
       const fullContent = post['content:encoded'] || post.content || post.contentSnippet || '';
-      const plainText = fullContent.replace(/<[^>]*>/g, '').replace(/&[^;]+;/g, ' ').trim();
+      const plainText = decodeHTML(fullContent.replace(/<[^>]*>/g, '')).trim();
       const description = plainText.length > 160 ? plainText.slice(0, 157).replace(/\s+\S*$/, '') + '...' : plainText;
       const excerpt = plainText.slice(0, 200) + (plainText.length > 200 ? '...' : '');
 

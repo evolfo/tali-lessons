@@ -5,6 +5,7 @@ import BlogLayout from "../components/BlogLayout";
 import BlogList from "../components/BlogList";
 import { BreadcrumbSchema } from '../components/StructuredData';
 import matter from "gray-matter";
+import { decodeHTML } from 'entities';
 import { serializeJsonLd } from '../lib/jsonld';
 import { titleToSlug, fetchOlderPosts } from '../lib/substack';
 import { ogImages } from '../lib/pageMeta'
@@ -12,7 +13,7 @@ import { ogImages } from '../lib/pageMeta'
 // The list only shows a short excerpt of each post, so send just that to the browser. Shipping every
 // post's full body made the page data ~390 kB.
 function toListItem({ slug, frontmatter, markdownBody }) {
-  const plainText = (markdownBody || '').replace(/<[^>]*>/g, '').replace(/&[^;]+;/g, ' ');
+  const plainText = decodeHTML((markdownBody || '').replace(/<[^>]*>/g, ''));
   return {
     slug,
     frontmatter: {
@@ -226,7 +227,7 @@ export async function getStaticProps() {
 
       // Extract description from content
       const fullContent = item.content || '';
-      const plainText = fullContent.replace(/<[^>]*>/g, '').replace(/&[^;]+;/g, ' ').trim();
+      const plainText = decodeHTML(fullContent.replace(/<[^>]*>/g, '')).trim();
       const description = plainText.slice(0, 160) + (plainText.length > 160 ? '...' : '');
       const excerpt = plainText.slice(0, 200) + (plainText.length > 200 ? '...' : '');
 
