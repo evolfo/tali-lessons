@@ -17,7 +17,7 @@ const path = require('path');
 const vm = require('vm');
 const matter = require('gray-matter');
 const Parser = require('rss-parser');
-const { titleToSlug, fetchOlderPosts } = require('../lib/substack');
+const { titleToSlug, fetchOlderPosts, writeSnapshot } = require('../lib/substack');
 
 const ROOT = path.join(__dirname, '..');
 
@@ -108,6 +108,7 @@ async function fetchSubstackPosts() {
     }));
     // Older posts that no longer appear in the ~20-post feed (best effort).
     const older = await fetchOlderPosts(items.map((i) => i.slug));
+    writeSnapshot(older); // fallback copy for the blog's hourly regeneration (see lib/substack.js)
     for (const o of older) {
       items.push({ slug: titleToSlug(o.title), title: o.title, date: o.isoDate || o.pubDate || '', body: htmlToText(o.content || '') });
     }

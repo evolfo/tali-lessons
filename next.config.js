@@ -4,6 +4,12 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
 
+  // The blog pages read this build-time snapshot of older Substack posts at runtime (lib/substack.js).
+  outputFileTracingIncludes: {
+    '/blog': ['./data/substack-archive.json'],
+    '/blog/[slug]': ['./data/substack-archive.json'],
+  },
+
   // Image optimization
   images: {
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
