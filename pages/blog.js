@@ -9,6 +9,24 @@ import { serializeJsonLd } from '../lib/jsonld';
 import { titleToSlug, fetchOlderPosts } from '../lib/substack';
 import { ogImages } from '../lib/pageMeta'
 
+// The list only shows a short excerpt of each post, so send just that to the browser. Shipping every
+// post's full body made the page data ~390 kB.
+function toListItem({ slug, frontmatter, markdownBody }) {
+  const plainText = (markdownBody || '').replace(/<[^>]*>/g, '').replace(/&[^;]+;/g, ' ');
+  return {
+    slug,
+    frontmatter: {
+      title: frontmatter.title || null,
+      date: frontmatter.date || null,
+      hero_image: frontmatter.hero_image || null,
+      author: frontmatter.author || null,
+      description: frontmatter.description || null,
+      excerpt: frontmatter.excerpt || null,
+    },
+    summary: plainText.slice(0, 140).trimEnd() + '...',
+  };
+}
+
 const Blog = (props) => {
   // Create blog list schema for SEO
   const blogListSchema = {
@@ -286,7 +304,7 @@ export async function getStaticProps() {
 
   return {
     props: {
-      allBlogs,
+      allBlogs: allBlogs.map(toListItem),
       title: siteConfig.default.title,
       description: siteConfig.default.description,
       // Debug info (remove after fixing)
