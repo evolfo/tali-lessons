@@ -248,11 +248,10 @@ const FAQ = () => {
           {/* Question 5 */}
           <FaqItem id="adults" question="Can adults learn recorder?" headingLevel={2} bodyClassName={styles.section}>
             <p >
-              <strong>Absolutely! Adults often learn recorder faster than children.</strong> Here's why the recorder is perfect for adult learners:
+              <strong>Absolutely!</strong> Here's why the recorder is perfect for adult learners:
             </p>
             <ul >
               <li><strong>Better focus:</strong> Adults can concentrate for longer periods and practice more efficiently.</li>
-              <li><strong>Faster comprehension:</strong> Music theory and concepts click more quickly for adult learners.</li>
               <li><strong>Quick satisfaction:</strong> Many adults play recognizable songs within their first month.</li>
               <li><strong>Beautiful repertoire:</strong> Baroque and Renaissance music offers sophisticated, rewarding pieces.</li>
               <li><strong>Low pressure:</strong> Learn at your own pace without performance anxiety.</li>

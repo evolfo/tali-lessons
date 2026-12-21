@@ -27,7 +27,7 @@ export const faqs = [
   {
     id: "adults",
     question: "Can adults learn recorder?",
-    answer: "Absolutely! Adults often learn recorder faster than children due to better focus and understanding. Many adult beginners play recognizable songs within a month. The recorder is perfect for adults wanting to learn music - it's affordable, portable, and offers beautiful baroque and contemporary repertoire.",
+    answer: "Absolutely! Many adult beginners play recognizable songs within a month. The recorder is perfect for adults wanting to learn music - it's affordable, portable, and offers beautiful baroque and contemporary repertoire.",
   },
   {
     id: "read-music",
