@@ -219,8 +219,8 @@ const FAQ = () => {
               </tbody>
             </table></div>
             <p >
-              <strong>Key factor:</strong> Consistent daily practice (15-30 minutes) dramatically accelerates progress.
-              Students who practice daily advance 3-4 times faster than those practicing sporadically.
+              <strong>Key factor:</strong> Consistent daily practice (15-30 minutes) makes the biggest difference.
+              Short daily sessions get you further than an occasional long one.
             </p>
           </FaqItem>
 
