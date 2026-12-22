@@ -20,7 +20,7 @@ test('crawlers are recognised from real user agents, people are not', () => {
 
 test('the event carries no person data', () => {
   const event = buildEvent('GPTBot', '/faq', 'GPTBot/1.2', 'phc_test');
-  assert.strictEqual(event.event, 'tali_crawler_hit');
+  assert.strictEqual(event.event, 'crawler_hit');
   assert.strictEqual(event.properties.$process_person_profile, false);
   assert.strictEqual(event.properties.$geoip_disable, true);
   assert.ok(!('$ip' in event.properties));

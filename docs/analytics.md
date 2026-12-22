@@ -33,12 +33,11 @@ set, nothing is loaded, so removing the old tag first would pause tracking until
 ## Crawler visits (PostHog)
 
 Search and AI crawlers don't run JavaScript, so GA4 never sees them. `proxy.js` records
-their visits server-side as a `tali_crawler_hit` event (crawler name, user agent, path).
+their visits server-side as a `crawler_hit` event (crawler name, user agent, path).
 It runs only for known crawler user agents and only on www.talirecorderlessons.com.
 
-- Set `POSTHOG_CRAWLER_KEY` (a PostHog project token) in Vercel, Production only, to turn it
+- Set `POSTHOG_CRAWLER_KEY` (the project token of this site's own PostHog project) in Vercel, Production only, to turn it
   on; `POSTHOG_HOST` defaults to `https://us.i.posthog.com`. Remove the key to turn it off.
-- The PostHog project is shared with TourPro, so filter on the `tali_crawler_hit` event.
 - To add a crawler, add it to both `lib/crawlerHits.js` and the matcher in `proxy.js`;
   `npm run test:crawlers` checks they match.
 
