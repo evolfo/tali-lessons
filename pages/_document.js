@@ -22,7 +22,7 @@ export default class MyDocument extends Document {
             rel="alternate" 
             type="application/rss+xml" 
             title="Tali Rubinstein Blog RSS Feed" 
-            href="https://talirecorder.substack.com/feed" 
+            href="https://www.talirecorderlessons.com/blog/rss.xml" 
           />
 
           {/* Favicons */}

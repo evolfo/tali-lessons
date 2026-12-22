@@ -9,6 +9,8 @@ import '../styles/App.scss'
 import '../styles/semantic-lite.css'
 
 import Script from 'next/script'
+import Head from 'next/head'
+import { SITE_URL, markdownPathFor } from '../lib/pageMeta'
 import { useRouter } from 'next/router'
 import { DefaultSeo } from "next-seo"
 import nextSeoConfig from '../next-seo.config'
@@ -28,6 +30,8 @@ const GA_ID = /^G-[A-Z0-9]{6,}$/.test(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID 
 
 export default function App({ Component, pageProps }) {
    const router = useRouter()
+   // The 404 page renders under whatever URL was requested, so go by the route name for it.
+   const markdownPath = router.pathname === '/404' || router.pathname === '/_error' ? null : markdownPathFor(router.asPath)
    return (
      <>
      {GA_ID && (
@@ -46,6 +50,11 @@ gtag('config', '${GA_ID}');`}
          <div id="app">
              <MainHeader />
              <DefaultSeo {...nextSeoConfig} />
+             {markdownPath && (
+               <Head>
+                 <link key="markdown" rel="alternate" type="text/markdown" href={SITE_URL + markdownPath} />
+               </Head>
+             )}
              <WebSiteSchema />
              <PageModifiedSchema path={router.asPath} />
              <main id="main" className="big-container">

@@ -3,7 +3,7 @@ import { Grid, GridColumn, Image, Header, Container } from "semantic-ui-react";
 import { NextSeo } from 'next-seo';
 import { seoTitle } from '../lib/seoTitle'
 import Head from 'next/head';
-import { PersonSchema, BreadcrumbSchema } from '../components/StructuredData';
+import { PersonSchema, ProfilePageSchema, BreadcrumbSchema } from '../components/StructuredData';
 
 const About = () => {
     return (
@@ -32,6 +32,7 @@ const About = () => {
           }}
         />
         <PersonSchema />
+        <ProfilePageSchema />
         <BreadcrumbSchema items={[
           { name: 'Home', url: '/' },
           { name: 'About', url: '/about' }

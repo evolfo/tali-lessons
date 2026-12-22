@@ -29,6 +29,31 @@ const getSubstackDates = () => {
   return substackDates
 }
 
+// Not for any crawler: the API and the checkout flow.
+const PRIVATE_PATHS = ['/api/', '/success', '/checkout']
+
+const AI_CRAWLERS = [
+  'GPTBot',
+  'ChatGPT-User',
+  'OAI-SearchBot',
+  'ClaudeBot',
+  'Claude-Web',
+  'Claude-User',
+  'Claude-SearchBot',
+  'Bingbot',
+  'anthropic-ai',
+  'PerplexityBot',
+  'Perplexity-User',
+  'Google-Extended',
+  'GoogleOther',
+  'CCBot',
+  'cohere-ai',
+  'Amazonbot',
+  'Applebot-Extended',
+  'meta-externalagent',
+  'Bytespider',
+]
+
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
   siteUrl: process.env.SITE_URL || 'https://www.talirecorderlessons.com',
@@ -58,32 +83,13 @@ module.exports = {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/success', '/checkout'],
+        disallow: PRIVATE_PATHS,
       },
-      // Explicit allow rules for AI crawlers/answer engines, so LLM-based
-      // search (ChatGPT, Claude, Perplexity, Google AI Overviews, etc.)
-      // can fetch and cite this site. `*` already allows everything below,
-      // but naming these explicitly avoids any bot defaulting to caution
-      // when it can't find itself listed.
-      { userAgent: 'GPTBot', allow: '/' },
-      { userAgent: 'ChatGPT-User', allow: '/' },
-      { userAgent: 'OAI-SearchBot', allow: '/' },
-      { userAgent: 'ClaudeBot', allow: '/' },
-      { userAgent: 'Claude-Web', allow: '/' },
-      { userAgent: 'Claude-User', allow: '/' },
-      { userAgent: 'Claude-SearchBot', allow: '/' },
-      { userAgent: 'Bingbot', allow: '/' },
-      { userAgent: 'anthropic-ai', allow: '/' },
-      { userAgent: 'PerplexityBot', allow: '/' },
-      { userAgent: 'Perplexity-User', allow: '/' },
-      { userAgent: 'Google-Extended', allow: '/' },
-      { userAgent: 'GoogleOther', allow: '/' },
-      { userAgent: 'CCBot', allow: '/' },
-      { userAgent: 'cohere-ai', allow: '/' },
-      { userAgent: 'Amazonbot', allow: '/' },
-      { userAgent: 'Applebot-Extended', allow: '/' },
-      { userAgent: 'meta-externalagent', allow: '/' },
-      { userAgent: 'Bytespider', allow: '/' },
+      // Explicit rules for AI crawlers/answer engines, so LLM-based search
+      // (ChatGPT, Claude, Perplexity, Google AI Overviews, etc.) can fetch and
+      // cite this site. A bot that finds its own group ignores `*`, so each one
+      // needs the private paths repeated.
+      ...AI_CRAWLERS.map((userAgent) => ({ userAgent, allow: '/', disallow: PRIVATE_PATHS })),
     ],
   },
   // Generate sitemap during build

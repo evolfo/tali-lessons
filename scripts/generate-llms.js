@@ -18,6 +18,7 @@ const vm = require('vm');
 const matter = require('gray-matter');
 const Parser = require('rss-parser');
 const { decodeHTML } = require('entities');
+const { stripMergeTags } = require('../lib/postText');
 const { titleToSlug, fetchOlderPosts, writeSnapshot } = require('../lib/substack');
 
 const ROOT = path.join(__dirname, '..');
@@ -86,7 +87,7 @@ const posts = fs
 // llms-full.txt carries those articles as text; if the feed is unreachable
 // (offline builds, transient 403) just skip them rather than failing the build.
 const htmlToText = (html) =>
-  decodeHTML(html
+  decodeHTML(stripMergeTags(html)
     .replace(/<(script|style)[\s\S]*?<\/\1>/gi, '')
     .replace(/<\/(p|div|h[1-6]|li|blockquote)>/gi, '\n\n')
     .replace(/<br\s*\/?>/gi, '\n')
@@ -133,7 +134,10 @@ function buildIndex() {
     ...SITE.lessonPages.map((p) => `- ${p.name}: ${url(p.path)}`),
     `- Full text for LLMs (FAQ, glossary, lessons, blog): ${url('/llms-full.txt')}`,
     `- Structured summary (JSON): ${url('/ai-info.json')}`,
+    `- Blog RSS feed: ${url('/blog/rss.xml')}`,
     `- Sitemap: ${url('/sitemap.xml')}`,
+    '',
+    `Markdown version of any page: append .md to its URL, for example ${url('/faq.md')} (the home page is ${url('/index.md')}).`,
     '',
     '## About',
     SITE.about,
@@ -187,6 +191,39 @@ function buildFull(substackPosts) {
   return parts.join('\n');
 }
 
+// ---- blog/rss.xml ----
+const xml = (s) => String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '')
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function buildRss(substackPosts) {
+  const items = [...posts, ...substackPosts]
+    .map((p) => ({ ...p, time: new Date(p.date).getTime() }))
+    .sort((a, b) => (b.time || 0) - (a.time || 0))
+    .map((p) => {
+      const link = url('/blog/' + p.slug);
+      const text = p.body.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[#*_>`]/g, '').replace(/\s+/g, ' ').trim();
+      return [
+        '<item>',
+        `<title>${xml(p.title)}</title>`,
+        `<link>${xml(link)}</link>`,
+        `<guid isPermaLink="true">${xml(link)}</guid>`,
+        p.time ? `<pubDate>${new Date(p.time).toUTCString()}</pubDate>` : '',
+        `<description>${xml(text.length > 300 ? text.slice(0, 300).trimEnd() + '...' : text)}</description>`,
+        '</item>',
+      ].filter(Boolean).join('');
+    });
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>',
+    `<title>${xml(SITE.name)} Blog</title>`,
+    `<link>${url('/blog')}</link>`,
+    `<atom:link href="${url('/blog/rss.xml')}" rel="self" type="application/rss+xml"/>`,
+    `<description>${xml(SITE.tagline)}</description>`,
+    '<language>en</language>',
+    ...items,
+    '</channel></rss>',
+  ].join('\n');
+}
+
 // ---- ai-info.json ----
 function buildJson() {
   return {
@@ -221,7 +258,9 @@ const out = (name, text) => fs.writeFileSync(path.join(ROOT, 'public', name), te
 out('llms.txt', buildIndex());
 out('llms-full.txt', buildFull(substackPosts));
 out('ai-info.json', JSON.stringify(buildJson(), null, 2));
-console.log(`[llms] Wrote llms.txt, llms-full.txt (${faqs.length} FAQs, ${glossaryTerms.length} terms, ${posts.length} local + ${substackPosts.length} Substack posts), ai-info.json`);
+fs.mkdirSync(path.join(ROOT, 'public', 'blog'), { recursive: true });
+out('blog/rss.xml', buildRss(substackPosts));
+console.log(`[llms] Wrote llms.txt, llms-full.txt (${faqs.length} FAQs, ${glossaryTerms.length} terms, ${posts.length} local + ${substackPosts.length} Substack posts), ai-info.json, blog/rss.xml`);
 }
 
 main().catch((err) => {

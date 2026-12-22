@@ -19,11 +19,10 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { pageFiles } = require('./prerendered');
 
 const NEXT_DIR = process.env.SEO_CHECK_NEXT_DIR || path.join(__dirname, '..', '.next');
 const PAGES_DIR = path.join(NEXT_DIR, 'server', 'pages');
-// On Vercel, Next's adapter moves the prerendered HTML out of server/pages into
-// output/functions/<route>.prerender-fallback.html, so read both layouts.
 const VERCEL_DIR = path.join(NEXT_DIR, 'output', 'functions');
 const TITLE_MAX = 60;
 const DESC_MIN = 70;
@@ -46,18 +45,6 @@ const decode = (s) =>
     .replace(/&#x27;|&#39;/g, "'")
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
-
-// Returns [{ file, rel }] where rel is the page path like "blog/cmuse.html".
-function walk(dir, suffix, base = dir) {
-  if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
-    const p = path.join(dir, e.name);
-    if (e.isDirectory()) return e.name === 'api' ? [] : walk(p, suffix, base);
-    if (!e.name.endsWith(suffix)) return [];
-    return [{ file: p, rel: path.relative(base, p).slice(0, -suffix.length) + '.html' }];
-  });
-}
-const pageFiles = () => [...walk(PAGES_DIR, '.html'), ...walk(VERCEL_DIR, '.prerender-fallback.html')];
 
 const attr = (tag, name) => {
   const m = tag.match(new RegExp(`${name}="([^"]*)"`, 'i'));
@@ -85,7 +72,7 @@ const errors = [];
 const warnings = [];
 let checked = 0;
 
-for (const { file, rel } of pageFiles().sort((a, b) => a.rel.localeCompare(b.rel))) {
+for (const { file, rel } of pageFiles(NEXT_DIR).sort((a, b) => a.rel.localeCompare(b.rel))) {
   if (SKIP.has(rel)) continue;
   const route = '/' + rel.replace(/\.html$/, '').replace(/(^|\/)index$/, '');
   const info = inspect(fs.readFileSync(file, 'utf8'));

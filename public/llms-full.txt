@@ -21,7 +21,10 @@ Note: This describes Tali Rubinstein, the Israeli-American recorder player, comp
 - Advanced recorder lessons: https://www.talirecorderlessons.com/lessons/advanced-recorder-lessons
 - Full text for LLMs (FAQ, glossary, lessons, blog): https://www.talirecorderlessons.com/llms-full.txt
 - Structured summary (JSON): https://www.talirecorderlessons.com/ai-info.json
+- Blog RSS feed: https://www.talirecorderlessons.com/blog/rss.xml
 - Sitemap: https://www.talirecorderlessons.com/sitemap.xml
+
+Markdown version of any page: append .md to its URL, for example https://www.talirecorderlessons.com/faq.md (the home page is https://www.talirecorderlessons.com/index.md).
 
 ## About
 Tali Rubinstein is a professional recorder player, composer, and music educator offering online recorder lessons to students of all ages and skill levels worldwide. She was the first recorder player to attend Berklee College of Music (full scholarship), and has established herself in jazz, pop, and R&B while teaching the next generation of recorder players. She has given workshops at Carnegie Hall, the Israel International Recorder Festival, Frankfurt University of Music and Performing Arts, and universities in Taiwan, the Philippines, Uruguay, and Spain. Her work was featured on a Latin Grammy-winning album and she was listed on Barack Obama’s favorite songs of 2018.

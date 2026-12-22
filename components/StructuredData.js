@@ -133,6 +133,24 @@ export const PersonSchema = () => (
   </Head>
 );
 
+// Tells search and answer engines that /about is the profile of the person in PersonSchema.
+export const ProfilePageSchema = () => (
+  <Head>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: serializeJsonLd({
+          '@context': 'https://schema.org',
+          '@type': 'ProfilePage',
+          url: 'https://www.talirecorderlessons.com/about',
+          mainEntity: { '@type': 'Person', '@id': PERSON_ID, name: 'Tali Rubinstein' },
+          isPartOf: { '@id': WEBSITE_ID },
+        }),
+      }}
+    />
+  </Head>
+);
+
 export const MusicSchoolSchema = () => (
   <Head>
     <script
