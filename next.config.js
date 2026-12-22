@@ -91,6 +91,15 @@ const nextConfig = {
         ],
       },
       {
+        // Markdown copies of pages are for AI assistants; keep them out of search results
+        // so they don't compete with the real pages.
+        source: '/(.*)\\.md',
+        headers: [
+          { key: 'Content-Type', value: 'text/markdown; charset=utf-8' },
+          { key: 'X-Robots-Tag', value: 'noindex' },
+        ],
+      },
+      {
         // Images are replaced in place from time to time, so don't use "immutable".
         // 30 days keeps repeat visits fast; to force an update, rename the file.
         source: '/img/:path*',
