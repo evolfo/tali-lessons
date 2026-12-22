@@ -18,6 +18,7 @@ const vm = require('vm');
 const matter = require('gray-matter');
 const Parser = require('rss-parser');
 const { decodeHTML } = require('entities');
+const { stripMergeTags } = require('../lib/postText');
 const { titleToSlug, fetchOlderPosts, writeSnapshot } = require('../lib/substack');
 
 const ROOT = path.join(__dirname, '..');
@@ -86,7 +87,7 @@ const posts = fs
 // llms-full.txt carries those articles as text; if the feed is unreachable
 // (offline builds, transient 403) just skip them rather than failing the build.
 const htmlToText = (html) =>
-  decodeHTML(html
+  decodeHTML(stripMergeTags(html)
     .replace(/<(script|style)[\s\S]*?<\/\1>/gi, '')
     .replace(/<\/(p|div|h[1-6]|li|blockquote)>/gi, '\n\n')
     .replace(/<br\s*\/?>/gi, '\n')
