@@ -13,17 +13,10 @@ const vm = require('vm');
 const { parse } = require('node-html-parser');
 const { NodeHtmlMarkdown } = require('node-html-markdown');
 const { SITE_URL, markdownPathFor } = require('../lib/pageMeta');
+const { pageFiles } = require('./prerendered');
 
 const ROOT = path.join(__dirname, '..');
-const PAGES = path.join(ROOT, '.next', 'server', 'pages');
-
-function* htmlFiles(dir) {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) yield* htmlFiles(full);
-    else if (entry.name.endsWith('.html')) yield full;
-  }
-}
+const NEXT_DIR = process.env.SEO_CHECK_NEXT_DIR || path.join(ROOT, '.next');
 
 // The fingering chart's note cards are drawings inside buttons, which the conversion
 // drops, so write the same data out as a table.
@@ -92,8 +85,8 @@ function toMarkdown(html, route) {
 }
 
 let written = 0;
-for (const file of htmlFiles(PAGES)) {
-  const rel = path.relative(PAGES, file).replace(/\\/g, '/').replace(/\.html$/, '');
+for (const { file, rel: page } of pageFiles(NEXT_DIR)) {
+  const rel = page.replace(/\.html$/, '');
   const route = rel === 'index' ? '/' : '/' + rel;
   const target = markdownPathFor(route);
   if (!target) continue;
