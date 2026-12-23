@@ -17,7 +17,7 @@ import styles from '../../styles/BlogPost.module.css'
 import { serializeJsonLd } from '../../lib/jsonld'
 import { postPlainText, stripMergeTags } from '../../lib/postText'
 import { seoTitle, seoDescription } from '../../lib/seoTitle'
-import { titleToSlug, findOlderPost, fetchArchiveIndex } from '../../lib/substack'
+import { titleToSlug, findOlderPost, fetchArchiveIndex, fetchFeedXml } from '../../lib/substack'
 
 export default function BlogTemplate({ frontmatter, markdownBody, siteTitle, isSubstack, slug }) {
   const contentRef = React.useRef(null)
@@ -316,7 +316,7 @@ async function fetchSubstackFeed() {
     customFields: { item: ['content:encoded', 'content'] },
     timeout: 10000,
   })
-  const feed = await parser.parseURL(process.env.SUBSTACK_RSS_URL || 'https://talirecorder.substack.com/feed')
+  const feed = await parser.parseString(await fetchFeedXml())
   feedCache = { at: Date.now(), feed }
   return feed
 }
@@ -328,7 +328,14 @@ export async function getStaticProps({ ...ctx }) {
   // Check if this is a Substack post
   if (slug.startsWith('substack-')) {
     try {
-      const feed = await fetchSubstackFeed();
+      // A refused feed is only fatal if the post can't be found another way.
+      let feed = { items: [] };
+      let feedError;
+      try {
+        feed = await fetchSubstackFeed();
+      } catch (error) {
+        feedError = error;
+      }
 
       // Find the matching post by slug
       let post = feed.items.find(item => titleToSlug(item.title) === slug);
@@ -347,6 +354,8 @@ export async function getStaticProps({ ...ctx }) {
       }
 
       if (!post) {
+        // Without the feed we can't tell "unknown" from "brand new": fail, so a cached page is kept.
+        if (feedError) throw feedError;
         // Unknown slug (typo, bot probe, or a post that has aged out of the RSS window).
         // Short revalidate so a just-published post isn't stuck as a cached 404.
         return { notFound: true, revalidate: 120 };
