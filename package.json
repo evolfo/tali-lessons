@@ -13,6 +13,7 @@
     "start": "next start",
     "test:webhook": "node tests/webhook.test.js",
     "test:seo": "node scripts/check-seo-metadata.js",
+    "test:crawlers": "node --test tests/crawlerHits.test.js",
     "build:semantic": "node scripts/build-semantic-lite.js"
   },
   "dependencies": {

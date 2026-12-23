@@ -29,3 +29,17 @@ set, nothing is loaded, so removing the old tag first would pause tracking until
   based on browser history events), which is on by default for web streams.
 - No consent banner is included. If you have visitors in the EU/UK, consider adding one (Google
   Consent Mode).
+
+## Crawler visits (PostHog)
+
+Search and AI crawlers don't run JavaScript, so GA4 never sees them. `proxy.js` records
+their visits server-side as a `crawler_hit` event (crawler name, user agent, path).
+It runs only for known crawler user agents and only on www.talirecorderlessons.com.
+
+- Set `POSTHOG_CRAWLER_KEY` (the project token of this site's own PostHog project) in Vercel, Production only, to turn it
+  on; `POSTHOG_HOST` defaults to `https://us.i.posthog.com`. Remove the key to turn it off.
+- To add a crawler, add it to both `lib/crawlerHits.js` and the matcher in `proxy.js`;
+  `npm run test:crawlers` checks they match.
+
+People who arrive from an AI assistant show up in GA4, under the referring domain
+(for example chatgpt.com or perplexity.ai).
