@@ -19,7 +19,7 @@ const matter = require('gray-matter');
 const Parser = require('rss-parser');
 const { decodeHTML } = require('entities');
 const { stripMergeTags } = require('../lib/postText');
-const { titleToSlug, fetchOlderPosts, writeSnapshot } = require('../lib/substack');
+const { titleToSlug, fetchOlderPosts, writeSnapshot, fetchFeedXml } = require('../lib/substack');
 
 const ROOT = path.join(__dirname, '..');
 
@@ -97,10 +97,9 @@ const htmlToText = (html) =>
     .trim();
 
 async function fetchSubstackPosts() {
-  const feedUrl = process.env.SUBSTACK_RSS_URL || 'https://talirecorder.substack.com/feed';
   try {
     const parser = new Parser({ customFields: { item: ['content:encoded'] }, timeout: 10000 });
-    const feed = await parser.parseURL(feedUrl);
+    const feed = await parser.parseString(await fetchFeedXml());
     const items = feed.items.map((item) => ({
       slug: titleToSlug(item.title),
       title: item.title,
@@ -109,7 +108,18 @@ async function fetchSubstackPosts() {
     }));
     // Older posts that no longer appear in the ~20-post feed (best effort).
     const older = await fetchOlderPosts(items.map((i) => i.slug));
-    writeSnapshot(older); // fallback copy for the blog's hourly regeneration (see lib/substack.js)
+    // Fallback copy of every post for when Substack refuses a page render (see lib/substack.js).
+    writeSnapshot([
+      ...feed.items.map((i) => ({
+        title: i.title,
+        link: i.link,
+        pubDate: i.pubDate,
+        isoDate: i.isoDate,
+        content: i['content:encoded'] || i.content || '',
+        enclosureUrl: i.enclosure?.url,
+      })),
+      ...older,
+    ]);
     for (const o of older) {
       items.push({ slug: titleToSlug(o.title), title: o.title, date: o.isoDate || o.pubDate || '', body: htmlToText(o.content || '') });
     }
