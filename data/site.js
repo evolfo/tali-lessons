@@ -40,6 +40,7 @@ export const SITE = {
     { path: '/faq', name: 'Recorder lessons FAQ' },
     { path: '/glossary', name: 'Recorder glossary' },
     { path: '/recorder-fingering-chart', name: 'Recorder fingering chart (free)' },
+    { path: '/how-to-choose-online-recorder-teacher', name: 'How to choose an online recorder teacher' },
     { path: '/book-lesson', name: 'Book a single lesson' },
     { path: '/book-bundle', name: 'Lesson bundles and sheet music' },
     { path: '/tutorials', name: 'Free recorder tutorials' },
