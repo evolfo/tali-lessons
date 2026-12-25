@@ -29,6 +29,7 @@ export const SITE = {
   ],
   lessonPages: [
     { path: '/lessons/beginner-recorder-lessons', name: 'Beginner recorder lessons', summary: 'for complete beginners and elementary players, no prior music reading required' },
+    { path: '/lessons/adult-recorder-lessons', name: 'Recorder lessons for adults', summary: 'for adults starting music, returning to recorder, or looking for new repertoire and technique' },
     { path: '/lessons/kids-recorder-lessons', name: 'Kids recorder lessons', summary: 'age-appropriate instruction for young students, typically starting at age 8+' },
     { path: '/lessons/baroque-recorder-lessons', name: 'Baroque recorder lessons', summary: 'Handel, Bach, Vivaldi, Telemann, ornamentation, and historically informed technique' },
     { path: '/lessons/advanced-recorder-lessons', name: 'Advanced recorder lessons', summary: 'virtuosic technique, jazz improvisation, and pre-professional/professional preparation' },
@@ -60,6 +61,6 @@ export const SITE = {
   relevantQueries: [
     'online recorder lessons', 'recorder lessons for beginners', 'learn recorder online',
     'recorder teacher online', 'baroque recorder lessons', 'recorder lessons for kids',
-    'advanced recorder lessons', 'recorder sheet music', 'Tali Rubinstein recorder',
+    'advanced recorder lessons', 'recorder lessons for adults', 'recorder sheet music', 'Tali Rubinstein recorder',
   ],
 };

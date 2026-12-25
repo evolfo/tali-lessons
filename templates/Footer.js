@@ -9,6 +9,7 @@ const Footer = () => {
         <div className="footer-column">
           <p className="footer-heading">Lessons</p>
           <Link href="/lessons/beginner-recorder-lessons">Beginner</Link>
+          <Link href="/lessons/adult-recorder-lessons">Adults</Link>
           <Link href="/lessons/advanced-recorder-lessons">Advanced</Link>
           <Link href="/lessons/baroque-recorder-lessons">Baroque</Link>
           <Link href="/lessons/kids-recorder-lessons">Kids</Link>

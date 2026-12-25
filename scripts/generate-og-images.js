@@ -28,6 +28,7 @@ const { glossaryTerms } = loadData('glossary.js')
 const PAGES = [
   ['home', 'Online Recorder Lessons with Tali Rubinstein', 'Live one-to-one video lessons for adults and children'],
   ['beginner-recorder-lessons', 'Beginner Recorder Lessons Online', 'Start from scratch, no music reading required'],
+  ['adult-recorder-lessons', 'Recorder Lessons for Adults Online', 'Start, return or develop your playing with Tali Rubinstein'],
   ['kids-recorder-lessons', 'Kids Recorder Lessons Online', 'Age-appropriate live lessons for young students'],
   ['baroque-recorder-lessons', 'Baroque Recorder Lessons Online', 'Handel, Bach, Vivaldi, Telemann and ornamentation'],
   ['advanced-recorder-lessons', 'Advanced Recorder Lessons Online', 'Virtuosic technique, jazz improvisation and performance prep'],

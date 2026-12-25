@@ -93,6 +93,9 @@ const About = () => {
               Decroly).
             </p>
             <p>
+              Read <a href="https://www.berklee.edu/news/recorder-player-tali-rubinstein-translating-nostalgia">Berklee’s profile of Tali</a> and explore her <a href="https://www.carnegiehall.org/education/programs/link-up/national-program/fundamentals">recorder fundamentals with Carnegie Hall</a>.
+            </p>
+            <p>
               To learn more about Tali, visit{" "}
               <a href="https://www.talirubinstein.com">
                 www.talirubinstein.com
