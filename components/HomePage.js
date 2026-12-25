@@ -1,6 +1,7 @@
 import React from "react";
 import { Grid, GridColumn, Header } from "semantic-ui-react";
 import Head from "next/head";
+import Link from "next/link";
 import TestimonialCarousel from "./TestimonialCarousel";
 import elements from "../utilities/carousel-elements";
 import LessonButton from "../components/LessonButton";
@@ -87,18 +88,19 @@ const HomePage = () => {
         <GridColumn className="tablet-display-none" computer={8}></GridColumn>
         <GridColumn tablet={16} computer={8} className="main-about-text">
           <Header as="h1" className="centered-text">
-            Learn Recorder with&nbsp;Tali!
+            Online Recorder Lessons with&nbsp;Tali
           </Header>
           <p className="centered-text">
-            Ever wondered – “Can I actually play that on a&nbsp;recorder?”
+            Private, live Zoom lessons for children and adults, from first notes to advanced playing.
           </p>
           <p className="centered-text">
-            The answer is – yes. California based Award-winning recorder player
-            Tali Rubinstein will teach you&nbsp;how.
+            Learn Baroque music or explore jazz with <Link href="/about">Tali Rubinstein</Link>, a recorder performer and Berklee graduate.
           </p>
           <LessonButton />
         </GridColumn>
       </Grid>
+      <LessonPaths variant="home" />
+      <LessonPricing />
       <Grid id="tutorial-videos">
         <Header as="h2" className="main-about-text video-header">
           See Tali in Action
@@ -109,7 +111,6 @@ const HomePage = () => {
               youtubeId="AUeUZdfiuJ0"
               placeholder="/img/placeholder-nick.jpg"
               title="Tali Rubinstein performing recorder on Nickelodeon"
-              priority
             />
           </div>
         </GridColumn>
@@ -123,8 +124,6 @@ const HomePage = () => {
           </div>
         </GridColumn>
       </Grid>
-      <LessonPaths variant="home" />
-      <LessonPricing />
       <Grid centered id="testimonials">
         <div className="testimonial-background-color">
           <Header as="h2" className="main-about-text testimonials-header">

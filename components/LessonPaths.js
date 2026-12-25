@@ -7,6 +7,7 @@ import Link from 'next/link'
 // pages (the ones that should rank) without internal link support.
 export const LESSON_PATHS = [
   { href: '/lessons/beginner-recorder-lessons', title: 'Beginner lessons', text: 'Start from scratch. No prior music reading required.' },
+  { href: '/lessons/adult-recorder-lessons', title: 'Lessons for adults', text: 'A first instrument, a return to playing, or a new direction for experienced musicians.' },
   { href: '/lessons/kids-recorder-lessons', title: 'Kids lessons', text: 'Age-appropriate lessons for young students, typically ages 8 and up.' },
   { href: '/lessons/baroque-recorder-lessons', title: 'Baroque lessons', text: 'Handel, Bach, Vivaldi, Telemann, ornamentation, and historically informed technique.' },
   { href: '/lessons/advanced-recorder-lessons', title: 'Advanced lessons', text: 'Virtuosic technique, jazz improvisation, and pre-professional preparation.' },
@@ -16,16 +17,20 @@ const RESOURCES = [
   { href: '/faq', title: 'Recorder lessons FAQ', text: 'Costs, which recorder to buy, and how long it takes to learn.' },
   { href: '/glossary', title: 'Recorder glossary', text: 'Recorder terms and techniques in plain English.' },
   { href: '/tutorials', title: 'Free tutorials', text: 'Short video lessons on the fundamentals.' },
+  { href: '/recorder-fingering-chart', title: 'Recorder fingering chart', text: 'Free printable chart for Baroque soprano and alto recorder.' },
 ]
 
 const grid = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', margin: '1rem 0 0', padding: 0, listStyle: 'none' }
 const card = { display: 'block', height: '100%', padding: '1rem 1.25rem', borderRadius: 'var(--radius)', background: 'var(--surface)', color: 'inherit', textDecoration: 'none' }
 
+// These are secondary destinations, often nine or more per page. Do not
+// fetch every card's page data and bundle just because it enters the viewport;
+// normal Next links still navigate and prefetch on hover.
 const Cards = ({ items }) => (
   <ul style={grid}>
     {items.map((item) => (
       <li key={item.href}>
-        <Link href={item.href} style={card}>
+        <Link href={item.href} prefetch={false} style={card}>
           <strong style={{ display: 'block', color: 'var(--brand-dark)', fontSize: '1.1rem', marginBottom: '.25rem' }}>{item.title}</strong>
           <span style={{ color: '#555', fontSize: '.95rem', lineHeight: 1.5 }}>{item.text}</span>
         </Link>

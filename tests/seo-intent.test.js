@@ -1,0 +1,76 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const path = require('node:path')
+const { parse } = require('node-html-parser')
+const { pageFiles } = require('../scripts/prerendered')
+const { SITE_URL } = require('../lib/pageMeta')
+
+const root = path.join(__dirname, '..')
+const nextDir = process.env.SEO_CHECK_NEXT_DIR || path.join(root, '.next')
+const files = pageFiles(nextDir)
+const adult = '/lessons/adult-recorder-lessons'
+const fileFor = (rel) => {
+  const result = files.find((file) => file.rel === rel)
+  assert.ok(result, `Missing prerendered page: ${rel}`)
+  return parse(fs.readFileSync(result.file, 'utf8'))
+}
+const home = () => fileFor('index.html')
+const adultPage = () => fileFor('lessons/adult-recorder-lessons.html')
+const schemas = (doc) => doc.querySelectorAll('script[type="application/ld+json"]').map((node) => JSON.parse(node.rawText))
+const canonical = (doc, wanted) => {
+  const links = doc.querySelectorAll('link[rel="canonical"]')
+  assert.deepEqual(links.map((link) => link.getAttribute('href')), [SITE_URL + wanted])
+  assert.equal(doc.querySelectorAll('h1').length, 1)
+}
+const link = (doc, url) => assert.ok(doc.querySelector(`main a[href="${url}"]`), `Missing main-content link to ${url}`)
+
+test('home makes private lesson intent, adult pathway and free resources explicit in server HTML', () => {
+  const doc = home()
+  canonical(doc, '/')
+  assert.match(doc.querySelector('h1').text, /Online Recorder Lessons with\s+Tali/)
+  for (const href of [adult, '/recorder-fingering-chart', '/book-lesson', '/about']) link(doc, href)
+  assert.ok(doc.querySelector('footer a[href="' + adult + '"]'))
+  const html = doc.toString()
+  assert.ok(html.indexOf('id="lesson-paths-heading"') < html.indexOf('id="tutorial-videos"'))
+  assert.ok(html.indexOf('id="lesson-pricing-heading"') < html.indexOf('id="tutorial-videos"'))
+  // The homepage does not show a FAQ. Its structured data must not advertise
+  // invisible questions or answers. The real /faq page retains its own markup.
+  assert.equal(schemas(doc).some((schema) => schema['@type'] === 'FAQPage'), false)
+  const faq = fileFor('faq.html')
+  assert.equal(schemas(faq).some((schema) => schema['@type'] === 'FAQPage'), true)
+})
+
+test('adult page is a real canonical page with relevant choices, booking paths and visible price offers', () => {
+  const doc = adultPage()
+  canonical(doc, adult)
+  assert.equal(doc.querySelector('h1').text.trim(), 'Online Recorder Lessons for Adults')
+  for (const href of ['/lessons/beginner-recorder-lessons', '/lessons/baroque-recorder-lessons', '/lessons/advanced-recorder-lessons',
+    '/recorder-fingering-chart', '/book-lesson', '/book-bundle', '/faq', '/about', '/contact']) link(doc, href)
+  assert.match(doc.querySelector('main').text, /Returning after a break/)
+  assert.match(doc.querySelector('main').text, /soprano or alto recorder/i)
+  assert.equal(doc.querySelectorAll('main blockquote').length, 0, 'Do not invent adult-specific testimonials')
+  const service = schemas(doc).find((item) => item['@type'] === 'Service')
+  const visiblePrices = doc.querySelector('main').text.replace(/,/g, '')
+  assert.ok(service.hasOfferCatalog.itemListElement.length > 0)
+  for (const offer of service.hasOfferCatalog.itemListElement) {
+    assert.equal(offer.priceCurrency, 'USD')
+    assert.ok(visiblePrices.includes('$' + String(Number(offer.price))), 'Missing visible price ' + offer.price)
+  }
+  const ogImage = doc.querySelector('meta[property="og:image"]').getAttribute('content')
+  assert.equal(ogImage, SITE_URL + '/og/adult-recorder-lessons.png')
+  assert.ok(fs.existsSync(path.join(root, 'public', 'og', 'adult-recorder-lessons.png')))
+})
+
+test('adult pathway is present in generated sitemap and AI-readable equivalents', () => {
+  const sitemap = fs.readFileSync(path.join(root, 'public', 'sitemap.xml'), 'utf8')
+  for (const route of [adult, '/lessons/beginner-recorder-lessons', '/faq', '/book-lesson']) {
+    assert.equal(sitemap.split('<loc>' + SITE_URL + route + '</loc>').length - 1, 1, 'Sitemap route ' + route)
+  }
+  assert.ok(!sitemap.includes('<loc>' + SITE_URL + '/checkout</loc>'))
+  assert.ok(fs.readFileSync(path.join(root, 'public', 'llms.txt'), 'utf8').includes(SITE_URL + adult))
+  const aiInfo = JSON.parse(fs.readFileSync(path.join(root, 'public', 'ai-info.json'), 'utf8'))
+  assert.ok(aiInfo.lesson_specializations.some((page) => page.url === SITE_URL + adult))
+  const markdown = fs.readFileSync(path.join(root, 'public', adult + '.md'), 'utf8')
+  assert.match(markdown, /Online Recorder Lessons for Adults/)
+})

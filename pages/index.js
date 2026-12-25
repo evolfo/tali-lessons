@@ -2,7 +2,7 @@ import React from 'react'
 import Head from 'next/head'
 import HomePage from '../components/HomePage'
 import { NextSeo } from 'next-seo'
-import { PersonSchema, MusicSchoolSchema, FAQSchema, ServiceSchema } from '../components/StructuredData'
+import { PersonSchema, MusicSchoolSchema, ServiceSchema } from '../components/StructuredData'
 import { ogImages } from '../lib/pageMeta'
 
 const Home = () => {
@@ -24,7 +24,6 @@ const Home = () => {
 
       <PersonSchema />
       <MusicSchoolSchema />
-      <FAQSchema />
       <ServiceSchema />
 
       <Head>
