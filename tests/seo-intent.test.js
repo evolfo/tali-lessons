@@ -74,3 +74,45 @@ test('adult pathway is present in generated sitemap and AI-readable equivalents'
   const markdown = fs.readFileSync(path.join(root, 'public', adult + '.md'), 'utf8')
   assert.match(markdown, /Online Recorder Lessons for Adults/)
 })
+test('recorder model guidance agrees across FAQ, beginner lesson, schema and AI-readable answers', () => {
+  const faq = fileFor('faq.html')
+  const beginner = fileFor('lessons/beginner-recorder-lessons.html')
+  const question = 'What is the best recorder for beginners?'
+  const beginnerQuestion = 'What recorder should I buy as a beginner?'
+  const answerFor = (doc, q) => schemas(doc).find((schema) => schema['@type'] === 'FAQPage')
+    .mainEntity.find((item) => item.name === q).acceptedAnswer.text
+  const normalized = (text) => text.replace(/\s+/g, ' ').trim()
+  const answer = answerFor(faq, question)
+  assert.match(answer, /Yamaha YRS-24B and Aulos 205A Robin use Baroque fingering/)
+  assert.match(answer, /Yamaha YRS-23 uses German fingering/)
+  assert.match(answer, /Aulos 203A Alouette is a discontinued Baroque model/)
+  assert.match(answer, /Mollenhauer Student 1042 uses Baroque fingering, while Student 1003 uses German fingering/)
+  assert.match(answer, /ask your teacher before replacing it/)
+  assert.equal(answerFor(beginner, beginnerQuestion), answer)
+  const faqDetails = faq.querySelector('details#best-recorder')
+  const beginnerDetails = beginner.querySelectorAll('details').find((item) => item.querySelector('summary')?.text.trim() === beginnerQuestion)
+  assert.ok(faqDetails && beginnerDetails)
+  for (const details of [faqDetails, beginnerDetails]) {
+    assert.ok(normalized(details.text).includes(answer), 'The machine-readable answer is visible on both pages')
+    assert.ok(details.querySelector('a[href="/recorder-fingering-chart"]'))
+  }
+  assert.ok(beginnerDetails.querySelector('a[href="/faq#best-recorder"]'))
+  const rows = faqDetails.querySelectorAll('tbody tr')
+  const models = Object.fromEntries(rows.map((row) => {
+    const cells = row.querySelectorAll('th, td')
+    assert.ok(cells[0].querySelector('a[href^="https://"]'), 'Each model links to the manufacturer')
+    return [cells[0].text.trim(), cells[1].text.trim()]
+  }))
+  assert.deepEqual(models, {
+    'Yamaha YRS-24B': 'Baroque',
+    'Yamaha YRS-23': 'German',
+    'Aulos 205A Robin': 'Baroque',
+    'Aulos 203A Alouette': 'Baroque',
+    'Mollenhauer Student 1042': 'Baroque',
+    'Mollenhauer Student 1003': 'German',
+  })
+  assert.match(rows.find((row) => row.text.includes('203A')).text, /Discontinued/)
+  const aiInfo = JSON.parse(fs.readFileSync(path.join(root, 'public', 'ai-info.json'), 'utf8'))
+  assert.equal(aiInfo.frequently_asked_questions.find((item) => item.question === question).answer, answer)
+  assert.ok(fs.readFileSync(path.join(root, 'public', 'llms-full.txt'), 'utf8').split('\n').includes(answer))
+})
