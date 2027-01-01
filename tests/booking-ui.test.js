@@ -3,10 +3,17 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
 const { parse } = require('node-html-parser')
+const { pageFiles } = require('../scripts/prerendered')
 
 const root = path.join(__dirname, '..')
-const pagesDir = process.env.BOOKING_HTML_DIR || path.join(root, '.next', 'server', 'pages')
-const doc = slug => parse(fs.readFileSync(path.join(pagesDir, `${slug}.html`), 'utf8'))
+const nextDir = process.env.SEO_CHECK_NEXT_DIR || path.join(root, '.next')
+const files = pageFiles(nextDir)
+const doc = slug => {
+  const rel = `${slug}.html`
+  const result = files.find(file => file.rel === rel)
+  assert.ok(result, `Missing prerendered page: ${rel}`)
+  return parse(fs.readFileSync(result.file, 'utf8'))
+}
 const money = value => Number(value.replace(/[^0-9.]/g, ''))
 
 // Verify the actual prerendered markup, not text found in a source file.
