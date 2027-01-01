@@ -5,7 +5,7 @@ import Link from 'next/link'
 // nested inside an <a>, which is invalid HTML and made the link's accessible
 // name differ from its visible text.)
 const LessonButton = () => (
-  <Link href="/book-bundle" className="ui primary button lesson-button">
+  <Link href="/book-lesson" className="ui primary button lesson-button">
     Book a Lesson Now
   </Link>
 )

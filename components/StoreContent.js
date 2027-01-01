@@ -12,8 +12,6 @@ const StoreGrid = () => {
       <Header as="h1">Lessons and Sheet Music</Header>
       <p>
         Get 5% off 5 lessons, 7% off 10 lessons, or 10% off 20 lessons by choosing one of the options below.
-        <br />
-        (The prices listed are for 5-lesson bundles, click on a box for more options)
       </p>
 
       <Header as="h2">Lessons</Header>

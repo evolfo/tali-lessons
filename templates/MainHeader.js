@@ -124,7 +124,7 @@ const MainHeader = () => {
                   ["/blog", "Blog", "blog"],
                   ["/book-bundle", "Store", "book-bundle"],
                   ["/contact", "Contact", "contact"],
-                  ["/book-bundle", "Book a Lesson", null],
+                  ["/book-lesson", "Book a Lesson", null],
                 ].map(([href, label, key]) => (
                   <li key={label}>
                     <Link
