@@ -1239,15 +1239,139 @@ body .ui.negative.message {
     box-shadow: none;
 }
 
+// A clear, responsive choice for first-time lesson bookings.
+#book-lesson.booking-page {
+    width: min(calc(100% - 2rem), 1000px);
+    height: auto;
+    min-height: 0;
+    margin: clamp(2rem, 4vw, 4rem) auto;
+    color: var(--ink);
+
+    h1 {
+        margin: 0 0 .5rem;
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1.15;
+    }
+
+    p { color: var(--muted); line-height: 1.6; }
+    .booking-intro p { max-width: 65ch; font-size: 1.15rem; margin: 0; }
+
+    .booking-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+        gap: clamp(1.5rem, 4vw, 3rem);
+        align-items: stretch;
+        margin-top: 2rem;
+    }
+
+    h2 { margin: 0 0 .4rem; font-size: 1.5rem; line-height: 1.3; }
+    .booking-single > p { margin: 0 0 1rem; font-size: 1.05rem; }
+    .booking-options { padding: 0; margin: 0; list-style: none; display: grid; gap: .75rem; }
+
+    .booking-option {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 64px;
+        padding: 1rem 1.2rem;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        color: var(--brand-dark);
+        text-decoration: none;
+        font-size: 1.1rem;
+        font-weight: 700;
+
+        &:hover { border-color: var(--brand); background: var(--brand-tint); }
+        &:hover .booking-option-name { text-decoration: underline; }
+    }
+
+    .booking-option-price { color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .booking-photo { position: relative; min-height: 220px; border-radius: var(--radius); overflow: hidden; }
+
+    .booking-package {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 2rem;
+        padding: 1.25rem 1.5rem;
+        background: var(--brand-tint);
+        border-radius: var(--radius);
+    }
+
+    .booking-package p { margin: 0; }
+    .booking-package-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: .65rem 1.2rem;
+        border: 1px solid var(--brand-dark);
+        border-radius: var(--radius);
+        background: white;
+        color: var(--brand-dark);
+        font-size: 1.05rem;
+        font-weight: 700;
+        text-decoration: none;
+
+        &:hover { background: var(--surface); text-decoration: underline; }
+    }
+
+    .booking-option:focus-visible, .booking-package-link:focus-visible {
+        outline: 3px solid var(--brand-dark);
+        outline-offset: 3px;
+    }
+
+    @media (max-width: 767px) {
+        .booking-layout { grid-template-columns: minmax(0, 1fr); }
+        .booking-photo { min-height: 170px; }
+        .booking-package { padding: 1rem; }
+    }
+}
+
+// Keep product details and the cart action as separate native controls.
+.product-card-details {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    color: var(--ink);
+    text-decoration: none;
+    overflow: hidden;
+
+    &:focus-visible { outline: 3px solid var(--brand-dark); outline-offset: -3px; }
+    &:hover .product-card-copy h3 { color: var(--brand-dark); text-decoration: underline; }
+}
+
+.product-card-copy {
+    padding: 1em;
+    flex: 1 1 auto;
+    color: var(--ink);
+    h3 { font-size: 1.2857rem; line-height: 1.3; margin: 0 0 .25rem; }
+    .product-card-prices { display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; margin: 0; font-variant-numeric: tabular-nums; }
+    del { color: var(--muted); }
+    .product-card-price { font-weight: 700; }
+    .product-card-description { color: var(--muted); margin: .5rem 0 0; line-height: 1.5; }
+}
+
+.product-card .ui.button {
+    min-height: 44px;
+    &:focus-visible { outline: 3px solid var(--brand-dark); outline-offset: 2px; }
+}
+
 // PRODUCT CARD HOVER ANIMATION
 .product-card {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
-    cursor: pointer;
-
     &:hover {
         transform: translateY(-4px);
         box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15) !important;
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .product-card { transition: none; &:hover { transform: none; } }
 }
 
 // FAQ quick-navigation links: comfortable tap targets on touch screens
