@@ -328,6 +328,24 @@ html, body {
     }
 }
 
+// Desktop text navigation only. The existing blue gradient stays unchanged;
+// white and an underline provide contrast and a non-color active cue.
+#app .navbar .hide-header > a.desktop-nav-link {
+    &, &:hover, &.active, &:focus-visible { color: #fff; }
+
+    &:hover, &.active, &:focus-visible {
+        text-decoration-line: underline;
+        text-decoration-thickness: 0.1em;
+        text-underline-offset: 0.25em;
+    }
+
+    &:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+        border-radius: 4px;
+    }
+}
+
 #footer {
     margin-top: 0;
     position: relative;
