@@ -43,8 +43,8 @@ export const songs = [
       ['F', 'F', 'E', 'E', 'D', 'D', 'C'],
     ],
     tips: [
-      'Lines 1 and 6 are identical, and lines 3 and 4 are identical, so there are only three different lines to learn.',
-      'Every note is played twice in a row, so listen for a clean separation between the repeats rather than one long note.',
+      'Lines 1 and 5 are identical, as are lines 2 and 6, and lines 3 and 4, so there are only three different lines to learn.',
+      'Most notes come in pairs, and each line ends on a single note. Listen for a clean separation between the repeats rather than one long note.',
     ],
   },
   {
@@ -63,7 +63,7 @@ export const songs = [
       ['D', 'D', 'E', 'D', 'C'],
     ],
     tips: [
-      'The only jump in the tune is from E up to G in line 3 (E G G). Everything else repeats a note or moves by step, so that one jump is the part to practise.',
+      'The only jumps in the tune are from E up to G in line 3 (E G G) and from that G back down to E at the start of line 4. Everything else repeats a note or moves by step, so that is the part to practise.',
     ],
   },
 ];
