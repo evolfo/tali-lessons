@@ -81,7 +81,7 @@ const Song = ({ slug }) => {
         <h2 style={{ fontSize: '1.8rem', marginTop: '2rem' }}>The notes you need</h2>
         <p style={{ fontSize: '1.1rem', lineHeight: 1.7 }}>
           Fingerings are Baroque (English) fingering. They are the same on every recorder, but an alto, which is
-          pitched in F, sounds a fourth lower, so the note names change (shown under each diagram). See the{' '}
+          pitched in F, sounds a fifth lower, so the note names change (shown under each diagram). See the{' '}
           <Link href="/recorder-fingering-chart">full fingering chart</Link> for every note.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', margin: '1rem 0' }}>
