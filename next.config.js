@@ -4,12 +4,6 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
 
-  // The blog pages read this build-time snapshot of older Substack posts at runtime (lib/substack.js).
-  outputFileTracingIncludes: {
-    '/blog': ['./data/substack-archive.json'],
-    '/blog/[slug]': ['./data/substack-archive.json'],
-  },
-
   // Image optimization
   images: {
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
@@ -75,6 +69,9 @@ const nextConfig = {
   // files are bundled into that serverless function.
   outputFileTracingIncludes: {
     '/api/webhooks/stripe': ['./private/sheet-music/**/*'],
+    // Older Substack posts are recovered from this build-time snapshot (lib/substack.js).
+    '/blog': ['./data/substack-archive.json'],
+    '/blog/\\[slug\\]': ['./data/substack-archive.json'],
   },
 
   // Security headers. These used to live in netlify.toml, which Vercel ignores

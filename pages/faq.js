@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { Container } from 'semantic-ui-react'
 import { PersonSchema, ServiceSchema } from '../components/StructuredData'
 import { serializeJsonLd } from '../lib/jsonld'
-import { faqs } from '../data/faq'
+import { faqs, beginnerRecorderAdvice, beginnerRecorderModels } from '../data/faq'
 import styles from '../styles/Faq.module.css'
 import { FaqAccordion, FaqItem } from '../components/FaqAccordion'
 import { ogImages } from '../lib/pageMeta'
@@ -146,42 +146,35 @@ const FAQ = () => {
 
           {/* Question 2 */}
           <FaqItem id="best-recorder" question="What is the best recorder for beginners?" headingLevel={2} bodyClassName={styles.section}>
-            <div className="table-scroll"><table >
-              <thead>
-                <tr>
-                  <th>Recorder Model</th>
-                  <th>Price</th>
-                  <th>Best For</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Yamaha YRS-23</strong></td>
-                  <td>$20-25</td>
-                  <td>Budget-conscious beginners, kids</td>
-                </tr>
-                <tr>
-                  <td><strong>Aulos 203 Robin</strong></td>
-                  <td>$20-30</td>
-                  <td>Warm tone, very durable</td>
-                </tr>
-                <tr>
-                  <td><strong>Mollenhauer Student</strong></td>
-                  <td>$60-100</td>
-                  <td>Adults, serious students, wooden option</td>
-                </tr>
-                <tr>
-                  <td><strong>Zen-On 2300</strong></td>
-                  <td>$25-35</td>
-                  <td>Excellent quality-to-price ratio</td>
-                </tr>
-              </tbody>
-            </table></div>
+            <p>{beginnerRecorderAdvice}</p>
+            <p>
+              See the <Link href="/recorder-fingering-chart">free Baroque fingering chart</Link> for how the fingerings work.
+            </p>
+            <div className="table-scroll" role="region" aria-label="Recorder model fingering comparison" tabIndex={0}>
+              <table>
+                <caption>Examples from manufacturer specifications, not a ranked shopping list.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Recorder Model</th>
+                    <th scope="col">Fingering</th>
+                    <th scope="col">Details</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {beginnerRecorderModels.map((model) => (
+                    <tr key={model.name}>
+                      <td><strong><a href={model.source}>{model.name}</a></strong></td>
+                      <td>{model.fingering}</td>
+                      <td>{model.detail}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
             <div className={styles.callout}>
-              <p >
-                <strong>Recommendation:</strong> Start with a <strong>soprano (descant) recorder in C</strong>.
-                Plastic recorders are ideal for beginners - they're affordable, durable, and sound good.
-                Wooden recorders offer warmer tone but require more care and maintenance.
+              <p>
+                Plastic recorders are affordable and durable. Wooden recorders generally require more care and
+                maintenance. Prices vary by retailer and region.
               </p>
             </div>
           </FaqItem>
