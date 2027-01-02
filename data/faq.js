@@ -3,6 +3,20 @@
 // public/llms-full.txt (scripts/generate-llms.js). The long-form visible
 // answers (tables, tips) stay in the page JSX; keep these summaries in sync
 // with them. `id` matches the on-page anchor (e.g. /faq#cost).
+// Factual model examples, not a ranked shopping list. Maker specifications
+// distinguish similar models that use different fingering systems.
+export const beginnerRecorderModels = [
+  { name: 'Yamaha YRS-24B', fingering: 'Baroque', detail: 'ABS resin', source: 'https://usa.yamaha.com/musical-instruments/brass-woodwinds/products/recorders/abs-resin-soprano/specs.html' },
+  { name: 'Yamaha YRS-23', fingering: 'German', detail: 'ABS resin', source: 'https://usa.yamaha.com/musical-instruments/brass-woodwinds/products/recorders/abs-resin-soprano/specs.html' },
+  { name: 'Aulos 205A Robin', fingering: 'Baroque', detail: 'ABS resin', source: 'https://aulos.jp/en/products/soprano.html' },
+  { name: 'Aulos 203A Alouette', fingering: 'Baroque', detail: 'Discontinued model', source: 'https://aulos.jp/en/products/soprano.html' },
+  { name: 'Mollenhauer Student 1042', fingering: 'Baroque', detail: 'Pearwood, double holes', source: 'https://www.mollenhauer.com/shop/en/recorders/1915/student-soprano-descant-c-pearwood-baroque-double-holes' },
+  { name: 'Mollenhauer Student 1003', fingering: 'German', detail: 'Pearwood, single holes', source: 'https://www.mollenhauer.com/shop/en/recorders/1918/student-soprano-descant-recorder-in-c-pearwood-german-fingering-single-hole' },
+]
+
+export const beginnerRecorderAdvice =
+  "A plastic soprano (descant) recorder in C is a practical starting point. The free fingering chart on this site uses Baroque (English) fingering. Check the exact model: Yamaha YRS-24B and Aulos 205A Robin use Baroque fingering; Yamaha YRS-23 uses German fingering. Aulos 203A Alouette is a discontinued Baroque model. Mollenhauer Student 1042 uses Baroque fingering, while Student 1003 uses German fingering. If you already have a recorder, check its own chart or ask your teacher before replacing it."
+
 export const faqs = [
   {
     id: "cost",
@@ -12,7 +26,7 @@ export const faqs = [
   {
     id: "best-recorder",
     question: "What is the best recorder for beginners?",
-    answer: "The best beginner recorders are: Yamaha YRS-23 ($20-25) - excellent plastic soprano recorder; Aulos 203 ($20-30) - warm tone, durable; Mollenhauer Student ($60-100) - wooden option for better sound. Start with a soprano (descant) recorder in C.",
+    answer: beginnerRecorderAdvice,
   },
   {
     id: "timeline",

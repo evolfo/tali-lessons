@@ -9,6 +9,7 @@ import LessonPricing from '../../components/LessonPricing'
 import AtAGlance from '../../components/AtAGlance'
 import { FaqAccordion, FaqItem } from '../../components/FaqAccordion'
 import { lessonFacts } from '../../data/atAGlance'
+import { beginnerRecorderAdvice } from '../../data/faq'
 import { ogImages } from '../../lib/pageMeta'
 
 const BeginnerRecorderLessons = () => {
@@ -29,7 +30,7 @@ const BeginnerRecorderLessons = () => {
         name: 'What recorder should I buy as a beginner?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'I recommend starting with a quality soprano (descant) recorder in plastic or wood. Brands like Yamaha, Aulos, and Mollenhauer offer excellent beginner instruments. I\'ll provide specific recommendations based on your budget during our first lesson.'
+          text: beginnerRecorderAdvice
         }
       },
       {
@@ -287,13 +288,12 @@ const BeginnerRecorderLessons = () => {
                 </FaqItem>
 
               <FaqItem question="What recorder should I buy as a beginner?">
+                  <p>{beginnerRecorderAdvice}</p>
                   <p>
-                  I recommend starting with a quality soprano (descant) recorder. For beginners,
-                  a plastic Yamaha YRS-23 or Aulos 203 are excellent choices ($20-30). If you
-                  want to invest in a wooden recorder, the Mollenhauer Student line ($60-100)
-                  offers beautiful tone. I'll provide specific recommendations based on your
-                  budget during our first lesson.
-                </p>
+                    See the <Link href="/faq#best-recorder">beginner recorder model comparison</Link> and the{' '}
+                    <Link href="/recorder-fingering-chart">free Baroque fingering chart</Link>.
+                    I&apos;ll provide specific recommendations based on your budget during our first lesson.
+                  </p>
                 </FaqItem>
 
               <FaqItem question="How long does it take to learn recorder?">
