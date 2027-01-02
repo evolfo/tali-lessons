@@ -32,30 +32,27 @@ const MainHeader = () => {
     };
   }, [menuOpen]);
 
-  // "/about?x=1#y" -> "about"; "/" -> "home"
-  const activeItem = asPath.split(/[?#]/)[0].split("/")[1] || "home";
+  // A nested route still highlights its section; only the exact page is current.
+  const currentPath = asPath.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
+  const activeItem = currentPath.split("/")[1] || "home";
+  const desktopLinkProps = (href, key) => ({
+    href,
+    className: activeItem === key ? "desktop-nav-link active" : "desktop-nav-link",
+    "aria-current": currentPath === href ? "page" : undefined,
+  });
   const cartLabel = cartCount > 0 ? `Open shopping bag, ${cartCount} items` : "Open shopping bag";
 
   return (
     <header className="ui inverted segment navbar">
       <div className="ui inverted pointing secondary menu">
-        <div className="hide-header">
-          <Link
-            href="/"
-            className={activeItem === "home" ? "active" : ""}
-          >
+        <nav className="hide-header" aria-label="Main">
+          <Link {...desktopLinkProps("/", "home")}>
             Home
           </Link>
-          <Link
-            href="/about"
-            className={activeItem === "about" ? "active" : ""}
-          >
+          <Link {...desktopLinkProps("/about", "about")}>
             About
           </Link>
-          <Link
-            href="/tutorials"
-            className={activeItem === "tutorials" ? "active" : ""}
-          >
+          <Link {...desktopLinkProps("/tutorials", "tutorials")}>
             Tutorials
           </Link>
           <Link href="/" aria-label="Tali Rubinstein - Home">
@@ -69,19 +66,13 @@ const MainHeader = () => {
               className="ui centered image"
             />
           </Link>
-          <Link
-            href="/blog"
-            className={activeItem === "blog" ? "active" : ""}
-          >
+          <Link {...desktopLinkProps("/blog", "blog")}>
             Blog
           </Link>
-          <Link href="/book-bundle" className={activeItem === "book-bundle" ? "active" : ""}>
+          <Link {...desktopLinkProps("/book-bundle", "book-bundle")}>
             Store
           </Link>
-          <Link
-            href="/contact"
-            className={activeItem === "contact" ? "active" : ""}
-          >
+          <Link {...desktopLinkProps("/contact", "contact")}>
             Contact
           </Link>
           <div className="header-buttons">
@@ -91,7 +82,7 @@ const MainHeader = () => {
               {cartCount > 0 && <div className="ui red floating circular label">{cartCount}</div>}
             </button>
           </div>
-        </div>
+        </nav>
         <Link aria-label="Tali Rubinstein - Home" href="/">
           <Image
             className="ui centered image header-burger"
@@ -130,7 +121,7 @@ const MainHeader = () => {
                     <Link
                       href={href}
                       className={key && activeItem === key ? "active" : ""}
-                      aria-current={key && activeItem === key ? "page" : undefined}
+                      aria-current={key && currentPath === href ? "page" : undefined}
                     >
                       {label}
                     </Link>

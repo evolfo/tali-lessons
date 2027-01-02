@@ -116,3 +116,30 @@ test('recorder model guidance agrees across FAQ, beginner lesson, schema and AI-
   assert.equal(aiInfo.frequently_asked_questions.find((item) => item.question === question).answer, answer)
   assert.ok(fs.readFileSync(path.join(root, 'public', 'llms-full.txt'), 'utf8').split('\n').includes(answer))
 })
+
+test('primary desktop navigation preserves its routes and identifies only the exact current page', () => {
+  const routes = ['/', '/about', '/tutorials', '/blog', '/book-bundle', '/contact']
+  const navigation = (doc) => {
+    const nav = doc.querySelector('header nav.hide-header[aria-label="Main"]')
+    assert.ok(nav, 'Missing desktop main navigation landmark')
+    assert.deepEqual(nav.querySelectorAll('a.desktop-nav-link').map(link => link.getAttribute('href')), routes)
+    assert.ok(nav.querySelector('a.lesson-button'), 'Booking CTA must remain available')
+    assert.ok(nav.querySelector('button.cart-button'), 'Shopping bag must remain available')
+    return nav
+  }
+
+  for (const route of routes) {
+    const file = route === '/' ? 'index.html' : route.slice(1) + '.html'
+    const nav = navigation(fileFor(file))
+    assert.deepEqual(nav.querySelectorAll('a[aria-current="page"]').map(link => link.getAttribute('href')), [route])
+    assert.deepEqual(nav.querySelectorAll('a.desktop-nav-link.active').map(link => link.getAttribute('href')), [route])
+  }
+
+  const lessonNav = navigation(adultPage())
+  assert.equal(lessonNav.querySelectorAll('a[aria-current]').length, 0)
+  const blogPost = files.find(file => /^blog\/.+\.html$/.test(file.rel))
+  assert.ok(blogPost, 'Expected a prerendered blog article')
+  const blogNav = navigation(fileFor(blogPost.rel))
+  assert.equal(blogNav.querySelectorAll('a[aria-current]').length, 0, 'A blog index link is not the article itself')
+  assert.deepEqual(blogNav.querySelectorAll('a.desktop-nav-link.active').map(link => link.getAttribute('href')), ['/blog'])
+})
