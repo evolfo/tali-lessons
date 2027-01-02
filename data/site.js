@@ -39,6 +39,7 @@ export const SITE = {
     { path: '/about', name: 'About Tali Rubinstein' },
     { path: '/faq', name: 'Recorder lessons FAQ' },
     { path: '/glossary', name: 'Recorder glossary' },
+    { path: '/which-recorder-to-buy', name: 'Soprano vs alto: which recorder to buy' },
     { path: '/recorder-fingering-chart', name: 'Recorder fingering chart (free)' },
     { path: '/songs', name: 'Easy recorder songs with fingerings' },
     { path: '/book-lesson', name: 'Book a single lesson' },
