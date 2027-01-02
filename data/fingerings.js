@@ -2,7 +2,7 @@
 //
 // Baroque (English) fingering, written for a soprano recorder (a "C" instrument).
 // Alto, bass and sopranino (the "F" instruments) use the SAME finger patterns
-// and sound a fourth lower in name: see TRANSPOSE_TO_F below.
+// and sound a fifth lower (the note name is a fourth up): see TRANSPOSE_TO_F below.
 //
 // `holes` is 8 characters, in this order:
 //   thumb (back of the instrument), then holes 1-7 from the top down
