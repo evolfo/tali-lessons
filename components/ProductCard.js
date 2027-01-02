@@ -37,42 +37,41 @@ const ProductCard = ({ product, priority = false }) => {
     return false;
   })();
 
+  const titleId = `product-title-${product.id}`;
+  const priceId = `product-price-${product.id}`;
+
   return (
-    <Card as={Link} href={`/product/${product.id}`} raised className="product-card">
-          <div style={{ 
-            position: 'relative', 
-            width: '100%', 
-            height: isSheetMusic ? '200px' : '250px',
-            overflow: 'hidden'
-          }}>
-            <NextImage 
-              src={product.image} 
-              alt={product.name}
-              fill
-              priority={priority}
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 300px"
-              style={{ objectFit: 'cover' }}
-            />
-          </div>
-          <Card.Content>
-            <Card.Header>{product.name}</Card.Header>
-            <Card.Meta>
-              {originalPrice && (
-                <span style={{ textDecoration: 'line-through', color: '#6b6b6b', marginRight: '8px' }}>
-                  ${(originalPrice / 100).toFixed(2)}
-                </span>
-              )}
-              <span style={{ color: '#000', fontWeight: 'bold' }}>
-                ${(product.price / 100).toFixed(2)}
-              </span>
-            </Card.Meta>
-            <Card.Description>{product.description}</Card.Description>
-          </Card.Content>
-          <Card.Content extra>
-            <Button primary fluid onClick={handleAddToCart}>
-              Add to Cart
-            </Button>
-          </Card.Content>
+    <Card raised className="product-card">
+      <Link href={`/product/${product.id}`} className="product-card-details" aria-labelledby={`${titleId} ${priceId}`}>
+        <div style={{
+          position: 'relative',
+          width: '100%',
+          height: isSheetMusic ? '200px' : '250px',
+          overflow: 'hidden'
+        }}>
+          <NextImage
+            src={product.image}
+            alt={product.name}
+            fill
+            priority={priority}
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 300px"
+            style={{ objectFit: 'cover' }}
+          />
+        </div>
+        <div className="product-card-copy">
+          <h3 id={titleId}>{product.name}</h3>
+          <p className="product-card-prices">
+            {originalPrice && <del>${(originalPrice / 100).toFixed(2)}</del>}
+            <span id={priceId} className="product-card-price">${(product.price / 100).toFixed(2)}</span>
+          </p>
+          {product.description && <p className="product-card-description">{product.description}</p>}
+        </div>
+      </Link>
+      <Card.Content extra>
+        <Button primary fluid onClick={handleAddToCart} aria-label={`Add to Cart – ${product.name}`}>
+          Add to Cart
+        </Button>
+      </Card.Content>
     </Card>
   );
 };
